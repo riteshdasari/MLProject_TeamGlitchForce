@@ -1,0 +1,9 @@
+# versions the app was tested with (Python 3.12)
+streamlit==1.67.0
+plotly==7.2.0
+pandas==3.1.1
+numpy==2.5.5
+pyarrow==26.0.1
+lightgbm==4.7.0
+# only for rebuilding app/data with prepare_app_data.py / prepare_live_data.py
+polars==2.2.0

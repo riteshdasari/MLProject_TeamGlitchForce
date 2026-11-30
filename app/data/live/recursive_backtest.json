@@ -1,0 +1,63 @@
+{
+ "pretend_data_end": "2024-01-14",
+ "products": 400,
+ "rows": 46413,
+ "buckets": [
+  {
+   "days after the data": "1-14 days (no forecast needed as input)",
+   "rows": 4802,
+   "WAPE recursive": 0.21302367474923206,
+   "WAPE direct": 0.18317890167236328,
+   "WAPE average": 0.19470014088143517,
+   "WAPE 14-day forecast (RS-10)": 0.18317890167236328,
+   "bias recursive": -0.03983061406998747,
+   "bias direct": 0.004387973807752132
+  },
+  {
+   "days after the data": "15-28 days",
+   "rows": 4749,
+   "WAPE recursive": 0.2229792489031301,
+   "WAPE direct": 0.18587495386600494,
+   "WAPE average": 0.19317637427839265,
+   "WAPE 14-day forecast (RS-10)": 0.18266524374485016,
+   "bias recursive": -0.029165174768014855,
+   "bias direct": 0.02635645866394043
+  },
+  {
+   "days after the data": "29-56 days",
+   "rows": 9328,
+   "WAPE recursive": 0.24136432299048585,
+   "WAPE direct": 0.20395112037658691,
+   "WAPE average": 0.21144395507044322,
+   "WAPE 14-day forecast (RS-10)": 0.16133901476860046,
+   "bias recursive": -0.032211891945730625,
+   "bias direct": 0.011294970288872719
+  },
+  {
+   "days after the data": "57-91 days",
+   "rows": 11435,
+   "WAPE recursive": 0.295291910319523,
+   "WAPE direct": 0.24572768807411194,
+   "WAPE average": 0.25250221219738794,
+   "WAPE 14-day forecast (RS-10)": 0.18571488559246063,
+   "bias recursive": -0.10388920755482942,
+   "bias direct": -0.04746432229876518
+  },
+  {
+   "days after the data": "92-140 days",
+   "rows": 16099,
+   "WAPE recursive": 0.30704835403426184,
+   "WAPE direct": 0.250083327293396,
+   "WAPE average": 0.2504099863194439,
+   "WAPE 14-day forecast (RS-10)": 0.17903251945972443,
+   "bias recursive": -0.1446709149353113,
+   "bias direct": -0.048683423548936844
+  }
+ ],
+ "all": {
+  "WAPE recursive": 0.273374695203986,
+  "WAPE 14-day forecast (RS-10)": 0.17801885306835175,
+  "WAPE direct": 0.2268185317516327,
+  "WAPE average": 0.23200034092587024
+ }
+}

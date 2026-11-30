@@ -1,0 +1,8 @@
+{
+ "rows": 475931,
+ "mean_abs_difference": 0.004585994899540803,
+ "max_abs_difference": 12.046453739376602,
+ "correlation": 0.9999999751256624,
+ "kaggle_codes_used": true,
+ "ok": true
+}

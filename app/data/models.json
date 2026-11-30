@@ -1,0 +1,22 @@
+{
+ "models": [
+  "Decision Tree",
+  "Random Forest",
+  "AdaBoost",
+  "Gradient Boosting",
+  "XGBoost",
+  "LightGBM",
+  "CatBoost",
+  "HistGB"
+ ],
+ "columns": {
+  "Decision Tree": "m0",
+  "Random Forest": "m1",
+  "AdaBoost": "m2",
+  "Gradient Boosting": "m3",
+  "XGBoost": "m4",
+  "LightGBM": "m5",
+  "CatBoost": "m6",
+  "HistGB": "m7"
+ }
+}
