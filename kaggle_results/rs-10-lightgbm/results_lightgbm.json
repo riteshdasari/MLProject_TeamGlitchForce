@@ -1,0 +1,242 @@
+{
+ "model": "LightGBM",
+ "key": "lightgbm",
+ "chosen": "setting 0 (04a): num_leaves=63, min_data_in_leaf=100, feature_fraction=0.8, lambda_l2=1.0, tweedie_variance_power=1.2",
+ "params": {
+  "num_leaves": 63,
+  "min_data_in_leaf": 100,
+  "feature_fraction": 0.8,
+  "lambda_l2": 1.0,
+  "tweedie_variance_power": 1.2
+ },
+ "trees_rounds": 1014,
+ "chosen_pca": "setting 0 (04a): num_leaves=63, min_data_in_leaf=100, feature_fraction=0.8, lambda_l2=1.0, tweedie_variance_power=1.2 + PCA",
+ "trees_rounds_pca": 1360,
+ "tune_rows": null,
+ "final_rows": 2213855,
+ "summary": [
+  {
+   "variant": "LightGBM",
+   "validation WAPE seasonal": 0.2103921471220374,
+   "validation WAPE recent": 0.220170182928996,
+   "validation WAPE mean": 0.2152811650255167,
+   "TEST WAPE": 0.19957208485289044,
+   "TEST bias": -0.028149977218310335,
+   "final training seconds": 208,
+   "final training rows": 2213855,
+   "PCA components": NaN
+  },
+  {
+   "variant": "LightGBM + PCA",
+   "validation WAPE seasonal": 0.2301616852142123,
+   "validation WAPE recent": 0.2544293722491569,
+   "validation WAPE mean": 0.24229552873168458,
+   "TEST WAPE": 0.2239170675986495,
+   "TEST bias": -0.033612498389530295,
+   "final training seconds": 235,
+   "final training rows": 2213855,
+   "PCA components": 29.0
+  }
+ ],
+ "test_segments": [
+  {
+   "segment": "all days",
+   "rows": 475931.0,
+   "WAPE": 0.19957208485289044,
+   "WAPE with PCA": 0.2239170675986495
+  },
+  {
+   "segment": "holiday days",
+   "rows": 21828.0,
+   "WAPE": 0.2710767982682865,
+   "WAPE with PCA": 0.31400581666359406
+  },
+  {
+   "segment": "1-3 days before a holiday",
+   "rows": 34863.0,
+   "WAPE": 0.22177389518243693,
+   "WAPE with PCA": 0.2506664556544251
+  },
+  {
+   "segment": "promotion day (types 0-5)",
+   "rows": 50078.0,
+   "WAPE": 0.23241504197313057,
+   "WAPE with PCA": 0.2536460292179315
+  },
+  {
+   "segment": "type-6 discount day",
+   "rows": 34221.0,
+   "WAPE": 0.2747595068270439,
+   "WAPE with PCA": 0.30602611837315763
+  },
+  {
+   "segment": "back after a gap of 14+ days",
+   "rows": 755.0,
+   "WAPE": 0.6157226559550152,
+   "WAPE with PCA": 0.615363054617222
+  },
+  {
+   "segment": "new product (< 56 days of history)",
+   "rows": 664.0,
+   "WAPE": 0.3251251127220737,
+   "WAPE with PCA": 0.2895374779428567
+  }
+ ],
+ "log": [
+  {
+   "stage": "search",
+   "setting": "setting 0 (04a): num_leaves=63, min_data_in_leaf=100, feature_fraction=0.8, lambda_l2=1.0, tweedie_variance_power=1.2",
+   "WAPE seasonal": 0.2103921471220374,
+   "WAPE recent": 0.220170182928996,
+   "mean WAPE": 0.2152811650255167,
+   "trees / rounds": 1014,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 456,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 1: tweedie_variance_power=1.35, num_leaves=255, min_data_in_leaf=100, lambda_l2=0, feature_fraction=0.9",
+   "WAPE seasonal": 0.210162661694017,
+   "WAPE recent": 0.22148636725246038,
+   "mean WAPE": 0.2158245144732387,
+   "trees / rounds": 385,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 433,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 2: tweedie_variance_power=1.1, num_leaves=31, min_data_in_leaf=300, lambda_l2=1, feature_fraction=0.5",
+   "WAPE seasonal": 0.21309130002823914,
+   "WAPE recent": 0.22021065982061405,
+   "mean WAPE": 0.2166509799244266,
+   "trees / rounds": 2239,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 820,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 3: tweedie_variance_power=1.1, num_leaves=31, min_data_in_leaf=300, lambda_l2=1, feature_fraction=0.9",
+   "WAPE seasonal": 0.21262452730642054,
+   "WAPE recent": 0.22429394134101688,
+   "mean WAPE": 0.21845923432371872,
+   "trees / rounds": 885,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 442,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 4: tweedie_variance_power=1.35, num_leaves=255, min_data_in_leaf=1000, lambda_l2=1, feature_fraction=0.7",
+   "WAPE seasonal": 0.21183405845736555,
+   "WAPE recent": 0.22137815727792734,
+   "mean WAPE": 0.21660610786764645,
+   "trees / rounds": 740,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 672,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 5: tweedie_variance_power=1.1, num_leaves=255, min_data_in_leaf=100, lambda_l2=10, feature_fraction=0.9",
+   "WAPE seasonal": 0.21284242891330704,
+   "WAPE recent": 0.22176181035182002,
+   "mean WAPE": 0.21730211963256352,
+   "trees / rounds": 350,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 357,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 6: tweedie_variance_power=1.35, num_leaves=63, min_data_in_leaf=100, lambda_l2=10, feature_fraction=0.9",
+   "WAPE seasonal": 0.21077710751628426,
+   "WAPE recent": 0.22174825004800855,
+   "mean WAPE": 0.2162626787821464,
+   "trees / rounds": 782,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 404,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 7: tweedie_variance_power=1.35, num_leaves=63, min_data_in_leaf=1000, lambda_l2=10, feature_fraction=0.9",
+   "WAPE seasonal": 0.2132540967482646,
+   "WAPE recent": 0.22320810278598557,
+   "mean WAPE": 0.21823109976712507,
+   "trees / rounds": 704,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 498,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 8: tweedie_variance_power=1.1, num_leaves=255, min_data_in_leaf=300, lambda_l2=0, feature_fraction=0.7",
+   "WAPE seasonal": 0.21132638155837702,
+   "WAPE recent": 0.2204880565015045,
+   "mean WAPE": 0.21590721902994076,
+   "trees / rounds": 545,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 418,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 9: tweedie_variance_power=1.2, num_leaves=31, min_data_in_leaf=1000, lambda_l2=1, feature_fraction=0.9",
+   "WAPE seasonal": 0.21389403095516077,
+   "WAPE recent": 0.22282227908228108,
+   "mean WAPE": 0.2183581550187209,
+   "trees / rounds": 1109,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 550,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 10: tweedie_variance_power=1.5, num_leaves=63, min_data_in_leaf=300, lambda_l2=0, feature_fraction=0.7",
+   "WAPE seasonal": 0.21036352017742987,
+   "WAPE recent": 0.22181583944764113,
+   "mean WAPE": 0.21608967981253552,
+   "trees / rounds": 902,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 396,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 11: tweedie_variance_power=1.2, num_leaves=255, min_data_in_leaf=100, lambda_l2=1, feature_fraction=0.9",
+   "WAPE seasonal": 0.2104830635021069,
+   "WAPE recent": 0.22121713285712766,
+   "mean WAPE": 0.21585009817961728,
+   "trees / rounds": 476,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 413,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 12: tweedie_variance_power=1.35, num_leaves=127, min_data_in_leaf=100, lambda_l2=10, feature_fraction=0.9",
+   "WAPE seasonal": 0.2100295195663504,
+   "WAPE recent": 0.22092609747854552,
+   "mean WAPE": 0.21547780852244797,
+   "trees / rounds": 599,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 421,
+   "PCA components": NaN
+  },
+  {
+   "stage": "PCA",
+   "setting": "setting 0 (04a): num_leaves=63, min_data_in_leaf=100, feature_fraction=0.8, lambda_l2=1.0, tweedie_variance_power=1.2 + PCA",
+   "WAPE seasonal": 0.2301616852142123,
+   "WAPE recent": 0.2544293722491569,
+   "mean WAPE": 0.24229552873168458,
+   "trees / rounds": 1360,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 515,
+   "PCA components": 28.5
+  }
+ ],
+ "quick": false
+}

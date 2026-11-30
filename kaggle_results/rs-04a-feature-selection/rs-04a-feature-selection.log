@@ -1,0 +1,211 @@
+[{"stream_name":"stderr","time":13.187044734,"data":"0.01s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.18719928,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.187208688,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.187213401,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":14.224432488,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":14.224473657,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":14.224480796,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":14.224485488,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.949524854,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":19.065369873,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":479.319984892,"data":"4,414,700 development rows | folds: seasonal 2023-01-16..2023-06-04, recent 2023-08-28..2024-01-14\n"}
+,{"stream_name":"stdout","time":530.408122067,"data":"Top 30 features by mutual information:\n"}
+,{"stream_name":"stdout","time":530.411246685,"data":"Weakest 15:\n"}
+,{"stream_name":"stdout","time":530.435821588,"data":"Per group (median over its features):\n"}
+,{"stream_name":"stdout","time":539.763967718,"data":"2,583 products\n"}
+,{"stream_name":"stdout","time":539.779198476,"data":"Top-8 lags (14..63) by detrended autocorrelation: [14, 15, 16, 21, 42, 49, 56, 63]\n"}
+,{"stream_name":"stdout","time":545.170160184,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":545.377183766,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":640.281761972,"data":"  [4 ablation] F1 sales history                              seasonal  WAPE=0.3490  bias=+0.108  (96s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":642.350486759,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":642.556457428,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":729.882117052,"data":"  [4 ablation] F1 sales history                              recent    WAPE=0.3077  bias=-0.068  (90s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":731.056940701,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":731.263676499,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":839.067337188,"data":"  [4 ablation] + F2 calendar                                 seasonal  WAPE=0.3090  bias=+0.062  (109s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":840.270964985,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":840.474274903,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":972.276639105,"data":"  [4 ablation] + F2 calendar                                 recent    WAPE=0.2863  bias=-0.020  (133s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":973.553759657,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":973.759588792,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1087.828947971,"data":"  [4 ablation] + F3 price \u0026 promotions                       seasonal  WAPE=0.2134  bias=+0.021  (116s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":1219.70229702,"data":"  [4 ablation] + F3 price \u0026 promotions                       recent    WAPE=0.2253  bias=-0.031  (132s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":1221.584985567,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1221.78879387,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1343.212185694,"data":"  [4 ablation] + F4 lagged availability/orders (BASE)        seasonal  WAPE=0.2155  bias=+0.026  (123s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":1344.697465021,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1344.900026225,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1487.610864802,"data":"  [4 ablation] + F4 lagged availability/orders (BASE)        recent    WAPE=0.2222  bias=-0.035  (144s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":1488.929659447,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1489.131679676,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1647.076724573,"data":"  [4 ablation] + F5 family/hierarchy                         seasonal  WAPE=0.2157  bias=+0.023  (159s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":1648.878661878,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1649.078269924,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1791.46321974,"data":"  [4 ablation] + F5 family/hierarchy                         recent    WAPE=0.2208  bias=-0.036  (144s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":1792.76231717,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1792.965407001,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1928.333383566,"data":"  [4 ablation] + F6 smoothed level                           seasonal  WAPE=0.2249  bias=+0.008  (137s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":1931.450212619,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1931.653110367,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2066.801395161,"data":"  [4 ablation] + F6 smoothed level                           recent    WAPE=0.2310  bias=-0.060  (138s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":2066.804735999,"data":"Errors on difficult days:\n"}
+,{"stream_name":"stdout","time":2067.966466848,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2068.170046465,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2164.773519651,"data":"  [5 reference] 3rd-place set (adapted)                       seasonal  WAPE=0.3058  bias=+0.070  (98s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":2165.799645218,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2166.002621341,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2272.013827091,"data":"  [5 reference] 3rd-place set (adapted)                       recent    WAPE=0.2724  bias=-0.088  (107s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":2273.195125033,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2273.398610796,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2384.023966648,"data":"  [5 reference] our BASE (F1-F4)                              seasonal  WAPE=0.2155  bias=+0.026  (112s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":2385.3677422,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2385.570917676,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2508.214147276,"data":"  [5 reference] our BASE (F1-F4)                              recent    WAPE=0.2222  bias=-0.035  (124s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":2509.428583851,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2509.632499701,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2619.791122168,"data":"  [6 winners] BASE                                          seasonal  WAPE=0.2155  bias=+0.026  (112s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":2621.118906441,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2621.322533544,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2747.215660565,"data":"  [6 winners] BASE                                          recent    WAPE=0.2222  bias=-0.035  (127s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":2748.495644824,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2748.698404193,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2891.179108923,"data":"  [6 winners] + W1 price vs category                        seasonal  WAPE=0.2162  bias=+0.025  (144s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":2892.910358285,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2893.113086229,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3025.121802448,"data":"  [6 winners] + W1 price vs category                        recent    WAPE=0.2220  bias=-0.033  (134s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":3026.445957151,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3026.6488808,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3138.875777276,"data":"  [6 winners] + W2 price-based estimate                     seasonal  WAPE=0.2111  bias=+0.000  (114s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":3140.304980561,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3140.50541343,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3265.70226998,"data":"  [6 winners] + W2 price-based estimate                     recent    WAPE=0.2222  bias=-0.030  (127s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":3270.038308016,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3270.242015461,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3404.968592967,"data":"  [6 winners] + W3 target encoding - LEAKY (fitted on training rows) seasonal  WAPE=0.2253  bias=+0.003  (139s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":3408.809776869,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3409.013102192,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3548.833455276,"data":"  [6 winners] + W3 target encoding - LEAKY (fitted on training rows) recent    WAPE=0.2335  bias=-0.051  (144s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":3551.955237564,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3552.158569473,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3683.233692211,"data":"  [6 winners] + W3 target encoding - past-only              seasonal  WAPE=0.2127  bias=+0.016  (134s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":3685.061767994,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3685.264976593,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3814.109872729,"data":"  [6 winners] + W3 target encoding - past-only              recent    WAPE=0.2214  bias=-0.037  (131s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":3815.338165582,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3815.541196229,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3930.590036553,"data":"  [6 winners] + W4 competing availability                   seasonal  WAPE=0.2161  bias=+0.025  (116s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":3932.109341258,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":3932.313225421,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4070.381601684,"data":"  [6 winners] + W4 competing availability                   recent    WAPE=0.2220  bias=-0.033  (140s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":4071.832731952,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4072.036357973,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4241.963669514,"data":"  [6 winners] + W2 + W3 + W4                                seasonal  WAPE=0.2102  bias=+0.001  (172s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":4243.837055011,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4244.040847918,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4396.277423292,"data":"  [6 winners] + W2 + W3 + W4                                recent    WAPE=0.2211  bias=-0.036  (154s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":4397.744652988,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4397.947218804,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4556.789773182,"data":"  [6 winners] + W1 + W2 + W3 + W4                           seasonal  WAPE=0.2108  bias=-0.007  (160s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":4559.159654905,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4559.363800252,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4723.665124681,"data":"  [6 winners] + W1 + W2 + W3 + W4                           recent    WAPE=0.2213  bias=-0.035  (167s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":4725.071809072,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4725.274944148,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4834.563066918,"data":"  [6 winners] + W2 + W3 + W4, sqrt target (squared error)   seasonal  WAPE=0.2117  bias=-0.006  (111s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":4836.158979287,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4836.36277942,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4966.083427014,"data":"  [6 winners] + W2 + W3 + W4, sqrt target (squared error)   recent    WAPE=0.2228  bias=-0.050  (132s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":4966.129031778,"data":"Errors on difficult days:\n"}
+,{"stream_name":"stdout","time":4967.410667993,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":4967.611999057,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5079.999722069,"data":"  [7 lag sweep] no explicit lags                              seasonal  WAPE=0.2176  bias=+0.022  (114s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":5081.405673459,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5081.606640472,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5207.718633447,"data":"  [7 lag sweep] no explicit lags                              recent    WAPE=0.2244  bias=-0.025  (128s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":5208.911124822,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5209.119170689,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5322.622309971,"data":"  [7 lag sweep] 14                                            seasonal  WAPE=0.2132  bias=+0.004  (115s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":5323.907666842,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5324.110049236,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5450.073407337,"data":"  [7 lag sweep] 14                                            recent    WAPE=0.2220  bias=-0.031  (127s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":5451.303135089,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5451.508428638,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5580.622130697,"data":"  [7 lag sweep] 14, 21, 28                                    seasonal  WAPE=0.2117  bias=-0.005  (131s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":5712.929737929,"data":"  [7 lag sweep] 14, 21, 28                                    recent    WAPE=0.2226  bias=-0.027  (132s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":5714.265196532,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5714.468523308,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5852.071435797,"data":"  [7 lag sweep] weekly 14-56                                  seasonal  WAPE=0.2106  bias=-0.009  (139s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":5853.581830645,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":5853.785650308,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6004.747357074,"data":"  [7 lag sweep] weekly 14-56                                  recent    WAPE=0.2226  bias=-0.037  (153s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":6006.134768146,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6006.340060472,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6142.396666649,"data":"  [7 lag sweep] weekly 14-56 + 364                            seasonal  WAPE=0.2105  bias=-0.011  (138s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":6143.912608143,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6144.117021073,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6296.514204584,"data":"  [7 lag sweep] weekly 14-56 + 364                            recent    WAPE=0.2213  bias=-0.038  (154s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":6298.026124254,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6298.231364534,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6440.826522162,"data":"  [7 lag sweep] weekly 14-84 + 364                            seasonal  WAPE=0.2114  bias=+0.002  (144s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":6442.4496482,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6442.654351231,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6603.556754479,"data":"  [7 lag sweep] weekly 14-84 + 364                            recent    WAPE=0.2205  bias=-0.038  (163s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":6604.979243482,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6605.183639694,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6747.079661133,"data":"  [7 lag sweep] weekly 14-56 + 357, 364, 371                  seasonal  WAPE=0.2116  bias=-0.003  (143s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":6748.573739675,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6748.774630297,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6906.686330555,"data":"  [7 lag sweep] weekly 14-56 + 357, 364, 371                  recent    WAPE=0.2211  bias=-0.035  (160s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":6909.307180321,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":6909.513332535,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7110.868693906,"data":"  [7 lag sweep] daily 14-63 + 364                             seasonal  WAPE=0.2096  bias=-0.002  (204s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":7113.334317308,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7113.541616503,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7336.077347916,"data":"  [7 lag sweep] daily 14-63 + 364                             recent    WAPE=0.2207  bias=-0.029  (225s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":7337.399975027,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7337.603274096,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7473.018676737,"data":"  [7 lag sweep] top-8 by autocorrelation + 364                seasonal  WAPE=0.2124  bias=+0.006  (137s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":7474.481445902,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7474.689443709,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7628.992939977,"data":"  [7 lag sweep] top-8 by autocorrelation + 364                recent    WAPE=0.2215  bias=-0.040  (156s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":7630.483140681,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7630.688272846,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7764.206472925,"data":"  [8 training data] 730 days before the fold                      seasonal  WAPE=0.2105  bias=-0.011  (135s, 1,828,877 train rows)\n"}
+,{"stream_name":"stdout","time":7765.835721037,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7766.043152947,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7916.94280171,"data":"  [8 training data] 730 days before the fold                      recent    WAPE=0.2213  bias=-0.038  (153s, 2,091,902 train rows)\n"}
+,{"stream_name":"stdout","time":7917.91720146,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7918.121649971,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8005.86898364,"data":"  [8 training data] 365 days                                      seasonal  WAPE=0.2181  bias=+0.028  (89s, 1,036,551 train rows)\n"}
+,{"stream_name":"stdout","time":8006.901651322,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8007.109056147,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8100.341739284,"data":"  [8 training data] 365 days                                      recent    WAPE=0.2269  bias=-0.059  (94s, 1,141,335 train rows)\n"}
+,{"stream_name":"stdout","time":8101.843647999,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8102.04714198,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8258.586291101,"data":"  [8 training data] all history (from 2020-08, incl. COVID era)   seasonal  WAPE=0.2114  bias=-0.016  (158s, 2,116,863 train rows)\n"}
+,{"stream_name":"stdout","time":8260.575736072,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8260.777155572,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8461.139878281,"data":"  [8 training data] all history (from 2020-08, incl. COVID era)   recent    WAPE=0.2205  bias=-0.028  (203s, 2,836,019 train rows)\n"}
+,{"stream_name":"stdout","time":8465.33914904,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8465.546670204,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8645.932640361,"data":"  [8 training data] 730 days, outlier rows removed                seasonal  WAPE=0.2091  bias=-0.001  (185s, 1,828,706 train rows)\n"}
+,{"stream_name":"stdout","time":8652.275206704,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8652.485699067,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8821.04794364,"data":"  [8 training data] 730 days, outlier rows removed                recent    WAPE=0.2200  bias=-0.039  (175s, 2,091,661 train rows)\n"}
+,{"stream_name":"stdout","time":8822.337676813,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8822.540405448,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8913.460502771,"data":"  [8 training data] from 2022-01-01 only                          seasonal  WAPE=0.2132  bias=+0.012  (92s, 1,072,234 train rows)\n"}
+,{"stream_name":"stdout","time":8915.388154091,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":8915.592169934,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":9050.988518675,"data":"  [8 training data] from 2022-01-01 only                          recent    WAPE=0.2243  bias=-0.034  (138s, 1,791,390 train rows)\n"}
+,{"stream_name":"stdout","time":9051.300910353,"data":"Final configuration mean WAPE 0.2159 | best lag set 0.2151 | best winners variant 0.2157\n"}
+,{"stream_name":"stdout","time":9051.319862238,"data":"Saved 64 selected features to /kaggle/working/selected_features.json\n"}
+,{"stream_name":"stderr","time":9061.920835118,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9061.920907061,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9062.37329873,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9062.373342595,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9063.969955338,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":9064.137665326,"data":"[NbConvertApp] Writing 131799 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":9068.682638658,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9069.954249465,"data":"[NbConvertApp] Writing 452779 bytes to __results__.html\n"}
+]

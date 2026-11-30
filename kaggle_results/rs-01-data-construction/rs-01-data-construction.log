@@ -1,0 +1,51 @@
+[{"stream_name":"stderr","time":9.640971734,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.641066888,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.641078314,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.64108364,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.529818093,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.529863755000001,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.529870748,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.52987561,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.25114271,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":21.517888343,"data":"4,007,419 rows x 14 columns | dates 2020-08-01 -\u003e 2024-06-02 | 5,390 series (product x warehouse) | 7 warehouses\n"}
+,{"stream_name":"stdout","time":24.482096878,"data":"5,432 rows x 8 columns | 2,670 distinct products | 42 ids never appear in sales_train\n"}
+,{"stream_name":"stdout","time":24.583738966,"data":"23,016 rows x 7 columns | dates 2016-01-01 -\u003e 2024-12-31\n"}
+,{"stream_name":"stdout","time":38.443671624,"data":"Price reaction to yesterday's sales:\n"}
+,{"stream_name":"stdout","time":38.512485427,"data":"Rare price drops \u003e 30% overnight: 3,810 rows (0.10%)\n"}
+,{"stream_name":"stdout","time":55.628513467,"data":"Discount behaviour per type:\n"}
+,{"stream_name":"stdout","time":55.776962739,"data":"Availability:\n"}
+,{"stream_name":"stdout","time":55.972691457,"data":"Listing (whether the product is on offer):\n"}
+,{"stream_name":"stdout","time":56.856698163,"data":"Negative discounts per type: {'type_0_discount': 27, 'type_4_discount': 1, 'type_6_discount': 4}\n"}
+,{"stream_name":"stdout","time":57.172016658,"data":"         unique_id       date   warehouse  type_0_discount  type_1_discount  type_2_discount  type_3_discount  type_4_discount  type_5_discount  type_6_discount\n"}
+,{"stream_name":"stdout","time":57.172105812,"data":"211           4845 2021-05-20  Budapest_1           0.0000           0.0000           0.0000           0.0000          -0.0471           0.0000           0.0000\n"}
+,{"stream_name":"stdout","time":57.172115994,"data":"668474        1123 2022-01-19  Budapest_1          -0.4207           0.0000           0.0000           0.0000           0.0000           0.0000           0.0000\n"}
+,{"stream_name":"stdout","time":57.172123667,"data":"668581        1123 2022-01-20  Budapest_1          -0.2040           0.0000           0.0000           0.0000           0.0000           0.0000           0.0000\n"}
+,{"stream_name":"stdout","time":57.172131398,"data":"2250867       2402 2021-09-14  Budapest_1          -0.0403           0.0000           0.0000           0.0000           0.0000           0.0000           0.0000\n"}
+,{"stream_name":"stdout","time":57.172138585,"data":"2251021       2402 2021-09-12  Budapest_1          -0.0403           0.0000           0.0000           0.0000           0.0000           0.0000           0.0000\n"}
+,{"stream_name":"stdout","time":57.172146249,"data":"2251031       2402 2021-09-08  Budapest_1          -0.0403           0.0000           0.0000           0.0000           0.0000           0.0000           0.0000\n"}
+,{"stream_name":"stdout","time":57.172187729,"data":"2251112       2402 2021-09-29  Budapest_1          -0.0403           0.0000           0.0000           0.0000           0.0000           0.0000           0.0000\n"}
+,{"stream_name":"stdout","time":57.172194203,"data":"2251176       2402 2021-10-04  Budapest_1          -0.0403           0.0000           0.0000           0.0000           0.0000           0.0000           0.0000\n"}
+,{"stream_name":"stdout","time":57.478395357,"data":"\n"}
+,{"stream_name":"stdout","time":57.478444608,"data":"Blank sales rows (all at warehouse launch):\n"}
+,{"stream_name":"stdout","time":57.488197849,"data":"Holiday rows without a name, by year: {2016: 28, 2017: 27, 2018: 28, 2019: 14, 2020: 14, 2021: 14, 2022: 13, 2023: 14, 2024: 14}\n"}
+,{"stream_name":"stdout","time":70.32266375,"data":"Grid: 4,960,929 rows | real sales rows: 4,007,367 | gap days: 953,562 (19.2%)\n"}
+,{"stream_name":"stdout","time":70.376647176,"data":"Example of gap days - product 358 at Prague_3 (Nov 16 and Nov 21-23, 2020 not on offer):\n"}
+,{"stream_name":"stdout","time":71.693264133,"data":"Distribution of the target (real rows):\n"}
+,{"stream_name":"stdout","time":71.90771457,"data":"Per warehouse:\n"}
+,{"stream_name":"stdout","time":72.836862319,"data":"Per top-level category:\n"}
+,{"stream_name":"stdout","time":76.310773292,"data":"Weekly pattern (sales vs the warehouse's average day):\n"}
+,{"stream_name":"stdout","time":79.924739783,"data":"Around holidays:\n"}
+,{"stream_name":"stdout","time":80.736666727,"data":"Promotions (largest discount among types 0-5):\n"}
+,{"stream_name":"stdout","time":81.303809794,"data":"Days with sales per series:\n"}
+,{"stream_name":"stdout","time":81.615243433,"data":"New series per year (first day with sales): {2020: 2432, 2021: 964, 2022: 1135, 2023: 748, 2024: 111}\n"}
+,{"stream_name":"stdout","time":81.867341832,"data":"Gap days: 953,562 in 84,577 gaps\n"}
+,{"stream_name":"stdout","time":91.219053356,"data":"Saved 4,960,929 rows x 26 columns to /kaggle/working/rohlik_grid.parquet\n"}
+,{"stream_name":"stderr","time":95.719554071,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":95.719593043,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":95.917677873,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":95.9177039,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":96.964749179,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":97.105084678,"data":"[NbConvertApp] Writing 152669 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":100.765110006,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":101.653722763,"data":"[NbConvertApp] Writing 444817 bytes to __results__.html\n"}
+]

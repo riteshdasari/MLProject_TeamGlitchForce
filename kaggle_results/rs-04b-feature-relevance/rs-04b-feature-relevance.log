@@ -1,0 +1,44 @@
+[{"stream_name":"stderr","time":12.015985582,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.016121877,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.016132733,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.016137665,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.952827541,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.952868801,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.952874882,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.95287942,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.433034925,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":17.349888742,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":25.906239646,"data":"scikit-learn 1.6.1 | lightgbm 4.6.0 | xgboost 3.4.1\n"}
+,{"stream_name":"stdout","time":161.366091903,"data":"training sample 300,000 rows | validation sample 100,000 rows | 58 numeric + 6 categorical features\n"}
+,{"stream_name":"stdout","time":161.398586461,"data":"{'Decision Tree': 'raw', 'Random Forest': 'raw', 'AdaBoost': 'impute', 'Gradient Boosting (sklearn)': 'impute', 'HistGradientBoosting': 'raw', 'LightGBM': 'raw', 'XGBoost': 'raw', 'CatBoost': 'raw'}\n"}
+,{"stream_name":"stdout","time":193.461177691,"data":"Decision Tree                          WAPE 0.2496 | fit     29s\n"}
+,{"stream_name":"stdout","time":625.910220636,"data":"Random Forest                          WAPE 0.2256 | fit    394s\n"}
+,{"stream_name":"stdout","time":1815.375156022,"data":"AdaBoost                               WAPE 0.2745 | fit   1134s\n"}
+,{"stream_name":"stdout","time":3307.327701091,"data":"Gradient Boosting (sklearn)            WAPE 0.2282 | fit   1471s\n"}
+,{"stream_name":"stdout","time":3525.390440671,"data":"HistGradientBoosting                   WAPE 0.2206 | fit     57s\n"}
+,{"stream_name":"stdout","time":3635.627180219,"data":"LightGBM                               WAPE 0.2201 | fit     28s\n"}
+,{"stream_name":"stdout","time":3701.155751478,"data":"XGBoost                                WAPE 0.2299 | fit     42s\n"}
+,{"stream_name":"stdout","time":3910.142545412,"data":"CatBoost                               WAPE 0.2266 | fit    201s\n"}
+,{"stream_name":"stdout","time":3952.898208408,"data":"Decision Tree + PCA                    WAPE 0.2793 | fit     35s\n"}
+,{"stream_name":"stdout","time":4384.199134453,"data":"Random Forest + PCA                    WAPE 0.2739 | fit    395s\n"}
+,{"stream_name":"stdout","time":5750.975636894,"data":"AdaBoost + PCA                         WAPE 0.3056 | fit   1326s\n"}
+,{"stream_name":"stdout","time":7650.202947815,"data":"Gradient Boosting (sklearn) + PCA      WAPE 0.2536 | fit   1880s\n"}
+,{"stream_name":"stdout","time":7834.336516297,"data":"HistGradientBoosting + PCA             WAPE 0.2510 | fit     46s\n"}
+,{"stream_name":"stdout","time":7837.607291926,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7837.810307289,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":7947.042838749,"data":"LightGBM + PCA                         WAPE 0.2418 | fit     23s\n"}
+,{"stream_name":"stdout","time":8003.20109386,"data":"XGBoost + PCA                          WAPE 0.2558 | fit     30s\n"}
+,{"stream_name":"stdout","time":8204.882575655,"data":"CatBoost + PCA                         WAPE 0.2526 | fit    188s\n"}
+,{"stream_name":"stdout","time":8204.916122623,"data":"Model accuracy and training time on the samples (untuned - not the benchmark):\n"}
+,{"stream_name":"stdout","time":8205.01893872,"data":"Rank of each group per model (1 = most relied on):\n"}
+,{"stream_name":"stdout","time":8326.33781469,"data":"Top 25 features:\n"}
+,{"stream_name":"stdout","time":8326.343457436,"data":"Per group (sum of mean |SHAP|):\n"}
+,{"stream_name":"stderr","time":8332.887779946,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8332.887823881,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8333.145516181,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8333.145553656,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8334.239841397,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8334.345829287,"data":"[NbConvertApp] Writing 71635 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8337.834183097,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8338.694705038,"data":"[NbConvertApp] Writing 375084 bytes to __results__.html\n"}
+]

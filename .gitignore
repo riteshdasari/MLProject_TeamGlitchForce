@@ -1,0 +1,49 @@
+# raw competition data and big intermediate outputs (rebuilt by the notebooks / downloaded from Kaggle)
+/data/
+/out/
+kaggle_results/**/*.parquet
+kaggle_results/**/sales_test.csv
+# saved models over GitHub's 100 MB limit (Random Forest) stay on Kaggle
+kaggle_results/rs-17b-random-forest-final-model/*.joblib
+app/model/random_forest_final.joblib
+
+# Python / tools
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+.claude/settings.local.json
+.DS_Store
+
+# helper runs that save the final models (16, 17a-g, 18): kept locally, not part of the submitted pipeline
+notebooks/16_*.ipynb
+notebooks/17*_final_model.ipynb
+notebooks/18_*.ipynb
+notebooks/build_nb16.py
+notebooks/build_nb17.py
+notebooks/push_nb17.sh
+kaggle/rs-16-*/
+kaggle/rs-17*/
+kaggle/rs-18-*/
+kaggle_results/rs-16-*/
+kaggle_results/rs-17*/
+kaggle_results/rs-18-*/
+# the app ships only the LightGBM model (+ the direct long-range models)
+app/model/*
+!app/model/lightgbm_final.txt
+!app/model/lightgbm_model_card.json
+!app/model/direct_h*.txt
+!app/model/direct_models.json
+
+# kept locally, not needed in the repository
+notebooks/*.py
+notebooks/*.sh
+kaggle/
+reports/parts/
+reports/final_report.html
+reports/viva_report.html
+docs/KAGGLE_STATUS.md
+docs/PROJECT_PLAN.md
+kaggle_results/rs-15-visual-report/figures/

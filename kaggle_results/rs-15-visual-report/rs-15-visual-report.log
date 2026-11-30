@@ -1,0 +1,40 @@
+[{"stream_name":"stderr","time":9.517937735,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.517996632,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.518003943,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.518009042,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.282092033,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.282128405,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.282140277,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.282143696,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.173094415,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":14.800601577,"data":"model results found: ['Decision Tree', 'Random Forest', 'AdaBoost', 'Gradient Boosting (sklearn)', 'XGBoost', 'LightGBM', 'CatBoost', 'HistGradientBoosting (extra)']\n"}
+,{"stream_name":"stdout","time":30.371140735,"data":"all figures saved in /kaggle/working/figures\n"}
+,{"stream_name":"stderr","time":33.999365208,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":33.999401422,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":34.18856047,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":34.188597961,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":35.151437458,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":35.284008655,"data":"[NbConvertApp] Writing 2042117 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":38.483412759,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":39.267932709,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":39.267972663,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.268386093,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.268700108,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.268966091,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.2691962,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.269424194,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.269636863,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.269980412,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.270201823,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.270437978,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.270624625,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.270827725,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.271065987,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.271313232,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.271532567,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.271724833,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.271945297,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.272172234,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.272424119,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":39.272769334,"data":"[NbConvertApp] Writing 407262 bytes to __results__.html\n"}
+]

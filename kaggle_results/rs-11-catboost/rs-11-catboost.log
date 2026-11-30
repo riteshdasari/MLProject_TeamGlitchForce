@@ -1,0 +1,40 @@
+[{"stream_name":"stderr","time":7.39952969,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.399566967,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.399573182,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.399577408,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.96588361,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.965911128,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.9659164019999995,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.96592048,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.103683632,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":10.667550629,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":13.61393056,"data":"catboost 1.2.10 | device: GPU\n"}
+,{"stream_name":"stdout","time":187.481049654,"data":"scikit-learn 1.6.1 | 57 numeric + 7 categorical features | 4 CPU cores\n"}
+,{"stream_name":"stdout","time":188.542803814,"data":"seasonal  train 2021-01-16 .. 2023-01-15 (1,828,877 rows) | scored 2023-01-16 .. 2023-06-04 (457,167 rows, 3,909 series)\n"}
+,{"stream_name":"stdout","time":189.101916207,"data":"recent    train 2021-08-28 .. 2023-08-27 (2,091,902 rows) | scored 2023-08-28 .. 2024-01-14 (473,710 rows, 4,200 series)\n"}
+,{"stream_name":"stdout","time":271.436676032,"data":"GPU check (300 rounds, 200k days): GPU WAPE 0.9905 vs CPU WAPE 0.2411\n"}
+,{"stream_name":"stdout","time":271.436713518,"data":"GPU result is not equal to CPU -\u003e using the CPU\n"}
+,{"stream_name":"stdout","time":271.436719398,"data":"CatBoost runs on: CPU\n"}
+,{"stream_name":"stdout","time":271.436724123,"data":"tuning rows per fold: 300000 | final rows: 800000\n"}
+,{"stream_name":"stdout","time":1655.207651524,"data":"[search] setting 0 (04b): depth=8, l2_leaf_reg=3, random_strength=1, tweedie_variance_power=1.2 mean WAPE 0.2274  (seasonal 0.2199, recent 0.2349)  at 1400 trees/rounds  | 1379s\n"}
+,{"stream_name":"stdout","time":2255.180244474,"data":"[search] setting 1: tweedie_variance_power=1.35, random_strength=1, l2_leaf_reg=10, depth=6 mean WAPE 0.2365  (seasonal 0.2282, recent 0.2449)  at 300 trees/rounds  | 596s\n"}
+,{"stream_name":"stdout","time":3448.441365583,"data":"[search] setting 2: tweedie_variance_power=1.2, random_strength=0.5, l2_leaf_reg=1, depth=8 mean WAPE 0.2294  (seasonal 0.2224, recent 0.2365)  at 1100 trees/rounds  | 1189s\n"}
+,{"stream_name":"stdout","time":4504.586522248,"data":"[search] setting 3: tweedie_variance_power=1.35, random_strength=2, l2_leaf_reg=1, depth=10 mean WAPE 0.2364  (seasonal 0.2297, recent 0.2431)  at 300 trees/rounds  | 1052s\n"}
+,{"stream_name":"stdout","time":5095.195597273,"data":"[search] setting 4: tweedie_variance_power=1.35, random_strength=1, l2_leaf_reg=3, depth=6 mean WAPE 0.2415  (seasonal 0.2315, recent 0.2514)  at 200 trees/rounds  | 587s\n"}
+,{"stream_name":"stdout","time":5856.174222096,"data":"[search] setting 5: tweedie_variance_power=1.5, random_strength=2, l2_leaf_reg=3, depth=10 mean WAPE 0.2391  (seasonal 0.2338, recent 0.2444)  at 200 trees/rounds  | 757s\n"}
+,{"stream_name":"stdout","time":6591.061746909,"data":"[PCA] setting 0 (04b): depth=8, l2_leaf_reg=3, random_strength=1, tweedie_variance_power=1.2 + PCA mean WAPE 0.2596  (seasonal 0.2436, recent 0.2756)  at 700 trees/rounds  | 726s\n"}
+,{"stream_name":"stdout","time":6591.062641343,"data":"CHOSEN: setting 0 (04b): depth=8, l2_leaf_reg=3, random_strength=1, tweedie_variance_power=1.2 with 1400 rounds\n"}
+,{"stream_name":"stdout","time":6591.260831676,"data":"chosen setting: setting 0 (04b): depth=8, l2_leaf_reg=3, random_strength=1, tweedie_variance_power=1.2 | PCA twin: setting 0 (04b): depth=8, l2_leaf_reg=3, random_strength=1, tweedie_variance_power=1.2 + PCA\n"}
+,{"stream_name":"stdout","time":6592.221185425,"data":"test      train 2022-01-15 .. 2024-01-14 (2,213,855 rows) | scored 2024-01-15 .. 2024-06-02 (475,931 rows, 4,096 series)\n"}
+,{"stream_name":"stdout","time":8228.426380661,"data":"test window 2024-01-15 .. 2024-06-02: 475,931 rows, 4,096 series\n"}
+,{"stream_name":"stdout","time":8228.428527753,"data":"Test WAPE by type of day:\n"}
+,{"stream_name":"stdout","time":8229.002710905,"data":"saved results_catboost.json and pred_catboost.parquet (forecasts kept so the stocking-cost metric can be added later)\n"}
+,{"stream_name":"stderr","time":8232.608253565,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8232.608293665,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8232.756403311,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8232.756446117,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8233.596686845,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":8233.683102509,"data":"[NbConvertApp] Writing 41629 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":8236.288538228,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8236.877191452,"data":"[NbConvertApp] Writing 395621 bytes to __results__.html\n"}
+]

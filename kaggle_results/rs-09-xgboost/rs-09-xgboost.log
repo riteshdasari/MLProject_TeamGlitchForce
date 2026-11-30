@@ -1,0 +1,43 @@
+[{"stream_name":"stderr","time":8.956145452,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.956251312,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.956256602,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.956259573,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.618510344,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.618539932000001,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.618545119,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.618549749,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.206931657,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":12.899829513,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":15.647617358,"data":"xgboost 3.4.1 | device: cuda\n"}
+,{"stream_name":"stdout","time":215.969965068,"data":"scikit-learn 1.6.1 | 57 numeric + 7 categorical features | 4 CPU cores\n"}
+,{"stream_name":"stdout","time":217.059345632,"data":"seasonal  train 2021-01-16 .. 2023-01-15 (1,828,877 rows) | scored 2023-01-16 .. 2023-06-04 (457,167 rows, 3,909 series)\n"}
+,{"stream_name":"stdout","time":217.634862935,"data":"recent    train 2021-08-28 .. 2023-08-27 (2,091,902 rows) | scored 2023-08-28 .. 2024-01-14 (473,710 rows, 4,200 series)\n"}
+,{"stream_name":"stdout","time":352.596655607,"data":"[search] setting 0 (04b): max_depth=8, min_child_weight=1, subsample=0.7, colsample_bytree=0.8, reg_lambda=1, max_delta_step=0.7, tweedie_variance_power=1.2 mean WAPE 0.2246  (seasonal 0.2154, recent 0.2339)  at 1357 trees/rounds  | 128s\n"}
+,{"stream_name":"stdout","time":499.244272459,"data":"[search] setting 1: tweedie_variance_power=1.1, subsample=0.9, reg_lambda=10, min_child_weight=1, max_depth=10, max_delta_step=0.7, colsample_bytree=0.7 mean WAPE 0.2250  (seasonal 0.2170, recent 0.2331)  at 893 trees/rounds  | 140s\n"}
+,{"stream_name":"stdout","time":661.405711258,"data":"[search] setting 2: tweedie_variance_power=1.5, subsample=0.9, reg_lambda=10, min_child_weight=10, max_depth=10, max_delta_step=0.35, colsample_bytree=0.7 mean WAPE 0.2212  (seasonal 0.2139, recent 0.2284)  at 1370 trees/rounds  | 155s\n"}
+,{"stream_name":"stdout","time":750.058373785,"data":"[search] setting 3: tweedie_variance_power=1.1, subsample=0.7, reg_lambda=1, min_child_weight=10, max_depth=8, max_delta_step=1.5, colsample_bytree=0.9 mean WAPE 0.2670  (seasonal 0.2479, recent 0.2861)  at 335 trees/rounds  | 82s\n"}
+,{"stream_name":"stdout","time":938.187290492,"data":"[search] setting 4: tweedie_variance_power=1.5, subsample=0.7, reg_lambda=1, min_child_weight=10, max_depth=10, max_delta_step=1.5, colsample_bytree=0.7 mean WAPE 0.2310  (seasonal 0.2230, recent 0.2389)  at 1594 trees/rounds  | 181s\n"}
+,{"stream_name":"stdout","time":1079.774383616,"data":"[search] setting 5: tweedie_variance_power=1.5, subsample=0.7, reg_lambda=10, min_child_weight=50, max_depth=6, max_delta_step=1.5, colsample_bytree=0.7 mean WAPE 0.2353  (seasonal 0.2218, recent 0.2487)  at 2032 trees/rounds  | 135s\n"}
+,{"stream_name":"stdout","time":1166.02211147,"data":"[search] setting 6: tweedie_variance_power=1.2, subsample=0.7, reg_lambda=10, min_child_weight=10, max_depth=6, max_delta_step=0.7, colsample_bytree=0.9 mean WAPE 0.2928  (seasonal 0.2724, recent 0.3133)  at 247 trees/rounds  | 80s\n"}
+,{"stream_name":"stdout","time":1323.889593664,"data":"[search] setting 7: tweedie_variance_power=1.2, subsample=0.9, reg_lambda=1, min_child_weight=50, max_depth=10, max_delta_step=0.7, colsample_bytree=0.5 mean WAPE 0.2243  (seasonal 0.2167, recent 0.2319)  at 1315 trees/rounds  | 151s\n"}
+,{"stream_name":"stdout","time":1474.422536734,"data":"[search] setting 8: tweedie_variance_power=1.5, subsample=0.9, reg_lambda=1, min_child_weight=10, max_depth=6, max_delta_step=0.7, colsample_bytree=0.7 mean WAPE 0.2190  (seasonal 0.2116, recent 0.2264)  at 2390 trees/rounds  | 143s\n"}
+,{"stream_name":"stdout","time":1612.362899887,"data":"[search] setting 9: tweedie_variance_power=1.35, subsample=0.9, reg_lambda=1, min_child_weight=50, max_depth=8, max_delta_step=0.7, colsample_bytree=0.9 mean WAPE 0.2246  (seasonal 0.2170, recent 0.2323)  at 1572 trees/rounds  | 131s\n"}
+,{"stream_name":"stdout","time":1717.588391962,"data":"[search] setting 10: tweedie_variance_power=1.1, subsample=0.7, reg_lambda=10, min_child_weight=10, max_depth=6, max_delta_step=0.7, colsample_bytree=0.7 mean WAPE 0.2806  (seasonal 0.2699, recent 0.2912)  at 251 trees/rounds  | 99s\n"}
+,{"stream_name":"stdout","time":1823.124954642,"data":"[search] setting 11: tweedie_variance_power=1.35, subsample=0.7, reg_lambda=10, min_child_weight=10, max_depth=6, max_delta_step=1.5, colsample_bytree=0.5 mean WAPE 0.3377  (seasonal 0.3373, recent 0.3381)  at 205 trees/rounds  | 99s\n"}
+,{"stream_name":"stdout","time":1962.726900566,"data":"[search] setting 12: tweedie_variance_power=1.2, subsample=0.7, reg_lambda=1, min_child_weight=50, max_depth=10, max_delta_step=0.7, colsample_bytree=0.7 mean WAPE 0.2253  (seasonal 0.2198, recent 0.2307)  at 821 trees/rounds  | 133s\n"}
+,{"stream_name":"stdout","time":2061.621034841,"data":"[PCA] setting 8: tweedie_variance_power=1.5, subsample=0.9, reg_lambda=1, min_child_weight=10, max_depth=6, max_delta_step=0.7, colsample_bytree=0.7 + PCA mean WAPE 0.2506  (seasonal 0.2364, recent 0.2649)  at 1077 trees/rounds  | 66s\n"}
+,{"stream_name":"stdout","time":2061.667730949,"data":"CHOSEN: setting 8: tweedie_variance_power=1.5, subsample=0.9, reg_lambda=1, min_child_weight=10, max_depth=6, max_delta_step=0.7, colsample_bytree=0.7 with 2390 rounds\n"}
+,{"stream_name":"stdout","time":2061.82394008,"data":"chosen setting: setting 8: tweedie_variance_power=1.5, subsample=0.9, reg_lambda=1, min_child_weight=10, max_depth=6, max_delta_step=0.7, colsample_bytree=0.7 | PCA twin: setting 8: tweedie_variance_power=1.5, subsample=0.9, reg_lambda=1, min_child_weight=10, max_depth=6, max_delta_step=0.7, colsample_bytree=0.7 + PCA\n"}
+,{"stream_name":"stdout","time":2062.790419876,"data":"test      train 2022-01-15 .. 2024-01-14 (2,213,855 rows) | scored 2024-01-15 .. 2024-06-02 (475,931 rows, 4,096 series)\n"}
+,{"stream_name":"stdout","time":2185.983437349,"data":"test window 2024-01-15 .. 2024-06-02: 475,931 rows, 4,096 series\n"}
+,{"stream_name":"stdout","time":2185.985689661,"data":"Test WAPE by type of day:\n"}
+,{"stream_name":"stdout","time":2186.578575543,"data":"saved results_xgboost.json and pred_xgboost.parquet (forecasts kept so the stocking-cost metric can be added later)\n"}
+,{"stream_name":"stderr","time":2190.418261704,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2190.418304608,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2190.641856475,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2190.641885957,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2191.633035389,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2191.724279064,"data":"[NbConvertApp] Writing 45591 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2194.406015037,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2195.026384699,"data":"[NbConvertApp] Writing 389774 bytes to __results__.html\n"}
+]

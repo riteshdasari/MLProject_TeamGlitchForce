@@ -1,0 +1,9 @@
+{
+"meta":{"test_sets":[],"test_metrics":[],"learn_metrics":[{"best_value":"Min","name":"Tweedie:variance_power=1.2"}],"launch_mode":"Train","parameters":"","iteration_count":5,"learn_sets":["learn"],"name":"experiment"},
+"iterations":[
+{"learn":[8.731052734],"iteration":0,"passed_time":0.1154618248,"remaining_time":0.4618472992},
+{"learn":[8.719960937],"iteration":1,"passed_time":0.1199608561,"remaining_time":0.1799412842},
+{"learn":[8.710712891],"iteration":2,"passed_time":0.124208193,"remaining_time":0.08280546203},
+{"learn":[8.703150391],"iteration":3,"passed_time":0.1285912185,"remaining_time":0.03214780462},
+{"learn":[8.696616211],"iteration":4,"passed_time":0.1330862217,"remaining_time":0}
+]}

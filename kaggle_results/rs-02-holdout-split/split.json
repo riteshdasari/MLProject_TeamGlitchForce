@@ -1,0 +1,28 @@
+{
+  "dataset": "rohlik (Kaggle original files)",
+  "first_day": "2020-08-01",
+  "last_day": "2024-06-02",
+  "D": 1402,
+  "n_test": 140,
+  "test_start": "2024-01-15",
+  "train_days": 730,
+  "horizon_rule_days": 14,
+  "folds": {
+    "seasonal": {
+      "train_start": "2021-01-16",
+      "val_start": "2023-01-16",
+      "val_end": "2023-06-04"
+    },
+    "recent": {
+      "train_start": "2021-08-28",
+      "val_start": "2023-08-28",
+      "val_end": "2024-01-14"
+    }
+  },
+  "final": {
+    "train_start": "2022-01-15",
+    "test_start": "2024-01-15",
+    "test_end": "2024-06-02"
+  },
+  "excluded_test_series": 106
+}

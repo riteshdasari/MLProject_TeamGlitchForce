@@ -1,0 +1,463 @@
+experiment,variant,fold,segment,rows,WAPE,bias
+baselines,"same weekday, mean of last 4 (t-14..t-35)",seasonal,all,457167,0.30179323071329406,-0.010567545331670267
+baselines,"same weekday, mean of last 4 (t-14..t-35)",seasonal,holiday days,19828,0.41324836153780825,0.11741857870901601
+baselines,"same weekday, mean of last 4 (t-14..t-35)",seasonal,1-3 days before holiday,32172,0.30629457002402416,-0.10002323979275785
+baselines,"same weekday, mean of last 4 (t-14..t-35)",seasonal,promo day (types 0-5),40385,0.46584989407794664,-0.39613059575385084
+baselines,"same weekday, mean of last 4 (t-14..t-35)",seasonal,type-6 promo day,29175,0.40487194342094174,0.13130176462898535
+baselines,"same weekday, mean of last 4 (t-14..t-35)",seasonal,back after gap >= 14 days,682,0.7952317615941232,-0.600344545455918
+baselines,"same weekday, mean of last 4 (t-14..t-35)",seasonal,history < 56 days,4790,0.5554928834992423,-0.16791947711234032
+baselines,28-day mean ending t-14,seasonal,all,457167,0.3113403602622887,-0.013183224813358221
+baselines,28-day mean ending t-14,seasonal,holiday days,19828,0.41355496745357606,0.11407008977169804
+baselines,28-day mean ending t-14,seasonal,1-3 days before holiday,32172,0.3207708404185086,-0.09286538473909199
+baselines,28-day mean ending t-14,seasonal,promo day (types 0-5),40385,0.47473348699152623,-0.399472401835628
+baselines,28-day mean ending t-14,seasonal,type-6 promo day,29175,0.413023649071656,0.14877814057296634
+baselines,28-day mean ending t-14,seasonal,back after gap >= 14 days,682,0.7863881459375017,-0.6052231321911146
+baselines,28-day mean ending t-14,seasonal,history < 56 days,4790,0.5501875695929681,-0.20095690211162479
+baselines,"same weekday, mean of last 4 (t-14..t-35)",recent,all,473710,0.3142350768884775,-0.06544543081816015
+baselines,"same weekday, mean of last 4 (t-14..t-35)",recent,holiday days,20609,0.5423908041685347,0.18955423732640325
+baselines,"same weekday, mean of last 4 (t-14..t-35)",recent,1-3 days before holiday,48030,0.3625053349597824,-0.09040207222928283
+baselines,"same weekday, mean of last 4 (t-14..t-35)",recent,promo day (types 0-5),45399,0.44535706901886424,-0.36729317707118053
+baselines,"same weekday, mean of last 4 (t-14..t-35)",recent,type-6 promo day,33732,0.3668867874538789,0.035388568667626824
+baselines,"same weekday, mean of last 4 (t-14..t-35)",recent,back after gap >= 14 days,939,0.8507097852296361,-0.6222759080795068
+baselines,"same weekday, mean of last 4 (t-14..t-35)",recent,history < 56 days,1752,0.4369128312494789,-0.2659561348357537
+baselines,28-day mean ending t-14,recent,all,473710,0.3248770514668985,-0.07175219483251165
+baselines,28-day mean ending t-14,recent,holiday days,20609,0.5450671865963641,0.19576649020176295
+baselines,28-day mean ending t-14,recent,1-3 days before holiday,48030,0.3823481317255732,-0.11601893606474606
+baselines,28-day mean ending t-14,recent,promo day (types 0-5),45399,0.4549282505562537,-0.3760998062950619
+baselines,28-day mean ending t-14,recent,type-6 promo day,33732,0.37322034205658766,0.038084229412365014
+baselines,28-day mean ending t-14,recent,back after gap >= 14 days,939,0.848181958361638,-0.6404187660607555
+baselines,28-day mean ending t-14,recent,history < 56 days,1752,0.44493549962504536,-0.2972943959148644
+4 ablation,F1 sales history,seasonal,all,457167,0.3489716397529679,0.10766941556795699
+4 ablation,F1 sales history,seasonal,holiday days,19828,0.5053665692651227,0.2621718075821768
+4 ablation,F1 sales history,seasonal,1-3 days before holiday,32172,0.3533414170849356,0.024140193378711677
+4 ablation,F1 sales history,seasonal,promo day (types 0-5),40385,0.425939922709688,-0.33419841377926335
+4 ablation,F1 sales history,seasonal,type-6 promo day,29175,0.44311867683877665,0.25323358258750367
+4 ablation,F1 sales history,seasonal,back after gap >= 14 days,682,0.6904761276663419,-0.3971421821966436
+4 ablation,F1 sales history,seasonal,history < 56 days,4790,0.4763133873261309,-0.056643425903880246
+4 ablation,F1 sales history,recent,all,473710,0.3077326567571974,-0.06770245870327266
+4 ablation,F1 sales history,recent,holiday days,20609,0.5243905881660454,0.162552263183485
+4 ablation,F1 sales history,recent,1-3 days before holiday,48030,0.362422281890278,-0.11259679044859872
+4 ablation,F1 sales history,recent,promo day (types 0-5),45399,0.4403730843409305,-0.37013038650270197
+4 ablation,F1 sales history,recent,type-6 promo day,33732,0.3276691478773813,0.013968412659854934
+4 ablation,F1 sales history,recent,back after gap >= 14 days,939,0.6948426884326956,-0.35599404474747715
+4 ablation,F1 sales history,recent,history < 56 days,1752,0.38012641252638424,-0.15591084485437756
+4 ablation,+ F2 calendar,seasonal,all,457167,0.30903187785828184,0.062442682314199
+4 ablation,+ F2 calendar,seasonal,holiday days,19828,0.3660883964935015,0.025199562436926937
+4 ablation,+ F2 calendar,seasonal,1-3 days before holiday,32172,0.31541240560533707,-0.006479719692175693
+4 ablation,+ F2 calendar,seasonal,promo day (types 0-5),40385,0.42903974554267854,-0.34066412510801
+4 ablation,+ F2 calendar,seasonal,type-6 promo day,29175,0.36607885806957985,0.1604121714781892
+4 ablation,+ F2 calendar,seasonal,back after gap >= 14 days,682,0.6566575391655325,-0.3736268373749291
+4 ablation,+ F2 calendar,seasonal,history < 56 days,4790,0.478898086928795,0.010209853455239924
+4 ablation,+ F2 calendar,recent,all,473710,0.28632075708661,-0.01981416469438486
+4 ablation,+ F2 calendar,recent,holiday days,20609,0.37307511189804027,-0.057204173936307674
+4 ablation,+ F2 calendar,recent,1-3 days before holiday,48030,0.31712514269953523,-0.02789498631196494
+4 ablation,+ F2 calendar,recent,promo day (types 0-5),45399,0.41800259193155287,-0.3373591034083302
+4 ablation,+ F2 calendar,recent,type-6 promo day,33732,0.3166915422369909,0.06134821474549055
+4 ablation,+ F2 calendar,recent,back after gap >= 14 days,939,0.6904604604844055,-0.29356543015673053
+4 ablation,+ F2 calendar,recent,history < 56 days,1752,0.36932260066307676,-0.12322445512795621
+4 ablation,+ F3 price & promotions,seasonal,all,457167,0.21341207688986139,0.020722645318565082
+4 ablation,+ F3 price & promotions,seasonal,holiday days,19828,0.28245506406050064,0.014405434490208454
+4 ablation,+ F3 price & promotions,seasonal,1-3 days before holiday,32172,0.23339451678803871,-0.025425220651141094
+4 ablation,+ F3 price & promotions,seasonal,promo day (types 0-5),40385,0.2588152832299857,-0.007032093301787032
+4 ablation,+ F3 price & promotions,seasonal,type-6 promo day,29175,0.3182344220683889,0.13487439003127982
+4 ablation,+ F3 price & promotions,seasonal,back after gap >= 14 days,682,0.6309457257845171,-0.3676940099732457
+4 ablation,+ F3 price & promotions,seasonal,history < 56 days,4790,0.4138218003964268,0.039352663793634515
+4 ablation,+ F3 price & promotions,recent,all,473710,0.22525231456071523,-0.03085036660519306
+4 ablation,+ F3 price & promotions,recent,holiday days,20609,0.33269172558973253,-0.07123199651779409
+4 ablation,+ F3 price & promotions,recent,1-3 days before holiday,48030,0.2629406060679258,-0.03681383722988072
+4 ablation,+ F3 price & promotions,recent,promo day (types 0-5),45399,0.2622778307254029,-0.0323238613865733
+4 ablation,+ F3 price & promotions,recent,type-6 promo day,33732,0.28865284256208834,0.04195301171515933
+4 ablation,+ F3 price & promotions,recent,back after gap >= 14 days,939,0.6502173246867808,-0.30577933916413225
+4 ablation,+ F3 price & promotions,recent,history < 56 days,1752,0.32913829004010475,-0.08353124525010609
+4 ablation,+ F4 lagged availability/orders (BASE),seasonal,all,457167,0.21548753643572313,0.02627234302958416
+4 ablation,+ F4 lagged availability/orders (BASE),seasonal,holiday days,19828,0.28397059671723834,0.010401250292794378
+4 ablation,+ F4 lagged availability/orders (BASE),seasonal,1-3 days before holiday,32172,0.23177752686577802,-0.03314883079435339
+4 ablation,+ F4 lagged availability/orders (BASE),seasonal,promo day (types 0-5),40385,0.2588285491900566,-0.006629724479516577
+4 ablation,+ F4 lagged availability/orders (BASE),seasonal,type-6 promo day,29175,0.326956573338004,0.15344131949990616
+4 ablation,+ F4 lagged availability/orders (BASE),seasonal,back after gap >= 14 days,682,0.6442420203210155,-0.41247997996353253
+4 ablation,+ F4 lagged availability/orders (BASE),seasonal,history < 56 days,4790,0.40722961300240945,0.05386030404820939
+4 ablation,+ F4 lagged availability/orders (BASE),recent,all,473710,0.22217750047489054,-0.03496601798003266
+4 ablation,+ F4 lagged availability/orders (BASE),recent,holiday days,20609,0.3382449536958682,-0.06625832004250226
+4 ablation,+ F4 lagged availability/orders (BASE),recent,1-3 days before holiday,48030,0.26008643733091735,-0.03848202707644464
+4 ablation,+ F4 lagged availability/orders (BASE),recent,promo day (types 0-5),45399,0.2587432890709422,-0.04077552140798129
+4 ablation,+ F4 lagged availability/orders (BASE),recent,type-6 promo day,33732,0.28424623884064426,0.028307731080658247
+4 ablation,+ F4 lagged availability/orders (BASE),recent,back after gap >= 14 days,939,0.6467417269593146,-0.334387345041725
+4 ablation,+ F4 lagged availability/orders (BASE),recent,history < 56 days,1752,0.3299195474190384,-0.08625059491309807
+4 ablation,+ F5 family/hierarchy,seasonal,all,457167,0.21568307193713435,0.022684398680679785
+4 ablation,+ F5 family/hierarchy,seasonal,holiday days,19828,0.28627256251918515,-0.0037534685493210386
+4 ablation,+ F5 family/hierarchy,seasonal,1-3 days before holiday,32172,0.235338988001759,-0.036426932383561324
+4 ablation,+ F5 family/hierarchy,seasonal,promo day (types 0-5),40385,0.25738457196674397,-0.006416073389273605
+4 ablation,+ F5 family/hierarchy,seasonal,type-6 promo day,29175,0.3255668016876105,0.14914470639933367
+4 ablation,+ F5 family/hierarchy,seasonal,back after gap >= 14 days,682,0.6446825980894499,-0.40140290506444115
+4 ablation,+ F5 family/hierarchy,seasonal,history < 56 days,4790,0.4068983458702302,0.03665608808936924
+4 ablation,+ F5 family/hierarchy,recent,all,473710,0.22080534580620426,-0.03638087696195278
+4 ablation,+ F5 family/hierarchy,recent,holiday days,20609,0.3361164305877006,-0.07276400746279157
+4 ablation,+ F5 family/hierarchy,recent,1-3 days before holiday,48030,0.2590566822340118,-0.04205053670520257
+4 ablation,+ F5 family/hierarchy,recent,promo day (types 0-5),45399,0.25649972576570074,-0.035979266555837476
+4 ablation,+ F5 family/hierarchy,recent,type-6 promo day,33732,0.28564693326366264,0.028406420964445196
+4 ablation,+ F5 family/hierarchy,recent,back after gap >= 14 days,939,0.6465338186679381,-0.3033477425493614
+4 ablation,+ F5 family/hierarchy,recent,history < 56 days,1752,0.326667670313348,-0.0785555249049818
+4 ablation,+ F6 smoothed level,seasonal,all,457167,0.22489020473239446,0.008457809727242525
+4 ablation,+ F6 smoothed level,seasonal,holiday days,19828,0.2900230384299319,-0.00042042060327154916
+4 ablation,+ F6 smoothed level,seasonal,1-3 days before holiday,32172,0.24341243113497646,-0.04835734679160135
+4 ablation,+ F6 smoothed level,seasonal,promo day (types 0-5),40385,0.26524591016819415,-0.01276664126658536
+4 ablation,+ F6 smoothed level,seasonal,type-6 promo day,29175,0.32972851472141007,0.10883854337659207
+4 ablation,+ F6 smoothed level,seasonal,back after gap >= 14 days,682,0.7999078780647131,-0.734956167723019
+4 ablation,+ F6 smoothed level,seasonal,history < 56 days,4790,0.4058887431193764,-0.0052865675991862135
+4 ablation,+ F6 smoothed level,recent,all,473710,0.2309911257774358,-0.059950202455047404
+4 ablation,+ F6 smoothed level,recent,holiday days,20609,0.3378885367064076,-0.08591848598501593
+4 ablation,+ F6 smoothed level,recent,1-3 days before holiday,48030,0.2648936652018116,-0.06419865625710235
+4 ablation,+ F6 smoothed level,recent,promo day (types 0-5),45399,0.263518756600801,-0.06376518472704995
+4 ablation,+ F6 smoothed level,recent,type-6 promo day,33732,0.28894330674387947,0.005210894276030388
+4 ablation,+ F6 smoothed level,recent,back after gap >= 14 days,939,0.7663680913697034,-0.618221132874629
+4 ablation,+ F6 smoothed level,recent,history < 56 days,1752,0.34087575161896655,-0.09895272485940163
+5 reference,3rd-place set (adapted),seasonal,all,457167,0.30584669966015476,0.07040121242764187
+5 reference,3rd-place set (adapted),seasonal,holiday days,19828,0.3813451520952379,0.09401621071909078
+5 reference,3rd-place set (adapted),seasonal,1-3 days before holiday,32172,0.30591734397986814,-0.028106607470349623
+5 reference,3rd-place set (adapted),seasonal,promo day (types 0-5),40385,0.32407113316669717,0.044407284156673985
+5 reference,3rd-place set (adapted),seasonal,type-6 promo day,29175,0.4035762675728468,0.14103735606919862
+5 reference,3rd-place set (adapted),seasonal,back after gap >= 14 days,682,0.934564993128778,-0.9265739947805217
+5 reference,3rd-place set (adapted),seasonal,history < 56 days,4790,0.5238289414524406,0.034349524255111584
+5 reference,3rd-place set (adapted),recent,all,473710,0.27239868473260387,-0.08752710586925229
+5 reference,3rd-place set (adapted),recent,holiday days,20609,0.3574884496293362,-0.0990696902078882
+5 reference,3rd-place set (adapted),recent,1-3 days before holiday,48030,0.2972431022146521,-0.11322511885983703
+5 reference,3rd-place set (adapted),recent,promo day (types 0-5),45399,0.30788843680014966,-0.12507061766619454
+5 reference,3rd-place set (adapted),recent,type-6 promo day,33732,0.32181799953567847,-0.04640050496382016
+5 reference,3rd-place set (adapted),recent,back after gap >= 14 days,939,0.8426977077293305,-0.8082415929464459
+5 reference,3rd-place set (adapted),recent,history < 56 days,1752,0.38814993483637394,-0.15494185373916372
+5 reference,our BASE (F1-F4),seasonal,all,457167,0.21548760068345627,0.02627247786821267
+5 reference,our BASE (F1-F4),seasonal,holiday days,19828,0.2839705967172306,0.010401250292754585
+5 reference,our BASE (F1-F4),seasonal,1-3 days before holiday,32172,0.2317775148698869,-0.03314881879846317
+5 reference,our BASE (F1-F4),seasonal,promo day (types 0-5),40385,0.25882854919005677,-0.0066297244795165975
+5 reference,our BASE (F1-F4),seasonal,type-6 promo day,29175,0.3269570063977538,0.15344305429349506
+5 reference,our BASE (F1-F4),seasonal,back after gap >= 14 days,682,0.6442420203210173,-0.4124799799635365
+5 reference,our BASE (F1-F4),seasonal,history < 56 days,4790,0.40724146484330165,0.0538834834104176
+5 reference,our BASE (F1-F4),recent,all,473710,0.22217750047489132,-0.03496601798002309
+5 reference,our BASE (F1-F4),recent,holiday days,20609,0.3382449536958822,-0.06625832004249618
+5 reference,our BASE (F1-F4),recent,1-3 days before holiday,48030,0.26008643733091763,-0.03848202707643259
+5 reference,our BASE (F1-F4),recent,promo day (types 0-5),45399,0.25874328907094585,-0.040775521407988805
+5 reference,our BASE (F1-F4),recent,type-6 promo day,33732,0.28424623884063366,0.028307731080698208
+5 reference,our BASE (F1-F4),recent,back after gap >= 14 days,939,0.6467417269593233,-0.3343873450416981
+5 reference,our BASE (F1-F4),recent,history < 56 days,1752,0.32991954741901913,-0.08625059491304879
+6 winners,BASE,seasonal,all,457167,0.21548753643572321,0.026272343029584474
+6 winners,BASE,seasonal,holiday days,19828,0.28397059671723895,0.010401250292794787
+6 winners,BASE,seasonal,1-3 days before holiday,32172,0.23177752686577827,-0.03314883079435351
+6 winners,BASE,seasonal,promo day (types 0-5),40385,0.25882854919005693,-0.006629724479514539
+6 winners,BASE,seasonal,type-6 promo day,29175,0.3269565733380033,0.15344131949990453
+6 winners,BASE,seasonal,back after gap >= 14 days,682,0.6442420203210167,-0.4124799799635358
+6 winners,BASE,seasonal,history < 56 days,4790,0.40722961300240845,0.05386030404820924
+6 winners,BASE,recent,all,473710,0.22217750047489054,-0.03496601798003262
+6 winners,BASE,recent,holiday days,20609,0.33824495369586816,-0.06625832004250223
+6 winners,BASE,recent,1-3 days before holiday,48030,0.26008643733091735,-0.038482027076444596
+6 winners,BASE,recent,promo day (types 0-5),45399,0.2587432890709422,-0.040775521407981234
+6 winners,BASE,recent,type-6 promo day,33732,0.28424623884064426,0.02830773108065825
+6 winners,BASE,recent,back after gap >= 14 days,939,0.6467417269593151,-0.33438734504172235
+6 winners,BASE,recent,history < 56 days,1752,0.32991954741903823,-0.08625059491309793
+6 winners,+ W1 price vs category,seasonal,all,457167,0.2162197470632967,0.024522080016606888
+6 winners,+ W1 price vs category,seasonal,holiday days,19828,0.2876475328807333,0.008846654523399406
+6 winners,+ W1 price vs category,seasonal,1-3 days before holiday,32172,0.23473339330057258,-0.03386274956102774
+6 winners,+ W1 price vs category,seasonal,promo day (types 0-5),40385,0.26031582188127295,-0.006257347088023386
+6 winners,+ W1 price vs category,seasonal,type-6 promo day,29175,0.3263805780755839,0.14747739422423028
+6 winners,+ W1 price vs category,seasonal,back after gap >= 14 days,682,0.6571938013335273,-0.330796079846694
+6 winners,+ W1 price vs category,seasonal,history < 56 days,4790,0.4104375086216069,0.06424459777446152
+6 winners,+ W1 price vs category,recent,all,473710,0.22196066955403004,-0.03300353515575954
+6 winners,+ W1 price vs category,recent,holiday days,20609,0.3348497985469914,-0.07498071733172479
+6 winners,+ W1 price vs category,recent,1-3 days before holiday,48030,0.2625346564858162,-0.044030171559421884
+6 winners,+ W1 price vs category,recent,promo day (types 0-5),45399,0.2562396467666686,-0.030349902058121388
+6 winners,+ W1 price vs category,recent,type-6 promo day,33732,0.2868952367065024,0.03489207121313236
+6 winners,+ W1 price vs category,recent,back after gap >= 14 days,939,0.6436710385936174,-0.31561097327968146
+6 winners,+ W1 price vs category,recent,history < 56 days,1752,0.3241367045948477,-0.0728578065631015
+6 winners,+ W2 price-based estimate,seasonal,all,457167,0.2110610194116572,0.000215298872377709
+6 winners,+ W2 price-based estimate,seasonal,holiday days,19828,0.2803876372102995,-0.008778252980893525
+6 winners,+ W2 price-based estimate,seasonal,1-3 days before holiday,32172,0.23387376830953366,-0.04342335473022058
+6 winners,+ W2 price-based estimate,seasonal,promo day (types 0-5),40385,0.25995105732457163,-0.026716562106514664
+6 winners,+ W2 price-based estimate,seasonal,type-6 promo day,29175,0.30929444265386274,0.10755553429150286
+6 winners,+ W2 price-based estimate,seasonal,back after gap >= 14 days,682,0.6534333240410467,-0.5076029630151033
+6 winners,+ W2 price-based estimate,seasonal,history < 56 days,4790,0.40071247765897633,-0.0019953090541724346
+6 winners,+ W2 price-based estimate,recent,all,473710,0.22217518580816548,-0.030124461118228543
+6 winners,+ W2 price-based estimate,recent,holiday days,20609,0.3343973422942359,-0.06853327300301314
+6 winners,+ W2 price-based estimate,recent,1-3 days before holiday,48030,0.2608009878149317,-0.038496529147103
+6 winners,+ W2 price-based estimate,recent,promo day (types 0-5),45399,0.2598233862646006,-0.04886356865697777
+6 winners,+ W2 price-based estimate,recent,type-6 promo day,33732,0.2859732079843358,0.015915356927185226
+6 winners,+ W2 price-based estimate,recent,back after gap >= 14 days,939,0.6633291506555523,-0.40679053726826087
+6 winners,+ W2 price-based estimate,recent,history < 56 days,1752,0.316035156452217,-0.0765783819140269
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),seasonal,all,457167,0.22531805137593056,0.0025723292981160123
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),seasonal,holiday days,19828,0.29459010463401,-0.009450096876289785
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),seasonal,1-3 days before holiday,32172,0.24350888186133532,-0.05681909609280032
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),seasonal,promo day (types 0-5),40385,0.26678840579675184,-0.04809485423718706
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),seasonal,type-6 promo day,29175,0.32484528900145065,0.08201888847452886
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),seasonal,back after gap >= 14 days,682,0.6144618843419442,-0.24572694644958828
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),seasonal,history < 56 days,4790,0.6572168915547698,-0.47641294825249664
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),recent,all,473710,0.23346431802976902,-0.051033038571222045
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),recent,holiday days,20609,0.3277189653183278,-0.08530665099667782
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),recent,1-3 days before holiday,48030,0.2706307936362081,-0.05720091375246527
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),recent,promo day (types 0-5),45399,0.2699227295181398,-0.07799941929921721
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),recent,type-6 promo day,33732,0.2913233459906651,0.009930509996211466
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),recent,back after gap >= 14 days,939,0.6712156350908662,-0.15260435614727066
+6 winners,+ W3 target encoding - LEAKY (fitted on training rows),recent,history < 56 days,1752,0.6584933657135794,-0.5417792459525509
+6 winners,+ W3 target encoding - past-only,seasonal,all,457167,0.21267237473332445,0.015691587941410845
+6 winners,+ W3 target encoding - past-only,seasonal,holiday days,19828,0.28322628801892635,0.0017114585894298388
+6 winners,+ W3 target encoding - past-only,seasonal,1-3 days before holiday,32172,0.22998254228013756,-0.05175934294187906
+6 winners,+ W3 target encoding - past-only,seasonal,promo day (types 0-5),40385,0.2560395397481159,-0.01654549995855304
+6 winners,+ W3 target encoding - past-only,seasonal,type-6 promo day,29175,0.3126001574826992,0.12215943074396751
+6 winners,+ W3 target encoding - past-only,seasonal,back after gap >= 14 days,682,0.6077155444163149,-0.2806169201142244
+6 winners,+ W3 target encoding - past-only,seasonal,history < 56 days,4790,0.40261344782215525,0.0471122680101856
+6 winners,+ W3 target encoding - past-only,recent,all,473710,0.22139903257077448,-0.037174906703053456
+6 winners,+ W3 target encoding - past-only,recent,holiday days,20609,0.3341193636940547,-0.06653101962282437
+6 winners,+ W3 target encoding - past-only,recent,1-3 days before holiday,48030,0.2583434623052608,-0.04798333292812511
+6 winners,+ W3 target encoding - past-only,recent,promo day (types 0-5),45399,0.2573275285687735,-0.046999891014459144
+6 winners,+ W3 target encoding - past-only,recent,type-6 promo day,33732,0.2826857870673599,0.02419234989871486
+6 winners,+ W3 target encoding - past-only,recent,back after gap >= 14 days,939,0.6312149206683239,-0.18578220560045894
+6 winners,+ W3 target encoding - past-only,recent,history < 56 days,1752,0.3286471959152246,-0.05782596041217023
+6 winners,+ W4 competing availability,seasonal,all,457167,0.21609321663726036,0.025056801515718128
+6 winners,+ W4 competing availability,seasonal,holiday days,19828,0.282246873573917,0.0008116167985579728
+6 winners,+ W4 competing availability,seasonal,1-3 days before holiday,32172,0.23237883650113356,-0.024134777197292286
+6 winners,+ W4 competing availability,seasonal,promo day (types 0-5),40385,0.26085446617902436,-0.005597557470050227
+6 winners,+ W4 competing availability,seasonal,type-6 promo day,29175,0.32007954225131907,0.13432849297619584
+6 winners,+ W4 competing availability,seasonal,back after gap >= 14 days,682,0.6533392135144056,-0.4178710464955064
+6 winners,+ W4 competing availability,seasonal,history < 56 days,4790,0.40686847175809193,0.02559403542771335
+6 winners,+ W4 competing availability,recent,all,473710,0.22199119940055728,-0.03273106520491356
+6 winners,+ W4 competing availability,recent,holiday days,20609,0.3378441657393517,-0.07514532850086028
+6 winners,+ W4 competing availability,recent,1-3 days before holiday,48030,0.25927111975548955,-0.04060638313097119
+6 winners,+ W4 competing availability,recent,promo day (types 0-5),45399,0.2582055327144703,-0.0351585932346426
+6 winners,+ W4 competing availability,recent,type-6 promo day,33732,0.28493212421187614,0.03347910211598011
+6 winners,+ W4 competing availability,recent,back after gap >= 14 days,939,0.6323154681014007,-0.36842645042099686
+6 winners,+ W4 competing availability,recent,history < 56 days,1752,0.3357098854335676,-0.09191050557498014
+6 winners,+ W2 + W3 + W4,seasonal,all,457167,0.21021348150216254,0.001426064513710422
+6 winners,+ W2 + W3 + W4,seasonal,holiday days,19828,0.2831153108023607,0.006992082724879027
+6 winners,+ W2 + W3 + W4,seasonal,1-3 days before holiday,32172,0.23400249185382505,-0.05158755340851649
+6 winners,+ W2 + W3 + W4,seasonal,promo day (types 0-5),40385,0.2584113531407664,-0.02965256070813529
+6 winners,+ W2 + W3 + W4,seasonal,type-6 promo day,29175,0.30636300366161207,0.10491673860041402
+6 winners,+ W2 + W3 + W4,seasonal,back after gap >= 14 days,682,0.623714729929221,-0.4122824037986756
+6 winners,+ W2 + W3 + W4,seasonal,history < 56 days,4790,0.39676447808631915,0.014599568497568577
+6 winners,+ W2 + W3 + W4,recent,all,473710,0.22113883027027306,-0.03561234656423911
+6 winners,+ W2 + W3 + W4,recent,holiday days,20609,0.33254145099424587,-0.0761609024849163
+6 winners,+ W2 + W3 + W4,recent,1-3 days before holiday,48030,0.25549988675737606,-0.04521064238881771
+6 winners,+ W2 + W3 + W4,recent,promo day (types 0-5),45399,0.25834704154481886,-0.048474387667218156
+6 winners,+ W2 + W3 + W4,recent,type-6 promo day,33732,0.2834144057621798,0.017147109014493317
+6 winners,+ W2 + W3 + W4,recent,back after gap >= 14 days,939,0.6338338025563266,-0.33981946606121805
+6 winners,+ W2 + W3 + W4,recent,history < 56 days,1752,0.3264806725188495,-0.059620278115804844
+6 winners,+ W1 + W2 + W3 + W4,seasonal,all,457167,0.21081023401897264,-0.007403294084171854
+6 winners,+ W1 + W2 + W3 + W4,seasonal,holiday days,19828,0.2848476047421129,-0.018836866280892567
+6 winners,+ W1 + W2 + W3 + W4,seasonal,1-3 days before holiday,32172,0.2333528429733315,-0.06577508994197837
+6 winners,+ W1 + W2 + W3 + W4,seasonal,promo day (types 0-5),40385,0.2590512482389832,-0.037381079137404676
+6 winners,+ W1 + W2 + W3 + W4,seasonal,type-6 promo day,29175,0.3031040436487539,0.10100155919645104
+6 winners,+ W1 + W2 + W3 + W4,seasonal,back after gap >= 14 days,682,0.616555332854577,-0.3949723337426126
+6 winners,+ W1 + W2 + W3 + W4,seasonal,history < 56 days,4790,0.39552732114805894,0.013449704936283944
+6 winners,+ W1 + W2 + W3 + W4,recent,all,473710,0.2212745118173385,-0.034765434303512796
+6 winners,+ W1 + W2 + W3 + W4,recent,holiday days,20609,0.33594025139496597,-0.06710246581415823
+6 winners,+ W1 + W2 + W3 + W4,recent,1-3 days before holiday,48030,0.25579463819030385,-0.05412411597130614
+6 winners,+ W1 + W2 + W3 + W4,recent,promo day (types 0-5),45399,0.2571722097593769,-0.0476768556894732
+6 winners,+ W1 + W2 + W3 + W4,recent,type-6 promo day,33732,0.2864920750260294,0.022548256173151555
+6 winners,+ W1 + W2 + W3 + W4,recent,back after gap >= 14 days,939,0.6327438472375312,-0.345059207474151
+6 winners,+ W1 + W2 + W3 + W4,recent,history < 56 days,1752,0.32996220085790867,-0.05514729756596291
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",seasonal,all,457167,0.21166106964327797,-0.006200893269301808
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",seasonal,holiday days,19828,0.2866796288068777,-0.0175955791092742
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",seasonal,1-3 days before holiday,32172,0.23391130439550176,-0.05657934501988938
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",seasonal,promo day (types 0-5),40385,0.26179153701419833,-0.04205397491910837
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",seasonal,type-6 promo day,29175,0.3031530117550785,0.08019078708160313
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",seasonal,back after gap >= 14 days,682,0.6611695745551809,-0.5606812615495782
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",seasonal,history < 56 days,4790,0.3907089141409008,-0.039290425545178614
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",recent,all,473710,0.2227887265719845,-0.050062615003407036
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",recent,holiday days,20609,0.34113515556636137,-0.12922905096398768
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",recent,1-3 days before holiday,48030,0.2574274605133454,-0.06440637576062942
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",recent,promo day (types 0-5),45399,0.2595668530639517,-0.06376601252228489
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",recent,type-6 promo day,33732,0.28097390490944,-0.005449519830664322
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",recent,back after gap >= 14 days,939,0.6624715322628574,-0.5122479350463441
+6 winners,"+ W2 + W3 + W4, sqrt target (squared error)",recent,history < 56 days,1752,0.33736884855611177,-0.10579904804806148
+7 lag sweep,no explicit lags,seasonal,all,457167,0.2176307708087544,0.022424847686772255
+7 lag sweep,no explicit lags,seasonal,holiday days,19828,0.29372078798387496,0.01951046643281561
+7 lag sweep,no explicit lags,seasonal,1-3 days before holiday,32172,0.23850153199185484,-0.039360294153968044
+7 lag sweep,no explicit lags,seasonal,promo day (types 0-5),40385,0.2633431282558461,-0.01872695332666872
+7 lag sweep,no explicit lags,seasonal,type-6 promo day,29175,0.3102088206895749,0.11309494123084664
+7 lag sweep,no explicit lags,seasonal,back after gap >= 14 days,682,0.644048353223673,-0.3981760594784824
+7 lag sweep,no explicit lags,seasonal,history < 56 days,4790,0.40447767741289553,0.029489254268255497
+7 lag sweep,no explicit lags,recent,all,473710,0.22435558394212546,-0.02535141267806348
+7 lag sweep,no explicit lags,recent,holiday days,20609,0.3347007635504839,-0.057106756116223616
+7 lag sweep,no explicit lags,recent,1-3 days before holiday,48030,0.25995132566859563,-0.03511856648380305
+7 lag sweep,no explicit lags,recent,promo day (types 0-5),45399,0.26384268119370546,-0.04553492260196822
+7 lag sweep,no explicit lags,recent,type-6 promo day,33732,0.2872090180208653,0.025569039194043998
+7 lag sweep,no explicit lags,recent,back after gap >= 14 days,939,0.6579125348663343,-0.4555746946014745
+7 lag sweep,no explicit lags,recent,history < 56 days,1752,0.33815789553058284,-0.04882851006868067
+7 lag sweep,14,seasonal,all,457167,0.21319935449738578,0.004307056382263916
+7 lag sweep,14,seasonal,holiday days,19828,0.2841218786047794,-0.012070927378457837
+7 lag sweep,14,seasonal,1-3 days before holiday,32172,0.23412695028528366,-0.047228708477568195
+7 lag sweep,14,seasonal,promo day (types 0-5),40385,0.2600308534769465,-0.02951850488690074
+7 lag sweep,14,seasonal,type-6 promo day,29175,0.30361123296263964,0.09176036250687263
+7 lag sweep,14,seasonal,back after gap >= 14 days,682,0.6355260894877767,-0.3912915598962036
+7 lag sweep,14,seasonal,history < 56 days,4790,0.4043422677702684,-0.010127684485353786
+7 lag sweep,14,recent,all,473710,0.22199720274363585,-0.03054290441251845
+7 lag sweep,14,recent,holiday days,20609,0.32964484606976996,-0.06829317996009182
+7 lag sweep,14,recent,1-3 days before holiday,48030,0.25902671518752235,-0.0354497711735203
+7 lag sweep,14,recent,promo day (types 0-5),45399,0.26090080955478606,-0.04386407031189968
+7 lag sweep,14,recent,type-6 promo day,33732,0.2855105833483094,0.026840633483521694
+7 lag sweep,14,recent,back after gap >= 14 days,939,0.645883076144833,-0.3606443475083011
+7 lag sweep,14,recent,history < 56 days,1752,0.3345225250254409,-0.0672496216823439
+7 lag sweep,"14, 21, 28",seasonal,all,457167,0.21172929747304828,-0.005108599289687122
+7 lag sweep,"14, 21, 28",seasonal,holiday days,19828,0.2853077911032533,-0.027660646716543173
+7 lag sweep,"14, 21, 28",seasonal,1-3 days before holiday,32172,0.23291528503373582,-0.06270314884579582
+7 lag sweep,"14, 21, 28",seasonal,promo day (types 0-5),40385,0.25792039978544895,-0.03688675969428254
+7 lag sweep,"14, 21, 28",seasonal,type-6 promo day,29175,0.30266815418199716,0.09142764054737061
+7 lag sweep,"14, 21, 28",seasonal,back after gap >= 14 days,682,0.6312412802861371,-0.40754465791718464
+7 lag sweep,"14, 21, 28",seasonal,history < 56 days,4790,0.40414433027271973,-0.005351502094953777
+7 lag sweep,"14, 21, 28",recent,all,473710,0.22260158021513324,-0.026927570359536877
+7 lag sweep,"14, 21, 28",recent,holiday days,20609,0.33808487849544094,-0.056184103126204574
+7 lag sweep,"14, 21, 28",recent,1-3 days before holiday,48030,0.2594880246524476,-0.03360105871782773
+7 lag sweep,"14, 21, 28",recent,promo day (types 0-5),45399,0.2598384033325848,-0.03755057885129762
+7 lag sweep,"14, 21, 28",recent,type-6 promo day,33732,0.28682275431564647,0.023514508722796895
+7 lag sweep,"14, 21, 28",recent,back after gap >= 14 days,939,0.6305588263971839,-0.31691851521808617
+7 lag sweep,"14, 21, 28",recent,history < 56 days,1752,0.3366413723241407,-0.05039106243554393
+7 lag sweep,weekly 14-56,seasonal,all,457167,0.21057639571000625,-0.008868641048793669
+7 lag sweep,weekly 14-56,seasonal,holiday days,19828,0.2871712310064245,-0.01436656467688927
+7 lag sweep,weekly 14-56,seasonal,1-3 days before holiday,32172,0.23517649073671157,-0.06580465028855274
+7 lag sweep,weekly 14-56,seasonal,promo day (types 0-5),40385,0.25960082258598066,-0.042194854516934534
+7 lag sweep,weekly 14-56,seasonal,type-6 promo day,29175,0.303844857249099,0.094711915182297
+7 lag sweep,weekly 14-56,seasonal,back after gap >= 14 days,682,0.6284295172417309,-0.4447787983789055
+7 lag sweep,weekly 14-56,seasonal,history < 56 days,4790,0.39375519645905416,0.008463936988388598
+7 lag sweep,weekly 14-56,recent,all,473710,0.22257839897885448,-0.03715971011395635
+7 lag sweep,weekly 14-56,recent,holiday days,20609,0.3364354235068207,-0.06409449878256011
+7 lag sweep,weekly 14-56,recent,1-3 days before holiday,48030,0.2575001932876509,-0.045706751587724095
+7 lag sweep,weekly 14-56,recent,promo day (types 0-5),45399,0.26371485415697826,-0.05450892722618442
+7 lag sweep,weekly 14-56,recent,type-6 promo day,33732,0.2860309082501935,0.017907542667714355
+7 lag sweep,weekly 14-56,recent,back after gap >= 14 days,939,0.6385758064841149,-0.3700435123442786
+7 lag sweep,weekly 14-56,recent,history < 56 days,1752,0.32672996067171967,-0.06266030018331302
+7 lag sweep,weekly 14-56 + 364,seasonal,all,457167,0.21045588602695775,-0.010757604032893728
+7 lag sweep,weekly 14-56 + 364,seasonal,holiday days,19828,0.2867088526712008,-0.02723298472951347
+7 lag sweep,weekly 14-56 + 364,seasonal,1-3 days before holiday,32172,0.23760349846745707,-0.0711595213565289
+7 lag sweep,weekly 14-56 + 364,seasonal,promo day (types 0-5),40385,0.2585883803347779,-0.04381851215011282
+7 lag sweep,weekly 14-56 + 364,seasonal,type-6 promo day,29175,0.30191979468472663,0.09336164169214119
+7 lag sweep,weekly 14-56 + 364,seasonal,back after gap >= 14 days,682,0.6340583572274351,-0.4031288916035421
+7 lag sweep,weekly 14-56 + 364,seasonal,history < 56 days,4790,0.38921968583141253,0.004951066572252368
+7 lag sweep,weekly 14-56 + 364,recent,all,473710,0.22131501736120737,-0.03806666037764536
+7 lag sweep,weekly 14-56 + 364,recent,holiday days,20609,0.3345605228861206,-0.07125516343431812
+7 lag sweep,weekly 14-56 + 364,recent,1-3 days before holiday,48030,0.2558857762119705,-0.04813231223605326
+7 lag sweep,weekly 14-56 + 364,recent,promo day (types 0-5),45399,0.2605467734349372,-0.05879854962966982
+7 lag sweep,weekly 14-56 + 364,recent,type-6 promo day,33732,0.2846385069831384,0.021969975429772484
+7 lag sweep,weekly 14-56 + 364,recent,back after gap >= 14 days,939,0.6370826575067231,-0.368256928425875
+7 lag sweep,weekly 14-56 + 364,recent,history < 56 days,1752,0.3336571151314111,-0.07924864502882627
+7 lag sweep,weekly 14-84 + 364,seasonal,all,457167,0.21135366988383097,0.0015185324698360671
+7 lag sweep,weekly 14-84 + 364,seasonal,holiday days,19828,0.2867226165947599,-0.007598864378083291
+7 lag sweep,weekly 14-84 + 364,seasonal,1-3 days before holiday,32172,0.2348046945984964,-0.05312466202024477
+7 lag sweep,weekly 14-84 + 364,seasonal,promo day (types 0-5),40385,0.25713336922203966,-0.037998343697972656
+7 lag sweep,weekly 14-84 + 364,seasonal,type-6 promo day,29175,0.30479858917001873,0.09928213812458848
+7 lag sweep,weekly 14-84 + 364,seasonal,back after gap >= 14 days,682,0.6273635793073447,-0.4524993437489168
+7 lag sweep,weekly 14-84 + 364,seasonal,history < 56 days,4790,0.39926409468624985,0.0005451682733431296
+7 lag sweep,weekly 14-84 + 364,recent,all,473710,0.22053368227631984,-0.03836585103585008
+7 lag sweep,weekly 14-84 + 364,recent,holiday days,20609,0.3333342680017931,-0.07511316348791203
+7 lag sweep,weekly 14-84 + 364,recent,1-3 days before holiday,48030,0.2568656893998742,-0.047404435325223315
+7 lag sweep,weekly 14-84 + 364,recent,promo day (types 0-5),45399,0.2588862406490524,-0.05792987309657729
+7 lag sweep,weekly 14-84 + 364,recent,type-6 promo day,33732,0.2830514947374772,0.01695746342509874
+7 lag sweep,weekly 14-84 + 364,recent,back after gap >= 14 days,939,0.6340322508685033,-0.36238021482715305
+7 lag sweep,weekly 14-84 + 364,recent,history < 56 days,1752,0.3254513829316421,-0.06825604855761273
+7 lag sweep,"weekly 14-56 + 357, 364, 371",seasonal,all,457167,0.21163866789497635,-0.0026043518310077643
+7 lag sweep,"weekly 14-56 + 357, 364, 371",seasonal,holiday days,19828,0.286021105225449,-0.02116517379566394
+7 lag sweep,"weekly 14-56 + 357, 364, 371",seasonal,1-3 days before holiday,32172,0.23331558700354835,-0.05368252667739917
+7 lag sweep,"weekly 14-56 + 357, 364, 371",seasonal,promo day (types 0-5),40385,0.26096815527164946,-0.041556567604823624
+7 lag sweep,"weekly 14-56 + 357, 364, 371",seasonal,type-6 promo day,29175,0.30339209957399954,0.10122251869998225
+7 lag sweep,"weekly 14-56 + 357, 364, 371",seasonal,back after gap >= 14 days,682,0.6101679462249752,-0.4058192546527493
+7 lag sweep,"weekly 14-56 + 357, 364, 371",seasonal,history < 56 days,4790,0.39498769436433667,0.008164216524455016
+7 lag sweep,"weekly 14-56 + 357, 364, 371",recent,all,473710,0.221109325840798,-0.03547495669836615
+7 lag sweep,"weekly 14-56 + 357, 364, 371",recent,holiday days,20609,0.3355937191893036,-0.07502653357522608
+7 lag sweep,"weekly 14-56 + 357, 364, 371",recent,1-3 days before holiday,48030,0.25947360660783786,-0.041383347332384406
+7 lag sweep,"weekly 14-56 + 357, 364, 371",recent,promo day (types 0-5),45399,0.2590673898502134,-0.05668663780409895
+7 lag sweep,"weekly 14-56 + 357, 364, 371",recent,type-6 promo day,33732,0.2836934799080831,0.02052111184350306
+7 lag sweep,"weekly 14-56 + 357, 364, 371",recent,back after gap >= 14 days,939,0.6262924205777285,-0.3745088010713583
+7 lag sweep,"weekly 14-56 + 357, 364, 371",recent,history < 56 days,1752,0.32688955203481795,-0.06755348149387624
+7 lag sweep,daily 14-63 + 364,seasonal,all,457167,0.20959865379641324,-0.0019390706771062315
+7 lag sweep,daily 14-63 + 364,seasonal,holiday days,19828,0.2837344619166563,-0.009410048789558619
+7 lag sweep,daily 14-63 + 364,seasonal,1-3 days before holiday,32172,0.23308947143451544,-0.058026789680513745
+7 lag sweep,daily 14-63 + 364,seasonal,promo day (types 0-5),40385,0.25697954028256736,-0.043771670238865114
+7 lag sweep,daily 14-63 + 364,seasonal,type-6 promo day,29175,0.3030658628439424,0.096230006559318
+7 lag sweep,daily 14-63 + 364,seasonal,back after gap >= 14 days,682,0.6154683999552514,-0.33623249482978734
+7 lag sweep,daily 14-63 + 364,seasonal,history < 56 days,4790,0.3878184460367121,0.015996501995059104
+7 lag sweep,daily 14-63 + 364,recent,all,473710,0.22068230506927242,-0.02896024776774862
+7 lag sweep,daily 14-63 + 364,recent,holiday days,20609,0.3349597398934061,-0.06271531665976503
+7 lag sweep,daily 14-63 + 364,recent,1-3 days before holiday,48030,0.25759432561214124,-0.03668039523694621
+7 lag sweep,daily 14-63 + 364,recent,promo day (types 0-5),45399,0.25689319130650184,-0.04093626285744687
+7 lag sweep,daily 14-63 + 364,recent,type-6 promo day,33732,0.284661327778523,0.024781386735306492
+7 lag sweep,daily 14-63 + 364,recent,back after gap >= 14 days,939,0.6337540894088054,-0.33746863320616094
+7 lag sweep,daily 14-63 + 364,recent,history < 56 days,1752,0.3322091458597143,-0.05041894552438283
+7 lag sweep,top-8 by autocorrelation + 364,seasonal,all,457167,0.21238860096104142,0.005576583519908513
+7 lag sweep,top-8 by autocorrelation + 364,seasonal,holiday days,19828,0.2843710722335887,-0.002865467149347637
+7 lag sweep,top-8 by autocorrelation + 364,seasonal,1-3 days before holiday,32172,0.2357896352211513,-0.04538486941418367
+7 lag sweep,top-8 by autocorrelation + 364,seasonal,promo day (types 0-5),40385,0.2615490166772882,-0.02856885065818592
+7 lag sweep,top-8 by autocorrelation + 364,seasonal,type-6 promo day,29175,0.3066097216560673,0.10503651837834652
+7 lag sweep,top-8 by autocorrelation + 364,seasonal,back after gap >= 14 days,682,0.6323351629941238,-0.41046154317287964
+7 lag sweep,top-8 by autocorrelation + 364,seasonal,history < 56 days,4790,0.3937039789380841,0.007830474739916873
+7 lag sweep,top-8 by autocorrelation + 364,recent,all,473710,0.22153299332223647,-0.039548175304168015
+7 lag sweep,top-8 by autocorrelation + 364,recent,holiday days,20609,0.33787712749939175,-0.08121379536643897
+7 lag sweep,top-8 by autocorrelation + 364,recent,1-3 days before holiday,48030,0.2535996288879916,-0.049495347678422966
+7 lag sweep,top-8 by autocorrelation + 364,recent,promo day (types 0-5),45399,0.2594940277472764,-0.05803902876014941
+7 lag sweep,top-8 by autocorrelation + 364,recent,type-6 promo day,33732,0.2843798852942363,0.015374998539070957
+7 lag sweep,top-8 by autocorrelation + 364,recent,back after gap >= 14 days,939,0.6387378783252204,-0.29691532310958463
+7 lag sweep,top-8 by autocorrelation + 364,recent,history < 56 days,1752,0.3288606412439542,-0.0542214393863112
+8 training data,730 days before the fold,seasonal,all,457167,0.2104558860269587,-0.010757604032889159
+8 training data,730 days before the fold,seasonal,holiday days,19828,0.2867088526712016,-0.027232984729495643
+8 training data,730 days before the fold,seasonal,1-3 days before holiday,32172,0.23760349846745693,-0.07115952135651829
+8 training data,730 days before the fold,seasonal,promo day (types 0-5),40385,0.25858838033477854,-0.04381851215010203
+8 training data,730 days before the fold,seasonal,type-6 promo day,29175,0.30191979468472663,0.09336164169214994
+8 training data,730 days before the fold,seasonal,back after gap >= 14 days,682,0.6340583572274335,-0.4031288916035326
+8 training data,730 days before the fold,seasonal,history < 56 days,4790,0.3892196858314112,0.004951066572248509
+8 training data,730 days before the fold,recent,all,473710,0.22131501736120676,-0.03806666037764238
+8 training data,730 days before the fold,recent,holiday days,20609,0.3345605228861213,-0.07125516343432053
+8 training data,730 days before the fold,recent,1-3 days before holiday,48030,0.25588577621197917,-0.048132312236046595
+8 training data,730 days before the fold,recent,promo day (types 0-5),45399,0.2605467734349397,-0.058798549629662224
+8 training data,730 days before the fold,recent,type-6 promo day,33732,0.2846385069831376,0.02196997542978385
+8 training data,730 days before the fold,recent,back after gap >= 14 days,939,0.6370826575066759,-0.3682569284257115
+8 training data,730 days before the fold,recent,history < 56 days,1752,0.33365711513140317,-0.07924864502883318
+8 training data,365 days,seasonal,all,457167,0.2181432607796709,0.02794632306404642
+8 training data,365 days,seasonal,holiday days,19828,0.2859340189139724,0.012514336383833752
+8 training data,365 days,seasonal,1-3 days before holiday,32172,0.23137624746854626,-0.0308473001894999
+8 training data,365 days,seasonal,promo day (types 0-5),40385,0.2650828644830542,-0.03520776985034765
+8 training data,365 days,seasonal,type-6 promo day,29175,0.324489657774602,0.14513849185306865
+8 training data,365 days,seasonal,back after gap >= 14 days,682,0.6278866953802978,-0.3862265669750877
+8 training data,365 days,seasonal,history < 56 days,4790,0.41517775097013593,0.04529446176523365
+8 training data,365 days,recent,all,473710,0.2269322243693041,-0.05863129055703768
+8 training data,365 days,recent,holiday days,20609,0.35915213697421694,-0.07257310151890446
+8 training data,365 days,recent,1-3 days before holiday,48030,0.2678263973447219,-0.08168472907895058
+8 training data,365 days,recent,promo day (types 0-5),45399,0.2671638465834086,-0.08506590358283483
+8 training data,365 days,recent,type-6 promo day,33732,0.28648667087788127,-0.0005989403978260253
+8 training data,365 days,recent,back after gap >= 14 days,939,0.6341297900015571,-0.3757568135065761
+8 training data,365 days,recent,history < 56 days,1752,0.3291305684884476,-0.07845531308850268
+8 training data,"all history (from 2020-08, incl. COVID era)",seasonal,all,457167,0.2113574372570253,-0.01634638346794428
+8 training data,"all history (from 2020-08, incl. COVID era)",seasonal,holiday days,19828,0.27995541689647185,-0.020985119536289207
+8 training data,"all history (from 2020-08, incl. COVID era)",seasonal,1-3 days before holiday,32172,0.2342064867277585,-0.07217963864393996
+8 training data,"all history (from 2020-08, incl. COVID era)",seasonal,promo day (types 0-5),40385,0.2618325542923304,-0.04782028261371326
+8 training data,"all history (from 2020-08, incl. COVID era)",seasonal,type-6 promo day,29175,0.3002300883268416,0.08263975520512575
+8 training data,"all history (from 2020-08, incl. COVID era)",seasonal,back after gap >= 14 days,682,0.6600985177447279,-0.5480256855279512
+8 training data,"all history (from 2020-08, incl. COVID era)",seasonal,history < 56 days,4790,0.3879048491977902,-0.01597557780820471
+8 training data,"all history (from 2020-08, incl. COVID era)",recent,all,473710,0.22048604929921178,-0.027625501681464874
+8 training data,"all history (from 2020-08, incl. COVID era)",recent,holiday days,20609,0.32287630154901925,-0.07350253118889016
+8 training data,"all history (from 2020-08, incl. COVID era)",recent,1-3 days before holiday,48030,0.2579881926599149,-0.03197114289754852
+8 training data,"all history (from 2020-08, incl. COVID era)",recent,promo day (types 0-5),45399,0.25572444335293765,-0.032978570213076784
+8 training data,"all history (from 2020-08, incl. COVID era)",recent,type-6 promo day,33732,0.2867069408446972,0.025725546085066636
+8 training data,"all history (from 2020-08, incl. COVID era)",recent,back after gap >= 14 days,939,0.6532379205600063,-0.3976329239071642
+8 training data,"all history (from 2020-08, incl. COVID era)",recent,history < 56 days,1752,0.3313285981371446,-0.040216360765906414
+8 training data,"730 days, outlier rows removed",seasonal,all,457167,0.2090805199590705,-0.0010520284992730576
+8 training data,"730 days, outlier rows removed",seasonal,holiday days,19828,0.2834175978451831,-0.010597501818391489
+8 training data,"730 days, outlier rows removed",seasonal,1-3 days before holiday,32172,0.23289385218789688,-0.0575346544269721
+8 training data,"730 days, outlier rows removed",seasonal,promo day (types 0-5),40385,0.2532706172973771,-0.039304840649152406
+8 training data,"730 days, outlier rows removed",seasonal,type-6 promo day,29175,0.3075777326007198,0.10526688310299769
+8 training data,"730 days, outlier rows removed",seasonal,back after gap >= 14 days,682,0.6243633700203507,-0.371448948783169
+8 training data,"730 days, outlier rows removed",seasonal,history < 56 days,4790,0.39026901842345657,0.0073417093576940125
+8 training data,"730 days, outlier rows removed",recent,all,473710,0.22002826273423393,-0.03948603452569334
+8 training data,"730 days, outlier rows removed",recent,holiday days,20609,0.33207984345746516,-0.06962763817336952
+8 training data,"730 days, outlier rows removed",recent,1-3 days before holiday,48030,0.2551311908732054,-0.04836508489882319
+8 training data,"730 days, outlier rows removed",recent,promo day (types 0-5),45399,0.2566030588083274,-0.05695048737474164
+8 training data,"730 days, outlier rows removed",recent,type-6 promo day,33732,0.2839601899148847,0.017362772476769907
+8 training data,"730 days, outlier rows removed",recent,back after gap >= 14 days,939,0.631581345188791,-0.3784298610668182
+8 training data,"730 days, outlier rows removed",recent,history < 56 days,1752,0.3241345930322699,-0.06469737789785539
+8 training data,from 2022-01-01 only,seasonal,all,457167,0.21321403959289742,0.011599877122117727
+8 training data,from 2022-01-01 only,seasonal,holiday days,19828,0.28768140487242966,0.025905453119937357
+8 training data,from 2022-01-01 only,seasonal,1-3 days before holiday,32172,0.23087009625317986,-0.03980712944763314
+8 training data,from 2022-01-01 only,seasonal,promo day (types 0-5),40385,0.2610848800635184,-0.02437341800662146
+8 training data,from 2022-01-01 only,seasonal,type-6 promo day,29175,0.31703383913441296,0.11629203985650892
+8 training data,from 2022-01-01 only,seasonal,back after gap >= 14 days,682,0.6264894694745293,-0.3924914524098496
+8 training data,from 2022-01-01 only,seasonal,history < 56 days,4790,0.4028948670753507,0.011267513953201837
+8 training data,from 2022-01-01 only,recent,all,473710,0.22432377674107923,-0.034219549356245625
+8 training data,from 2022-01-01 only,recent,holiday days,20609,0.34701751392199176,-0.07812403675571827
+8 training data,from 2022-01-01 only,recent,1-3 days before holiday,48030,0.2665617966912191,-0.04693235404017147
+8 training data,from 2022-01-01 only,recent,promo day (types 0-5),45399,0.2611554619858672,-0.052349323494187576
+8 training data,from 2022-01-01 only,recent,type-6 promo day,33732,0.2874005186537289,0.021331505310524773
+8 training data,from 2022-01-01 only,recent,back after gap >= 14 days,939,0.6137396021003676,-0.32119799429038237
+8 training data,from 2022-01-01 only,recent,history < 56 days,1752,0.32146651927775893,-0.059315802384346084

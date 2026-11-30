@@ -1,0 +1,37 @@
+[{"stream_name":"stderr","time":8.718600236,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.71865681,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.718664401,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.718668542,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.466491655,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.466528432,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.466534569,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.466538955,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.018169327,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":12.728867599,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":205.86214722,"data":"scikit-learn 1.6.1 | 57 numeric + 7 categorical features | 4 CPU cores\n"}
+,{"stream_name":"stdout","time":207.248035587,"data":"seasonal  train 2021-01-16 .. 2023-01-15 (1,828,877 rows) | scored 2023-01-16 .. 2023-06-04 (457,167 rows, 3,909 series)\n"}
+,{"stream_name":"stdout","time":208.003197151,"data":"recent    train 2021-08-28 .. 2023-08-27 (2,091,902 rows) | scored 2023-08-28 .. 2024-01-14 (473,710 rows, 4,200 series)\n"}
+,{"stream_name":"stdout","time":208.024262736,"data":"tuning rows per fold: 100000 | final rows: 500000\n"}
+,{"stream_name":"stdout","time":1094.575963215,"data":"[A depth] max_depth=3, loss=squared_error, learning_rate=0.1                     mean WAPE 0.2714  (seasonal 0.2627, recent 0.2800)  at 400 trees/rounds  | 874s\n"}
+,{"stream_name":"stdout","time":2543.894262022,"data":"[A depth] max_depth=5, loss=squared_error, learning_rate=0.1                     mean WAPE 0.2645  (seasonal 0.2574, recent 0.2716)  at 400 trees/rounds  | 1436s\n"}
+,{"stream_name":"stdout","time":4525.734792581,"data":"[A depth] max_depth=7, loss=squared_error, learning_rate=0.1                     mean WAPE 0.2593  (seasonal 0.2525, recent 0.2662)  at 400 trees/rounds  | 1968s\n"}
+,{"stream_name":"stdout","time":6414.80250198,"data":"[B loss] max_depth=7, loss=absolute_error, learning_rate=0.1                    mean WAPE 0.2521  (seasonal 0.2464, recent 0.2579)  at 400 trees/rounds  | 1873s\n"}
+,{"stream_name":"stdout","time":8375.019314117,"data":"[B loss] max_depth=7, loss=huber, learning_rate=0.1                             mean WAPE 0.2478  (seasonal 0.2418, recent 0.2538)  at 400 trees/rounds  | 1945s\n"}
+,{"stream_name":"stdout","time":10262.040733051,"data":"[C learning rate] max_depth=7, loss=huber, learning_rate=0.05                            mean WAPE 0.2475  (seasonal 0.2424, recent 0.2527)  at 400 trees/rounds  | 1872s\n"}
+,{"stream_name":"stdout","time":12187.890117677,"data":"[C learning rate] max_depth=7, loss=huber, learning_rate=0.2                             mean WAPE 0.2538  (seasonal 0.2501, recent 0.2574)  at 375 trees/rounds  | 1910s\n"}
+,{"stream_name":"stdout","time":14385.41337941,"data":"[PCA] max_depth=7, loss=huber, learning_rate=0.05 + PCA                      mean WAPE 0.2752  (seasonal 0.2647, recent 0.2856)  at 400 trees/rounds  | 2182s\n"}
+,{"stream_name":"stdout","time":14385.414705738,"data":"CHOSEN: max_depth=7, loss=huber, learning_rate=0.05 with 400 trees\n"}
+,{"stream_name":"stdout","time":14385.608527625,"data":"chosen setting: max_depth=7, loss=huber, learning_rate=0.05 | PCA twin: max_depth=7, loss=huber, learning_rate=0.05 + PCA\n"}
+,{"stream_name":"stdout","time":14389.913198728,"data":"test      train 2022-01-15 .. 2024-01-14 (2,213,855 rows) | scored 2024-01-15 .. 2024-06-02 (475,931 rows, 4,096 series)\n"}
+,{"stream_name":"stdout","time":25980.562817253,"data":"test window 2024-01-15 .. 2024-06-02: 475,931 rows, 4,096 series\n"}
+,{"stream_name":"stdout","time":25980.56652168,"data":"Test WAPE by type of day:\n"}
+,{"stream_name":"stdout","time":25981.506591625,"data":"saved results_gradient_boosting.json and pred_gradient_boosting.parquet (forecasts kept so the stocking-cost metric can be added later)\n"}
+,{"stream_name":"stderr","time":25988.957984202,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25988.95802844,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":25989.164697153,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":25989.164745602,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":25990.436818584,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":25990.552652158,"data":"[NbConvertApp] Writing 48257 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25993.907023147,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":25994.696144649,"data":"[NbConvertApp] Writing 387626 bytes to __results__.html\n"}
+]

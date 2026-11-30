@@ -1,0 +1,187 @@
+{
+ "model": "HistGradientBoosting (extra)",
+ "key": "hist_gradient_boosting",
+ "chosen": "setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0",
+ "params": {
+  "min_samples_leaf": 100,
+  "max_leaf_nodes": 255,
+  "loss": "squared_error",
+  "learning_rate": 0.05,
+  "l2_regularization": 0
+ },
+ "trees_rounds": 275,
+ "chosen_pca": "setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0 + PCA",
+ "trees_rounds_pca": 200,
+ "tune_rows": null,
+ "final_rows": 2213855,
+ "summary": [
+  {
+   "variant": "HistGradientBoosting (extra)",
+   "validation WAPE seasonal": 0.21842493863057602,
+   "validation WAPE recent": 0.2276236520728422,
+   "validation WAPE mean": 0.2230242953517091,
+   "TEST WAPE": 0.20877819331685735,
+   "TEST bias": -0.00630167110491307,
+   "final training seconds": 132,
+   "final training rows": 2213855,
+   "PCA components": NaN
+  },
+  {
+   "variant": "HistGradientBoosting (extra) + PCA",
+   "validation WAPE seasonal": 0.2375598850208752,
+   "validation WAPE recent": 0.26267867968891856,
+   "validation WAPE mean": 0.2501192823548969,
+   "TEST WAPE": 0.22759426936855884,
+   "TEST bias": -0.010420981419827443,
+   "final training seconds": 79,
+   "final training rows": 2213855,
+   "PCA components": 29.0
+  }
+ ],
+ "test_segments": [
+  {
+   "segment": "all days",
+   "rows": 475931.0,
+   "WAPE": 0.20877819331685735,
+   "WAPE with PCA": 0.22759426936855884
+  },
+  {
+   "segment": "holiday days",
+   "rows": 21828.0,
+   "WAPE": 0.30879010887799235,
+   "WAPE with PCA": 0.35629236825930466
+  },
+  {
+   "segment": "1-3 days before a holiday",
+   "rows": 34863.0,
+   "WAPE": 0.23360843084690577,
+   "WAPE with PCA": 0.2539084711368142
+  },
+  {
+   "segment": "promotion day (types 0-5)",
+   "rows": 50078.0,
+   "WAPE": 0.24095856717869105,
+   "WAPE with PCA": 0.26197763851179506
+  },
+  {
+   "segment": "type-6 discount day",
+   "rows": 34221.0,
+   "WAPE": 0.2922718791478349,
+   "WAPE with PCA": 0.3396631591575281
+  },
+  {
+   "segment": "back after a gap of 14+ days",
+   "rows": 755.0,
+   "WAPE": 0.6185554606277643,
+   "WAPE with PCA": 0.6067693274311934
+  },
+  {
+   "segment": "new product (< 56 days of history)",
+   "rows": 664.0,
+   "WAPE": 0.32996497046813156,
+   "WAPE with PCA": 0.3055356072675327
+  }
+ ],
+ "log": [
+  {
+   "stage": "search",
+   "setting": "setting 1: min_samples_leaf=100, max_leaf_nodes=127, loss=poisson, learning_rate=0.05, l2_regularization=0",
+   "WAPE seasonal": 0.21816136563474378,
+   "WAPE recent": 0.25778197207109493,
+   "mean WAPE": 0.23797166885291937,
+   "trees / rounds": 800,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 1369,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 2: min_samples_leaf=300, max_leaf_nodes=63, loss=squared_error, learning_rate=0.1, l2_regularization=1",
+   "WAPE seasonal": 0.22342376781877157,
+   "WAPE recent": 0.23469080211126708,
+   "mean WAPE": 0.22905728496501931,
+   "trees / rounds": 100,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 795,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 3: min_samples_leaf=100, max_leaf_nodes=31, loss=poisson, learning_rate=0.05, l2_regularization=10",
+   "WAPE seasonal": 0.21889907678554008,
+   "WAPE recent": 0.254359002200133,
+   "mean WAPE": 0.23662903949283653,
+   "trees / rounds": 1375,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 1048,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 4: min_samples_leaf=300, max_leaf_nodes=31, loss=poisson, learning_rate=0.1, l2_regularization=0",
+   "WAPE seasonal": 0.4587350163506397,
+   "WAPE recent": 0.26805400466783996,
+   "mean WAPE": 0.3633945105092398,
+   "trees / rounds": 350,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 975,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 5: min_samples_leaf=300, max_leaf_nodes=31, loss=squared_error, learning_rate=0.05, l2_regularization=10",
+   "WAPE seasonal": 0.226496680595449,
+   "WAPE recent": 0.23368632825163643,
+   "mean WAPE": 0.2300915044235427,
+   "trees / rounds": 1050,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 750,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 6: min_samples_leaf=300, max_leaf_nodes=127, loss=poisson, learning_rate=0.1, l2_regularization=10",
+   "WAPE seasonal": 0.49022333746268837,
+   "WAPE recent": 0.26447232653369673,
+   "mean WAPE": 0.37734783199819255,
+   "trees / rounds": 475,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 1252,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 7: min_samples_leaf=300, max_leaf_nodes=255, loss=poisson, learning_rate=0.05, l2_regularization=1",
+   "WAPE seasonal": 0.21964405179486055,
+   "WAPE recent": 0.2503305831941071,
+   "mean WAPE": 0.23498731749448382,
+   "trees / rounds": 425,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 1676,
+   "PCA components": NaN
+  },
+  {
+   "stage": "search",
+   "setting": "setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0",
+   "WAPE seasonal": 0.21842493863057602,
+   "WAPE recent": 0.2276236520728422,
+   "mean WAPE": 0.2230242953517091,
+   "trees / rounds": 275,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 1089,
+   "PCA components": NaN
+  },
+  {
+   "stage": "PCA",
+   "setting": "setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0 + PCA",
+   "WAPE seasonal": 0.2375598850208752,
+   "WAPE recent": 0.26267867968891856,
+   "mean WAPE": 0.2501192823548969,
+   "trees / rounds": 200,
+   "training rows": 2091902,
+   "fit seconds (2 folds)": 829,
+   "PCA components": 28.5
+  }
+ ],
+ "quick": false
+}

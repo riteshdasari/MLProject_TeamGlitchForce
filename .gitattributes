@@ -1,0 +1,6 @@
+*.parquet binary
+*.pdf binary
+*.png binary
+*.joblib binary
+*.cbm binary
+app/model/* -text

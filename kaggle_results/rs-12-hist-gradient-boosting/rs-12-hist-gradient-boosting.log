@@ -1,0 +1,37 @@
+[{"stream_name":"stderr","time":8.122938934,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.123006514,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.123011284,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.123013724,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.71427164,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.71430736,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.71431198,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.71431546,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.185745684,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":11.813867695999999,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":160.418781419,"data":"scikit-learn 1.6.1 | 57 numeric + 7 categorical features | 4 CPU cores\n"}
+,{"stream_name":"stdout","time":161.203589961,"data":"seasonal  train 2021-01-16 .. 2023-01-15 (1,828,877 rows) | scored 2023-01-16 .. 2023-06-04 (457,167 rows, 3,909 series)\n"}
+,{"stream_name":"stdout","time":161.540562775,"data":"recent    train 2021-08-28 .. 2023-08-27 (2,091,902 rows) | scored 2023-08-28 .. 2024-01-14 (473,710 rows, 4,200 series)\n"}
+,{"stream_name":"stdout","time":1598.690779466,"data":"[search] setting 1: min_samples_leaf=100, max_leaf_nodes=127, loss=poisson, learning_rate=0.05, l2_regularization=0 mean WAPE 0.2380  (seasonal 0.2182, recent 0.2578)  at 800 trees/rounds  | 1369s\n"}
+,{"stream_name":"stdout","time":2403.028605261,"data":"[search] setting 2: min_samples_leaf=300, max_leaf_nodes=63, loss=squared_error, learning_rate=0.1, l2_regularization=1 mean WAPE 0.2291  (seasonal 0.2234, recent 0.2347)  at 100 trees/rounds  | 795s\n"}
+,{"stream_name":"stdout","time":3544.44450057,"data":"[search] setting 3: min_samples_leaf=100, max_leaf_nodes=31, loss=poisson, learning_rate=0.05, l2_regularization=10 mean WAPE 0.2366  (seasonal 0.2189, recent 0.2544)  at 1375 trees/rounds  | 1048s\n"}
+,{"stream_name":"stdout","time":4547.772242933,"data":"[search] setting 4: min_samples_leaf=300, max_leaf_nodes=31, loss=poisson, learning_rate=0.1, l2_regularization=0 mean WAPE 0.3634  (seasonal 0.4587, recent 0.2681)  at 350 trees/rounds  | 975s\n"}
+,{"stream_name":"stdout","time":5361.287023429,"data":"[search] setting 5: min_samples_leaf=300, max_leaf_nodes=31, loss=squared_error, learning_rate=0.05, l2_regularization=10 mean WAPE 0.2301  (seasonal 0.2265, recent 0.2337)  at 1050 trees/rounds  | 750s\n"}
+,{"stream_name":"stdout","time":6655.707910689,"data":"[search] setting 6: min_samples_leaf=300, max_leaf_nodes=127, loss=poisson, learning_rate=0.1, l2_regularization=10 mean WAPE 0.3773  (seasonal 0.4902, recent 0.2645)  at 475 trees/rounds  | 1252s\n"}
+,{"stream_name":"stdout","time":8379.388717714,"data":"[search] setting 7: min_samples_leaf=300, max_leaf_nodes=255, loss=poisson, learning_rate=0.05, l2_regularization=1 mean WAPE 0.2350  (seasonal 0.2196, recent 0.2503)  at 425 trees/rounds  | 1676s\n"}
+,{"stream_name":"stdout","time":9491.987739927,"data":"[search] setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0 mean WAPE 0.2230  (seasonal 0.2184, recent 0.2276)  at 275 trees/rounds  | 1089s\n"}
+,{"stream_name":"stdout","time":10355.854488304,"data":"[PCA] setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0 + PCA mean WAPE 0.2501  (seasonal 0.2376, recent 0.2627)  at 200 trees/rounds  | 829s\n"}
+,{"stream_name":"stdout","time":10355.855352914,"data":"CHOSEN: setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0 with 275 iterations\n"}
+,{"stream_name":"stdout","time":10356.047528219,"data":"chosen setting: setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0 | PCA twin: setting 8: min_samples_leaf=100, max_leaf_nodes=255, loss=squared_error, learning_rate=0.05, l2_regularization=0 + PCA\n"}
+,{"stream_name":"stdout","time":10357.321562128,"data":"test      train 2022-01-15 .. 2024-01-14 (2,213,855 rows) | scored 2024-01-15 .. 2024-06-02 (475,931 rows, 4,096 series)\n"}
+,{"stream_name":"stdout","time":10598.880599592,"data":"test window 2024-01-15 .. 2024-06-02: 475,931 rows, 4,096 series\n"}
+,{"stream_name":"stdout","time":10598.882698602,"data":"Test WAPE by type of day:\n"}
+,{"stream_name":"stdout","time":10599.365555521,"data":"saved results_hist_gradient_boosting.json and pred_hist_gradient_boosting.parquet (forecasts kept so the stocking-cost metric can be added later)\n"}
+,{"stream_name":"stderr","time":10603.600912909,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10603.600952159,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10603.795449795,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10603.795488824,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10604.700343053,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":10604.778715891,"data":"[NbConvertApp] Writing 39724 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":10607.414030388,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10608.016733523,"data":"[NbConvertApp] Writing 380855 bytes to __results__.html\n"}
+]

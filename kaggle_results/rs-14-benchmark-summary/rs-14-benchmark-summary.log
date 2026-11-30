@@ -1,0 +1,28 @@
+[{"stream_name":"stderr","time":8.175521581,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.175573931,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.17558076,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.175585692,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.917989729,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.918021964,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.918028014,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.91803264,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.397308198,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":12.156652385,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":158.356640347,"data":"scikit-learn 1.6.1 | 57 numeric + 7 categorical features | 4 CPU cores\n"}
+,{"stream_name":"stdout","time":159.464353841,"data":"seasonal  train 2021-01-16 .. 2023-01-15 (1,828,877 rows) | scored 2023-01-16 .. 2023-06-04 (457,167 rows, 3,909 series)\n"}
+,{"stream_name":"stdout","time":160.307325236,"data":"recent    train 2021-08-28 .. 2023-08-27 (2,091,902 rows) | scored 2023-08-28 .. 2024-01-14 (473,710 rows, 4,200 series)\n"}
+,{"stream_name":"stdout","time":160.815478698,"data":"found: ['Decision Tree', 'Random Forest', 'AdaBoost', 'Gradient Boosting (sklearn)', 'XGBoost', 'LightGBM', 'CatBoost', 'HistGradientBoosting (extra)'] | missing: []\n"}
+,{"stream_name":"stdout","time":161.929610139,"data":"test      train 2022-01-15 .. 2024-01-14 (2,213,855 rows) | scored 2024-01-15 .. 2024-06-02 (475,931 rows, 4,096 series)\n"}
+,{"stream_name":"stdout","time":161.98457749599999,"data":"Best on the test window: LightGBM (WAPE 0.1996)\n"}
+,{"stream_name":"stdout","time":162.021379144,"data":"Models that got better with PCA on test: none\n"}
+,{"stream_name":"stdout","time":192.275078106,"data":"OK - all 8 models scored on the same 475,931 test rows\n"}
+,{"stream_name":"stdout","time":192.305911801,"data":"NSC not computed yet: add the NSC formula from the project brief here\n"}
+,{"stream_name":"stderr","time":196.255703905,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":196.255742961,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":196.43700427,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":196.437034296,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":197.379954537,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":197.488596222,"data":"[NbConvertApp] Writing 54121 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":200.83177028,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":201.587785899,"data":"[NbConvertApp] Writing 383219 bytes to __results__.html\n"}
+]

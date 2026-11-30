@@ -1,0 +1,46 @@
+[{"stream_name":"stderr","time":9.690611573,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.690672409,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.690677954,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.690681196,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.521134424,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.521172494,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.521178013,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.521182438,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.442938277,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":14.296612799,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":181.444407844,"data":"scikit-learn 1.6.1 | 57 numeric + 7 categorical features | 4 CPU cores\n"}
+,{"stream_name":"stdout","time":182.796386559,"data":"seasonal  train 2021-01-16 .. 2023-01-15 (1,828,877 rows) | scored 2023-01-16 .. 2023-06-04 (457,167 rows, 3,909 series)\n"}
+,{"stream_name":"stdout","time":183.769206306,"data":"recent    train 2021-08-28 .. 2023-08-27 (2,091,902 rows) | scored 2023-08-28 .. 2024-01-14 (473,710 rows, 4,200 series)\n"}
+,{"stream_name":"stdout","time":191.389358698,"data":"57 numeric features -\u003e 57 components. First 30:\n"}
+,{"stream_name":"stdout","time":194.986887436,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":195.19142161,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":708.288448234,"data":"[compare] no PCA (original features)                                             mean WAPE 0.2153  (seasonal 0.2104, recent 0.2202)  at 1014 trees/rounds  | 461s\n"}
+,{"stream_name":"stdout","time":725.289583571,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":725.494487735,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":899.455368797,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":899.69638605,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1158.116724536,"data":"[compare] PCA keeping 80 % of the variance                                       mean WAPE 0.2470  (seasonal 0.2396, recent 0.2543)  at 1252 trees/rounds  | 356s\n"}
+,{"stream_name":"stdout","time":1175.007458315,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1175.20873741,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1368.649358937,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1368.858172328,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1630.886591765,"data":"[compare] PCA keeping 90 % of the variance                                       mean WAPE 0.2469  (seasonal 0.2389, recent 0.2549)  at 976 trees/rounds  | 387s\n"}
+,{"stream_name":"stdout","time":1648.415828242,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1648.618632031,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1931.407369244,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":1931.615942088,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2252.552016126,"data":"[compare] PCA keeping 95 % of the variance                                       mean WAPE 0.2423  (seasonal 0.2302, recent 0.2544)  at 1360 trees/rounds  | 521s\n"}
+,{"stream_name":"stdout","time":2270.429401852,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2270.632395278,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2546.13635225,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2546.343791313,"data":"[LightGBM] [Warning] Met categorical feature which contains sparse values. Consider renumbering to consecutive integers started from zero\n"}
+,{"stream_name":"stdout","time":2835.939193979,"data":"[compare] PCA keeping 99 % of the variance                                       mean WAPE 0.2329  (seasonal 0.2273, recent 0.2386)  at 1144 trees/rounds  | 492s\n"}
+,{"stream_name":"stderr","time":2841.522283197,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2841.522319702,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2841.722204007,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2841.722358121,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2842.832746707,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2842.933043132,"data":"[NbConvertApp] Writing 42386 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2846.424326416,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2847.233614612,"data":"[NbConvertApp] Writing 374915 bytes to __results__.html\n"}
+]

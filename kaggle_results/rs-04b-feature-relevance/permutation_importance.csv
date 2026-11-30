@@ -1,0 +1,161 @@
+model,group,WAPE increase
+Decision Tree,"sales lags (14..56, 364)",0.047635888797101095
+Decision Tree,rolling sales stats,0.0399726593558031
+Decision Tree,calendar,0.0023107210352548146
+Decision Tree,price & promotions (day t),0.042981750853840095
+Decision Tree,discount type 6 (lag 14),4.491770804174178e-05
+Decision Tree,lagged availability / orders,0.0025332512549897934
+Decision Tree,price-based estimate (2nd place),0.804871054085832
+Decision Tree,target encoding (past-only),0.01925195680748698
+Decision Tree,competing availability,-5.57825814084395e-05
+Decision Tree,categories,0.0006714434878815068
+Random Forest,"sales lags (14..56, 364)",0.04131674409517752
+Random Forest,rolling sales stats,0.14752259140689958
+Random Forest,calendar,0.0028364990755238018
+Random Forest,price & promotions (day t),0.05049140248473438
+Random Forest,discount type 6 (lag 14),9.293801982029892e-07
+Random Forest,lagged availability / orders,0.0020869072378182363
+Random Forest,price-based estimate (2nd place),0.47928072237645564
+Random Forest,target encoding (past-only),0.034308796831669874
+Random Forest,competing availability,0.000160715794901109
+Random Forest,categories,0.0006411224335595156
+AdaBoost,"sales lags (14..56, 364)",0.0054851225961738415
+AdaBoost,rolling sales stats,0.048310586984794374
+AdaBoost,calendar,3.689740920548301e-05
+AdaBoost,price & promotions (day t),0.02409720822829095
+AdaBoost,discount type 6 (lag 14),0.0
+AdaBoost,lagged availability / orders,0.001191350791515694
+AdaBoost,price-based estimate (2nd place),0.9339595818642525
+AdaBoost,target encoding (past-only),0.01007099025878111
+AdaBoost,competing availability,-3.44752134213977e-05
+AdaBoost,categories,-2.491002878360349e-05
+Gradient Boosting (sklearn),"sales lags (14..56, 364)",0.09472370424744345
+Gradient Boosting (sklearn),rolling sales stats,0.06689663223925363
+Gradient Boosting (sklearn),calendar,0.006016483152456384
+Gradient Boosting (sklearn),price & promotions (day t),0.060087575491753975
+Gradient Boosting (sklearn),discount type 6 (lag 14),0.0
+Gradient Boosting (sklearn),lagged availability / orders,0.0033928610590738123
+Gradient Boosting (sklearn),price-based estimate (2nd place),0.7179158143062078
+Gradient Boosting (sklearn),target encoding (past-only),0.11922627931326538
+Gradient Boosting (sklearn),competing availability,0.0002859315520748612
+Gradient Boosting (sklearn),categories,0.00798210173741462
+HistGradientBoosting,"sales lags (14..56, 364)",0.11939853162464403
+HistGradientBoosting,rolling sales stats,0.026561835813309814
+HistGradientBoosting,calendar,0.015917168220803676
+HistGradientBoosting,price & promotions (day t),0.12694122555428083
+HistGradientBoosting,discount type 6 (lag 14),4.86570161621902e-05
+HistGradientBoosting,lagged availability / orders,0.005824177750554049
+HistGradientBoosting,price-based estimate (2nd place),0.6094603668616452
+HistGradientBoosting,target encoding (past-only),0.26064979165694796
+HistGradientBoosting,competing availability,0.00035301089701325616
+HistGradientBoosting,categories,0.08826120680091457
+LightGBM,"sales lags (14..56, 364)",0.12197882831453694
+LightGBM,rolling sales stats,0.025548418869328557
+LightGBM,calendar,0.015440046339383326
+LightGBM,price & promotions (day t),0.09482358892168577
+LightGBM,discount type 6 (lag 14),8.542912692383053e-05
+LightGBM,lagged availability / orders,0.010648070390062034
+LightGBM,price-based estimate (2nd place),0.5952975822090849
+LightGBM,target encoding (past-only),0.15195041313584629
+LightGBM,competing availability,0.0005997494322065589
+LightGBM,categories,0.03467501418052227
+XGBoost,"sales lags (14..56, 364)",0.19507754910394964
+XGBoost,rolling sales stats,0.2011988668551168
+XGBoost,calendar,0.012885721706259456
+XGBoost,price & promotions (day t),0.08837402723721605
+XGBoost,discount type 6 (lag 14),0.004671430855754666
+XGBoost,lagged availability / orders,0.02262586280158349
+XGBoost,price-based estimate (2nd place),0.48249490405599305
+XGBoost,target encoding (past-only),0.2530027606216799
+XGBoost,competing availability,0.002541929850983893
+XGBoost,categories,0.027889315517528518
+CatBoost,"sales lags (14..56, 364)",0.07530983273619726
+CatBoost,rolling sales stats,0.2908532298547838
+CatBoost,calendar,0.012714300530720563
+CatBoost,price & promotions (day t),0.14438236499807472
+CatBoost,discount type 6 (lag 14),0.0001498736878081941
+CatBoost,lagged availability / orders,0.047685111717508305
+CatBoost,price-based estimate (2nd place),0.3893338354792023
+CatBoost,target encoding (past-only),0.3319281001862362
+CatBoost,competing availability,0.0018082030937147386
+CatBoost,categories,0.04889777576949925
+Decision Tree + PCA,"sales lags (14..56, 364)",0.3592254846068269
+Decision Tree + PCA,rolling sales stats,0.21624638502566726
+Decision Tree + PCA,calendar,0.0013228937699000243
+Decision Tree + PCA,price & promotions (day t),0.06077454203517846
+Decision Tree + PCA,discount type 6 (lag 14),0.00013045119730734078
+Decision Tree + PCA,lagged availability / orders,0.009630716697772546
+Decision Tree + PCA,price-based estimate (2nd place),0.055398908607363934
+Decision Tree + PCA,target encoding (past-only),0.0645347906273051
+Decision Tree + PCA,competing availability,0.0020669375129625522
+Decision Tree + PCA,categories,0.014001422081281939
+Random Forest + PCA,"sales lags (14..56, 364)",0.3707259055418658
+Random Forest + PCA,rolling sales stats,0.23213424141100253
+Random Forest + PCA,calendar,0.006862599054151292
+Random Forest + PCA,price & promotions (day t),0.08270717012619089
+Random Forest + PCA,discount type 6 (lag 14),0.0001220976424302911
+Random Forest + PCA,lagged availability / orders,0.020734122807935046
+Random Forest + PCA,price-based estimate (2nd place),0.05631625849912078
+Random Forest + PCA,target encoding (past-only),0.06822221099921827
+Random Forest + PCA,competing availability,0.0065219183685988336
+Random Forest + PCA,categories,0.04474649968908245
+AdaBoost + PCA,"sales lags (14..56, 364)",0.3301586425173411
+AdaBoost + PCA,rolling sales stats,0.2370485953398908
+AdaBoost + PCA,calendar,0.0004680319873413552
+AdaBoost + PCA,price & promotions (day t),0.04589612755041203
+AdaBoost + PCA,discount type 6 (lag 14),6.206872894537474e-05
+AdaBoost + PCA,lagged availability / orders,0.001865477547490918
+AdaBoost + PCA,price-based estimate (2nd place),0.0525223789183174
+AdaBoost + PCA,target encoding (past-only),0.05933286584930944
+AdaBoost + PCA,competing availability,0.0013657384529709993
+AdaBoost + PCA,categories,0.000427284511544751
+Gradient Boosting (sklearn) + PCA,"sales lags (14..56, 364)",0.373949974042423
+Gradient Boosting (sklearn) + PCA,rolling sales stats,0.22645675520198216
+Gradient Boosting (sklearn) + PCA,calendar,0.004669261816886178
+Gradient Boosting (sklearn) + PCA,price & promotions (day t),0.07398805984998816
+Gradient Boosting (sklearn) + PCA,discount type 6 (lag 14),0.00037236220744954474
+Gradient Boosting (sklearn) + PCA,lagged availability / orders,0.0066549711525189514
+Gradient Boosting (sklearn) + PCA,price-based estimate (2nd place),0.061622851509762405
+Gradient Boosting (sklearn) + PCA,target encoding (past-only),0.07298684915750411
+Gradient Boosting (sklearn) + PCA,competing availability,0.0016650751526971763
+Gradient Boosting (sklearn) + PCA,categories,0.011015877852649653
+HistGradientBoosting + PCA,"sales lags (14..56, 364)",0.34858767668023705
+HistGradientBoosting + PCA,rolling sales stats,0.18512453933093487
+HistGradientBoosting + PCA,calendar,0.01106830718861665
+HistGradientBoosting + PCA,price & promotions (day t),0.07270769495165735
+HistGradientBoosting + PCA,discount type 6 (lag 14),-7.044676334805322e-06
+HistGradientBoosting + PCA,lagged availability / orders,0.014823231591072294
+HistGradientBoosting + PCA,price-based estimate (2nd place),0.05225879210391418
+HistGradientBoosting + PCA,target encoding (past-only),0.065605807490183
+HistGradientBoosting + PCA,competing availability,0.0022668105529848603
+HistGradientBoosting + PCA,categories,0.07763188312694652
+LightGBM + PCA,"sales lags (14..56, 364)",0.33242449522821477
+LightGBM + PCA,rolling sales stats,0.18509526397130674
+LightGBM + PCA,calendar,0.009216114618129823
+LightGBM + PCA,price & promotions (day t),0.07566081581775025
+LightGBM + PCA,discount type 6 (lag 14),8.210754321684444e-05
+LightGBM + PCA,lagged availability / orders,0.011351082291488956
+LightGBM + PCA,price-based estimate (2nd place),0.055205678176592055
+LightGBM + PCA,target encoding (past-only),0.06306417382884016
+LightGBM + PCA,competing availability,0.001219546042714681
+LightGBM + PCA,categories,0.12630894616053678
+XGBoost + PCA,"sales lags (14..56, 364)",0.3450235322531796
+XGBoost + PCA,rolling sales stats,0.20267087832762617
+XGBoost + PCA,calendar,0.007379280587242937
+XGBoost + PCA,price & promotions (day t),0.07260363982967513
+XGBoost + PCA,discount type 6 (lag 14),0.00022955814937072883
+XGBoost + PCA,lagged availability / orders,0.016307179347494483
+XGBoost + PCA,price-based estimate (2nd place),0.06470846185320142
+XGBoost + PCA,target encoding (past-only),0.05983231273221276
+XGBoost + PCA,competing availability,0.003684777673607975
+XGBoost + PCA,categories,0.11542497688685824
+CatBoost + PCA,"sales lags (14..56, 364)",0.36725460215240097
+CatBoost + PCA,rolling sales stats,0.19605164087837315
+CatBoost + PCA,calendar,0.009329303516593668
+CatBoost + PCA,price & promotions (day t),0.08123818464373636
+CatBoost + PCA,discount type 6 (lag 14),0.00016378517604531684
+CatBoost + PCA,lagged availability / orders,0.010998881697587282
+CatBoost + PCA,price-based estimate (2nd place),0.06092991699607714
+CatBoost + PCA,target encoding (past-only),0.0710736924153629
+CatBoost + PCA,competing availability,0.003814413468217537
+CatBoost + PCA,categories,0.0724174547269888

@@ -1,0 +1,49 @@
+[{"stream_name":"stderr","time":9.822255148,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.822372556,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.822382954,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.822386355999999,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.596635632,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.596678654,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.596685574,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.596690653,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.521094958,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":14.91559028,"data":"First day 2020-08-01 | last day 2024-06-02 | D = 1402 days | n_test = round(0.10 x 1402) = 140 days\n"}
+,{"stream_name":"stdout","time":14.915628788,"data":"Test window: 2024-01-15 -\u003e 2024-06-02\n"}
+,{"stream_name":"stdout","time":16.680272422,"data":"Development data: 3,525,663 valid rows, 5,284 series, 2020-08-01 -\u003e 2024-01-14\n"}
+,{"stream_name":"stdout","time":16.698406597,"data":"{\n"}
+,{"stream_name":"stdout","time":16.698437,"data":"  \"dataset\": \"rohlik (Kaggle original files)\",\n"}
+,{"stream_name":"stdout","time":16.698443133,"data":"  \"first_day\": \"2020-08-01\",\n"}
+,{"stream_name":"stdout","time":16.698447836,"data":"  \"last_day\": \"2024-06-02\",\n"}
+,{"stream_name":"stdout","time":16.698452242,"data":"  \"D\": 1402,\n"}
+,{"stream_name":"stdout","time":16.698456836,"data":"  \"n_test\": 140,\n"}
+,{"stream_name":"stdout","time":16.698461096,"data":"  \"test_start\": \"2024-01-15\",\n"}
+,{"stream_name":"stdout","time":16.698465216,"data":"  \"train_days\": 730,\n"}
+,{"stream_name":"stdout","time":16.698469239,"data":"  \"horizon_rule_days\": 14,\n"}
+,{"stream_name":"stdout","time":16.698473409,"data":"  \"folds\": {\n"}
+,{"stream_name":"stdout","time":16.698477465,"data":"    \"seasonal\": {\n"}
+,{"stream_name":"stdout","time":16.698481679,"data":"      \"train_start\": \"2021-01-16\",\n"}
+,{"stream_name":"stdout","time":16.698485978,"data":"      \"val_start\": \"2023-01-16\",\n"}
+,{"stream_name":"stdout","time":16.698490116,"data":"      \"val_end\": \"2023-06-04\"\n"}
+,{"stream_name":"stdout","time":16.698494204,"data":"    },\n"}
+,{"stream_name":"stdout","time":16.69849807,"data":"    \"recent\": {\n"}
+,{"stream_name":"stdout","time":16.698501794,"data":"      \"train_start\": \"2021-08-28\",\n"}
+,{"stream_name":"stdout","time":16.698505504,"data":"      \"val_start\": \"2023-08-28\",\n"}
+,{"stream_name":"stdout","time":16.698509665,"data":"      \"val_end\": \"2024-01-14\"\n"}
+,{"stream_name":"stdout","time":16.698514085,"data":"    }\n"}
+,{"stream_name":"stdout","time":16.698517966,"data":"  },\n"}
+,{"stream_name":"stdout","time":16.698521798,"data":"  \"final\": {\n"}
+,{"stream_name":"stdout","time":16.698525802,"data":"    \"train_start\": \"2022-01-15\",\n"}
+,{"stream_name":"stdout","time":16.698530047,"data":"    \"test_start\": \"2024-01-15\",\n"}
+,{"stream_name":"stdout","time":16.698534022,"data":"    \"test_end\": \"2024-06-02\"\n"}
+,{"stream_name":"stdout","time":16.698550716,"data":"  },\n"}
+,{"stream_name":"stdout","time":16.698554822,"data":"  \"excluded_test_series\": 106\n"}
+,{"stream_name":"stdout","time":16.698558762,"data":"}\n"}
+,{"stream_name":"stderr","time":20.130233045,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20.130270565,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":20.317678359,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":20.317706739,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":21.333656227,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":21.424980679,"data":"[NbConvertApp] Writing 20175 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":24.577504073,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":25.212405473,"data":"[NbConvertApp] Writing 309070 bytes to __results__.html\n"}
+]

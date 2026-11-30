@@ -1,0 +1,22 @@
+[{"stream_name":"stderr","time":8.379177392999999,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.379244423,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.379249776,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.379253252,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.136363778,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.136399274,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.136405309,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.13641031,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.596255569,"data":"Running on Kaggle | output folder: /kaggle/working | quick mode: False\n"}
+,{"stream_name":"stdout","time":12.362937819,"data":"polars 1.35.2\n"}
+,{"stream_name":"stdout","time":21.160303831,"data":"4,960,929 grid rows | statistics for 3rd-place features end before 2023-01-16 | H = 14\n"}
+,{"stream_name":"stdout","time":63.877343931,"data":"Saved 4,960,929 rows x 153 columns (142 candidate features) -\u003e /kaggle/working/rohlik_features.parquet\n"}
+,{"stream_name":"stdout","time":64.403798615,"data":"All leakage checks passed: features only use sales up to t-14.\n"}
+,{"stream_name":"stderr","time":69.700977449,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":69.701017132,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":69.88125994,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":69.881290024,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":70.823081177,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":70.931312301,"data":"[NbConvertApp] Writing 47946 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":74.34527027,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":75.140940872,"data":"[NbConvertApp] Writing 404028 bytes to __results__.html\n"}
+]

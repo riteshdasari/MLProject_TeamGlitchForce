@@ -1,0 +1,206 @@
+{
+ "model": "AdaBoost",
+ "key": "adaboost",
+ "chosen": "max_depth=9, loss=exponential, learning_rate=0.05",
+ "params": {
+  "max_depth": 9,
+  "loss": "exponential",
+  "learning_rate": 0.05
+ },
+ "trees_rounds": 60,
+ "chosen_pca": "max_depth=9, loss=exponential, learning_rate=0.05 + PCA",
+ "trees_rounds_pca": 30,
+ "tune_rows": 100000,
+ "final_rows": 400000,
+ "summary": [
+  {
+   "variant": "AdaBoost",
+   "validation WAPE seasonal": 0.24088162718341244,
+   "validation WAPE recent": 0.26692675463160226,
+   "validation WAPE mean": 0.2539041909075074,
+   "TEST WAPE": 0.22568431552112916,
+   "TEST bias": -0.017240567340219417,
+   "final training seconds": 1338,
+   "final training rows": 400000,
+   "PCA components": NaN
+  },
+  {
+   "variant": "AdaBoost + PCA",
+   "validation WAPE seasonal": 0.26770494385999377,
+   "validation WAPE recent": 0.28793158858109047,
+   "validation WAPE mean": 0.2778182662205421,
+   "TEST WAPE": 0.2543611387068302,
+   "TEST bias": 0.006172380310183027,
+   "final training seconds": 781,
+   "final training rows": 400000,
+   "PCA components": 28.0
+  }
+ ],
+ "test_segments": [
+  {
+   "segment": "all days",
+   "rows": 475931.0,
+   "WAPE": 0.22568431552112916,
+   "WAPE with PCA": 0.2543611387068302
+  },
+  {
+   "segment": "holiday days",
+   "rows": 21828.0,
+   "WAPE": 0.36839563557517147,
+   "WAPE with PCA": 0.39973574208759793
+  },
+  {
+   "segment": "1-3 days before a holiday",
+   "rows": 34863.0,
+   "WAPE": 0.2524895763668604,
+   "WAPE with PCA": 0.274589683354475
+  },
+  {
+   "segment": "promotion day (types 0-5)",
+   "rows": 50078.0,
+   "WAPE": 0.2846728909681615,
+   "WAPE with PCA": 0.31068853987054146
+  },
+  {
+   "segment": "type-6 discount day",
+   "rows": 34221.0,
+   "WAPE": 0.33076377717501526,
+   "WAPE with PCA": 0.38172744727121627
+  },
+  {
+   "segment": "back after a gap of 14+ days",
+   "rows": 755.0,
+   "WAPE": 0.6977045992749039,
+   "WAPE with PCA": 0.6308885274388921
+  },
+  {
+   "segment": "new product (< 56 days of history)",
+   "rows": 664.0,
+   "WAPE": 0.36216481000859846,
+   "WAPE with PCA": 0.3528647639502346
+  }
+ ],
+ "log": [
+  {
+   "stage": "A depth",
+   "setting": "max_depth=3, loss=linear, learning_rate=0.1",
+   "WAPE seasonal": 0.5071535134025108,
+   "WAPE recent": 0.535353714366765,
+   "mean WAPE": 0.521253613884638,
+   "trees / rounds": 10,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 322,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "A depth",
+   "setting": "max_depth=5, loss=linear, learning_rate=0.1",
+   "WAPE seasonal": 0.2856782641624259,
+   "WAPE recent": 0.30593635662547974,
+   "mean WAPE": 0.2958073103939528,
+   "trees / rounds": 60,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 509,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "A depth",
+   "setting": "max_depth=7, loss=linear, learning_rate=0.1",
+   "WAPE seasonal": 0.2612617778007383,
+   "WAPE recent": 0.28050485543750275,
+   "mean WAPE": 0.2708833166191205,
+   "trees / rounds": 90,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 705,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "A depth",
+   "setting": "max_depth=9, loss=linear, learning_rate=0.1",
+   "WAPE seasonal": 0.24180834133419238,
+   "WAPE recent": 0.2681576459613716,
+   "mean WAPE": 0.254982993647782,
+   "trees / rounds": 20,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 914,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "B loss",
+   "setting": "max_depth=9, loss=square, learning_rate=0.1",
+   "WAPE seasonal": 0.24111340158918795,
+   "WAPE recent": 0.2687210770353681,
+   "mean WAPE": 0.25491723931227805,
+   "trees / rounds": 40,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 1007,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "B loss",
+   "setting": "max_depth=9, loss=exponential, learning_rate=0.1",
+   "WAPE seasonal": 0.24200398673020265,
+   "WAPE recent": 0.26767611211163456,
+   "mean WAPE": 0.2548400494209186,
+   "trees / rounds": 20,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 928,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "C learning rate",
+   "setting": "max_depth=9, loss=exponential, learning_rate=0.05",
+   "WAPE seasonal": 0.24088162718341244,
+   "WAPE recent": 0.26692675463160226,
+   "mean WAPE": 0.2539041909075074,
+   "trees / rounds": 60,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 1012,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "C learning rate",
+   "setting": "max_depth=9, loss=exponential, learning_rate=0.3",
+   "WAPE seasonal": 0.24688632389385948,
+   "WAPE recent": 0.2685580520043284,
+   "mean WAPE": 0.25772218794909396,
+   "trees / rounds": 10,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 642,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "C learning rate",
+   "setting": "max_depth=9, loss=exponential, learning_rate=1.0",
+   "WAPE seasonal": 0.25104834959800015,
+   "WAPE recent": 0.27544764112571324,
+   "mean WAPE": 0.2632479953618567,
+   "trees / rounds": 10,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 432,
+   "trees fitted": 100.0,
+   "PCA components": NaN
+  },
+  {
+   "stage": "PCA",
+   "setting": "max_depth=9, loss=exponential, learning_rate=0.05 + PCA",
+   "WAPE seasonal": 0.26770494385999377,
+   "WAPE recent": 0.28793158858109047,
+   "mean WAPE": 0.2778182662205421,
+   "trees / rounds": 30,
+   "training rows": 100000,
+   "fit seconds (2 folds)": 1040,
+   "trees fitted": 100.0,
+   "PCA components": 28.5
+  }
+ ],
+ "quick": false
+}
