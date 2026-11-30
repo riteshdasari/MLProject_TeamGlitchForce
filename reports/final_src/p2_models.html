@@ -1,0 +1,321 @@
+<!-- ===================================================== PART II -->
+<div class="partpage pb"><div class="partno">Part II</div><div class="parttitle">Models and benchmarking</div><div class="partdesc">One training and scoring procedure shared by every model, how each of the eight algorithms works and was tuned, PCA, and the comparison of all models. Evaluation item 2 (model benchmarking).</div></div>
+
+<h2>10. Common training setup</h2>
+<div class="key">Every model gets <b>the same features, rows, folds and scoring</b>: tuned on the two validation folds, refit once, tested <b>once</b>.</div>
+<p>All eight model notebooks (RS-05 to RS-12) share the same code (<code>_bench.py</code>), so every model gets exactly the same data, rows, features, folds and scoring. Each notebook only defines its model-specific parts: <code>MODEL</code>, <code>MODE</code> (preprocessing), <code>TUNE_N</code>/<code>FINAL_N</code> (rows), a <code>TRAIN</code> function and its search stages.</p>
+<h3>10.1 The four steps</h3>
+<table><thead><tr><th>Step</th><th>Data</th><th>What happens</th></tr></thead><tbody>
+<tr><td><b>1. Tuning</b></td><td>seasonal and recent folds</td><td>Every candidate setting is trained on each fold's 730 training days and scored on its 140 validation days. Score = <b>mean WAPE of the two folds</b>. For models built tree by tree, the validation error is recorded after every few trees/rounds (a <i>validation curve</i>), and the number of trees with the lowest mean is chosen.</td></tr>
+<tr><td><b>2. Choice</b></td><td>tuning log</td><td>The setting with the lowest mean validation WAPE is chosen. The Decision Tree is an exception: the simplest tree within 0.002 of the best.</td></tr>
+<tr><td><b>3. Final fit</b></td><td>2022-01-15 → 2024-01-14</td><td>The chosen setting, with its chosen number of trees, is trained once more on the latest 730 days (2,213,855 rows, or a fixed sample for slow models).</td></tr>
+<tr><td><b>4. Test (once)</b></td><td>2024-01-15 → 2024-06-02</td><td>The final model predicts the 475,931 test rows <b>once</b>. The test window is loaded in this cell for the first time.</td></tr>
+<tr><td><b>PCA twin</b></td><td>same folds and test</td><td>The same chosen setting is re-run with the numeric features replaced by principal components (95% of the variance), tuned on the folds for its number of trees and tested once (Section 21).</td></tr></tbody></table>
+<h3>10.2 Rows used by each model</h3>
+<ul><li><b>Training rows</b> of a window: real sales days in its 730 training days that have a lag-14 value.</li>
+<li><b>Scored rows</b>: real sales days in the window of series seen before it. These are the same rows for every model (RS-14 asserts this: all 8 models scored on the same 475,931 test rows).</li>
+<li><b>Sampling for slow models:</b> where a model is too slow for all rows, a fixed random sample is drawn with <b>seed 0</b>, so every setting of that model is compared on identical rows.</li></ul>
+<table><thead><tr><th>Model</th><th>Preprocessing</th><th class="n">Tuning rows per fold</th><th class="n">Final training rows</th></tr></thead><tbody>
+<tr><td>Decision Tree</td><td>raw</td><td class="n">1,000,000</td><td class="n">all 2,213,855</td></tr>
+<tr><td>Random Forest</td><td>raw</td><td class="n">600,000</td><td class="n">all 2,213,855</td></tr>
+<tr><td>AdaBoost</td><td>impute</td><td class="n">100,000</td><td class="n">400,000</td></tr>
+<tr><td>Gradient Boosting (sklearn)</td><td>impute</td><td class="n">100,000</td><td class="n">500,000</td></tr>
+<tr><td>XGBoost</td><td>raw</td><td class="n">all</td><td class="n">all 2,213,855</td></tr>
+<tr><td>LightGBM</td><td>raw</td><td class="n">all</td><td class="n">all 2,213,855</td></tr>
+<tr><td>CatBoost</td><td>raw</td><td class="n">300,000</td><td class="n">800,000</td></tr>
+<tr><td>HistGradientBoosting</td><td>raw</td><td class="n">all</td><td class="n">all 2,213,855</td></tr></tbody></table>
+<h3>10.3 Preprocessing modes (fitted on training rows only)</h3>
+<table><thead><tr><th>Mode</th><th>What it does</th><th>Used by</th></tr></thead><tbody>
+<tr><td><b>raw</b></td><td>empty cells kept as NaN; the model handles them natively</td><td>Decision Tree (sklearn ≥ 1.3), Random Forest (≥ 1.4), HistGB, LightGBM, XGBoost, CatBoost</td></tr>
+<tr><td><b>impute</b></td><td>empty cells filled with the <b>training median</b> of that column, plus a 0/1 “was empty” flag per column that had gaps</td><td>AdaBoost, sklearn Gradient Boosting (cannot take NaN)</td></tr>
+<tr><td><b>pca</b></td><td>impute as above → standardise each numeric column (training mean/std) → PCA keeping 95% of the variance. Missing flags and the 7 category columns pass through unchanged.</td><td>the PCA twin of every model</td></tr></tbody></table>
+<p>Category columns are integer codes. LightGBM, HistGB and CatBoost are told which columns are categories and use their own category handling. The other models treat the codes as numbers. Trees do not need scaling, so no scaling is applied outside the PCA pipeline.</p>
+<h3>10.4 Reproducibility and outputs</h3>
+<ul class="detail"><li>Fixed seeds everywhere (row samples seed 0, model <code>random_state=0</code>, LightGBM seed 7); fixed package versions on Kaggle (scikit-learn 1.6.1, LightGBM 4.6.0, XGBoost 3.4.1, CatBoost 1.2.10).</li>
+<li>Each model notebook saves <code>results_&lt;model&gt;.json</code> (every setting tried, chosen setting, validation and test scores, segment scores) and <code>pred_&lt;model&gt;.parquet</code> (actual and forecast for every validation and test row, with and without PCA). These saved forecasts are what Parts III and IV are computed from, without retraining.</li>
+<li>A local “quick mode” (300 random series, fewer rounds) was used only to test the code before the Kaggle runs. None of the reported numbers come from quick mode.</li></ul>
+
+<h2>11. Evaluation metrics</h2>
+<div class="key"><b>WAPE</b> = total error as a share of total sales (lower is better); <b>bias</b> shows whether a model forecasts too high or too low.</div>
+<div class="formula">WAPE = Σ |actual − forecast| &nbsp;/&nbsp; Σ actual &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Bias = Σ (forecast − actual) &nbsp;/&nbsp; Σ actual</div>
+<ul><li><b>WAPE</b> (Weighted Absolute Percentage Error): the total absolute error as a share of total sales, so lower is better. 0.20 means the forecasts are off by 20% of the units sold; equivalently, “forecast accuracy” = 1 − WAPE = 80%. It weights each row by its size, so busy products count more. That suits stocking, where errors cost per unit. Unlike MAPE it does not explode on small values.</li>
+<li><b>Bias</b>: positive = over-forecasting (risk of waste), negative = under-forecasting (risk of lost sales).</li>
+<li>WAPE is linked to MAE: <code>WAPE = MAE × n / Σ actual</code>. XGBoost and LightGBM record MAE on the validation set during training, and this formula turns it into a WAPE curve.</li>
+<li><b>Segments:</b> WAPE is also reported on difficult days: holiday days, 1–3 days before a holiday, promotion days (types 0–5), type-6 discount days, back after a gap of 14+ days, and new products (&lt; 56 days of history). See Section 26.4.</li>
+<li><b>NSC (Normalised Stocking Cost):</b> the decision metric of the project brief. It scores the stock quantity <i>q</i> rather than the forecast, weighting under- and over-stocking by their costs. Defined and computed in Section 23.</li>
+<li><b>Not comparable to the Kaggle leaderboard:</b> the competition scored a weighted MAE (around 17 for top teams) on a 14-day window, with recent sales allowed. Our WAPE on a 140-day window under the 14-day rule is a different measurement. WAPE on other datasets (for example M5, where most items sell 0–2 units a day) is not comparable either, because WAPE depends strongly on sales volume.</li></ul>
+
+<h2>12. Background: trees, bagging and boosting</h2>
+<div class="key">All eight models are made of decision trees. <b>Bagging</b> averages many independent trees; <b>boosting</b> adds trees one after another, each fixing the previous errors.</div>
+<p>All eight models are built from decision trees. This section explains the shared ideas once, so the model sections can focus on what is different.</p>
+<h3>12.1 Decision trees for regression</h3>
+<p>A tree asks yes/no questions about the features, such as “is lag14 above 50?” or “is the discount above 20%?”. Each answer leads to a <b>leaf</b>, and the forecast is the average target of the training rows in that leaf. Each split is chosen to reduce the error inside the two child groups the most. For squared error that is the variance:</p>
+<div class="formula">best split = argmin [ n<sub>L</sub>·Var(y<sub>L</sub>) + n<sub>R</sub>·Var(y<sub>R</sub>) ]</div>
+<p>Trees handle non-linear effects and interactions (a discount <i>on a holiday</i>) without scaling, and several handle missing values natively, which is why every model here is tree-based.</p>
+<h3>12.2 Two ways to combine many trees</h3>
+<table><thead><tr><th></th><th>Bagging (Random Forest)</th><th>Boosting (AdaBoost, GB, XGBoost, LightGBM, CatBoost, HistGB)</th></tr></thead><tbody>
+<tr><td>How trees are built</td><td>independently, each on a random sample of rows and features</td><td>one after another; each new tree focuses on what the previous ones got wrong</td></tr>
+<tr><td>Trees</td><td>deep, low-bias, high-variance</td><td>small or medium, shrunk by a learning rate</td></tr>
+<tr><td>Forecast</td><td>average of the trees</td><td>sum (gradient boosting) or weighted median (AdaBoost)</td></tr>
+<tr><td>Reduces mainly</td><td>variance</td><td>bias (and variance through subsampling)</td></tr></tbody></table>
+<p><b>Gradient boosting</b> in one line: start with a constant <i>F</i><sub>0</sub>. At step <i>m</i>, fit a tree <i>h<sub>m</sub></i> to the negative gradient of the loss (for squared error this is simply the residual <i>y − F</i>). Then update <i>F<sub>m</sub> = F<sub>m−1</sub> + η·h<sub>m</sub></i>, where η is the learning rate.</p>
+<table><thead><tr><th>Boosting type (required: all)</th><th>Model in this project</th><th>What makes it different</th></tr></thead><tbody>
+<tr><td>Adaptive boosting</td><td>AdaBoost (Section 15)</td><td>re-weights the rows that were predicted badly</td></tr>
+<tr><td>Classic gradient boosting</td><td>Gradient Boosting, sklearn (Section 16)</td><td>fits each tree to the residuals, exact split search</td></tr>
+<tr><td>Regularised / second-order gradient boosting</td><td>XGBoost (Section 17)</td><td>uses gradient and curvature, penalty on leaf values</td></tr>
+<tr><td>Histogram, leaf-wise gradient boosting</td><td>LightGBM (Section 18)</td><td>binned features, splits the best leaf first</td></tr>
+<tr><td>Ordered boosting with symmetric trees</td><td>CatBoost (Section 19)</td><td>same question at every node of a level, ordered category statistics</td></tr>
+<tr><td>Histogram gradient boosting in scikit-learn (extra)</td><td>HistGradientBoosting (Section 20)</td><td>LightGBM-style algorithm inside scikit-learn</td></tr></tbody></table>
+<h3>12.3 Loss functions used</h3>
+<table><thead><tr><th>Loss</th><th>Idea</th><th>Used by</th></tr></thead><tbody>
+<tr><td>Squared error</td><td>penalises large errors heavily; predicts the mean</td><td>Decision Tree, Random Forest, AdaBoost base trees, HistGB (chosen)</td></tr>
+<tr><td>Absolute error</td><td>predicts the median; closest to WAPE</td><td>tried in sklearn GB</td></tr>
+<tr><td>Huber</td><td>squared for small errors, absolute for large ones (robust to spikes)</td><td>sklearn GB (chosen)</td></tr>
+<tr><td>Poisson</td><td>for counts; works on the log scale</td><td>tried in Decision Tree and HistGB</td></tr>
+<tr><td><b>Tweedie</b> (power <i>p</i> between 1 and 2)</td><td>for non-negative, right-skewed targets: many small values, a few very large. Works on the log scale, so forecasts are always positive. <i>p</i> = 1 is Poisson-like, <i>p</i> = 2 is Gamma-like.</td><td>XGBoost, LightGBM, CatBoost</td></tr></tbody></table>
+
+<h2>13. Decision Tree</h2>
+<div class="key">One tree, tuned for depth and pruning. Test WAPE <b>0.231</b>: the weakest model, but already 21% better than the best simple rule.</div>
+<table class="glance"><tbody>
+<tr><th>Notebook</th><td>RS-05</td><th>Library</th><td>scikit-learn <code>DecisionTreeRegressor</code> (CART)</td></tr>
+<tr><th>Preprocessing</th><td>raw (native missing values)</td><th>Rows tuning / final</th><td>1,000,000 per fold / 2,213,855</td></tr>
+<tr><th>Settings tried</th><td>32</td><th>Chosen</th><td>no depth limit, min_samples_leaf 200, ccp_alpha 0.0406 (932 leaves)</td></tr>
+<tr><th>Validation WAPE (mean)</th><td>0.2558</td><th>Test WAPE / bias</th><td><b>0.2309</b> / −0.018</td></tr>
+<tr><th>Test WAPE with PCA</th><td>0.2627 (+0.032)</td><th>Final training time</th><td>289 s</td></tr></tbody></table>
+<p><b>Algorithm:</b> one regression tree (Section 12.1). <b>Controlling over-fitting:</b> a deeper tree has more, smaller leaves. Too deep and leaves hold a handful of days, so the tree memorises noise. Too shallow and leaves mix very different days. Three controls were tuned in stages:</p>
+<table class="detail"><thead><tr><th>Stage</th><th>Control</th><th>Values tried</th></tr></thead><tbody>
+<tr><td>A</td><td><code>max_depth</code>: maximum number of questions (pre-pruning)</td><td>4, 6, 8, 10, 12, 14, 16, 20, unlimited</td></tr>
+<tr><td>B</td><td><code>min_samples_leaf</code>: minimum training rows per leaf (pre-pruning)</td><td>5, 20, 50, 100, 200, 500, 1000, with the best depth (10) and with no depth limit</td></tr>
+<tr><td>C</td><td><code>ccp_alpha</code>: cost-complexity <b>post-pruning</b>. Grow the tree, then cut branches whose error reduction is smaller than α × (number of leaves).</td><td>8 values at quantiles 50%–99.9% of the pruning path</td></tr>
+<tr><td>D</td><td><code>criterion</code></td><td>squared error vs Poisson</td></tr></tbody></table>
+<table><thead><tr><th>Setting</th><th class="n">Training WAPE</th><th class="n">Validation (mean)</th><th class="n">Leaves</th><th class="n">Depth</th></tr></thead><tbody>
+<tr><td>max_depth = 4</td><td class="n">0.353</td><td class="n">0.372</td><td class="n">16</td><td class="n">4</td></tr>
+<tr><td>max_depth = 8</td><td class="n">0.242</td><td class="n">0.271</td><td class="n">232</td><td class="n">8</td></tr>
+<tr><td>max_depth = 10 (best depth)</td><td class="n">0.225</td><td class="n">0.263</td><td class="n">727</td><td class="n">10</td></tr>
+<tr><td>max_depth = 14</td><td class="n">0.191</td><td class="n">0.273</td><td class="n">5,066</td><td class="n">14</td></tr>
+<tr><td>max_depth = 20</td><td class="n">0.138</td><td class="n">0.296</td><td class="n">42,206</td><td class="n">20</td></tr>
+<tr class="muted"><td>unlimited depth, leaf ≥ 1</td><td class="n">0.001</td><td class="n">0.366</td><td class="n">988,166</td><td class="n">78</td></tr>
+<tr><td>unlimited depth, leaf ≥ 100</td><td class="n">0.216</td><td class="n">0.2553</td><td class="n">7,646</td><td class="n">34</td></tr>
+<tr><td>unlimited depth, leaf ≥ 200 (best overall)</td><td class="n">0.227</td><td class="n">0.2547</td><td class="n">3,807</td><td class="n">30</td></tr>
+<tr class="hl"><td><b>leaf ≥ 200 + ccp_alpha = 0.0406 (chosen)</b></td><td class="n">0.230</td><td class="n">0.2558</td><td class="n">932</td><td class="n">20</td></tr>
+<tr><td>leaf ≥ 200 + ccp_alpha = 2.36</td><td class="n">0.248</td><td class="n">0.2699</td><td class="n">131</td><td class="n">11</td></tr>
+<tr><td>leaf ≥ 200, Poisson criterion</td><td class="n">0.231</td><td class="n">0.2558</td><td class="n">2,897</td><td class="n">26</td></tr></tbody></table>
+<div class="two">
+<figure id="f-depth"><img src="../figures/visual_report/05_tree_depth_overfitting.png"><figcaption>Over-fitting in one picture: training error keeps falling as depth grows, while validation error is lowest at depth 10 and then rises. The fully grown tree has near-zero training error but validation WAPE 0.366.</figcaption></figure>
+<figure id="f-leaf"><img src="../figures/visual_report/05_tree_leaf_size.png"><figcaption>Minimum rows per leaf, with depth 10 and with no depth limit. Without a depth limit, small leaves over-fit badly (left), but around 100–200 rows per leaf the unlimited tree beats every fixed depth.</figcaption></figure></div>
+<div class="box"><b>Justifying the choice.</b> All settings within 0.002 WAPE of the best are treated as equally good (noise level). Among them we take the one with the <b>fewest leaves</b>. The pruned tree has 932 leaves vs 3,807 for the best unpruned one, for a cost of 0.001 WAPE, which is a 4× simpler model. Depth is limited <i>indirectly</i>: a minimum leaf size of 200 rows lets the tree grow deep where there is lots of data and stops it where there is little. That beats one fixed depth limit (0.2547 vs 0.2630 at depth 10).</div>
+<p><b>Interpretation.</b> One tree can only output one value per leaf, so its forecasts come in steps (visible in Section 25.2). It is the weakest model, but it is the building block for all the others, and it shows the over-fitting trade-off most clearly.</p>
+
+<h2>14. Random Forest</h2>
+<div class="key">250 averaged deep trees. Test WAPE <b>0.205</b> (3rd); the least biased model, but slow.</div>
+<table class="glance"><tbody>
+<tr><th>Notebook</th><td>RS-06</td><th>Library</th><td>scikit-learn <code>RandomForestRegressor</code></td></tr>
+<tr><th>Preprocessing</th><td>raw (native missing values)</td><th>Rows tuning / final</th><td>600,000 per fold / 2,213,855</td></tr>
+<tr><th>Settings tried</th><td>9</td><th>Chosen</th><td>250 trees, min_samples_leaf 10, max_samples 0.3, max_features 0.33, max_depth 25</td></tr>
+<tr><th>Validation WAPE (mean)</th><td>0.2308</td><th>Test WAPE / bias</th><td><b>0.2052</b> / +0.004</td></tr>
+<tr><th>Test WAPE with PCA</th><td>0.2387 (+0.034)</td><th>Final training time</th><td>2,484 s</td></tr></tbody></table>
+<p><b>Algorithm:</b> many deep trees, each grown on a random share of the training rows (bootstrap) and choosing among a random share of the features at each split. The forecast is the average of all trees. Averaging cancels much of the noise a single deep tree memorises (bagging, Section 12.2).</p>
+<table class="detail"><thead><tr><th>Setting</th><th>Meaning</th><th>Values tried</th></tr></thead><tbody>
+<tr><td><code>max_features</code></td><td>share of features each split may choose from (lower = more diverse trees)</td><td>0.2, 0.33, 0.5, 0.7</td></tr>
+<tr><td><code>min_samples_leaf</code></td><td>minimum rows per leaf</td><td>10, 30, 100</td></tr>
+<tr><td><code>max_depth</code></td><td>depth limit</td><td>none, 25</td></tr>
+<tr><td><code>max_samples</code></td><td>share of rows per tree</td><td>0.3, 0.6</td></tr>
+<tr><td><code>n_estimators</code></td><td>number of trees</td><td>read off the curve at 10, 25, 50 … 300</td></tr></tbody></table>
+<p><b>Stage A:</b> 8 random combinations with 100 trees (mean validation 0.2313 – 0.2556). <b>Stage B:</b> the best combination with up to 300 trees.</p>
+<table><thead><tr><th>Best settings</th><th class="n">Mean validation WAPE</th></tr></thead><tbody>
+<tr><td>leaf 10, max_samples 0.3, max_features 0.33, depth 25 (100 trees)</td><td class="n">0.2313</td></tr>
+<tr><td>leaf 30, max_samples 0.6, max_features 0.33 or 0.5, depth 25</td><td class="n">0.2324</td></tr>
+<tr><td>leaf 100 (any)</td><td class="n">0.243 – 0.256</td></tr>
+<tr class="hl"><td><b>Chosen:</b> leaf 10, max_samples 0.3, max_features 0.33, depth 25, <b>250 trees</b></td><td class="n">0.2308</td></tr></tbody></table>
+<p><b>Interpretation.</b> Smaller leaves were better because averaging removes the noise of individual deep trees. Going from 100 to 250 trees helped only slightly (0.2313 → 0.2308): the forest had mostly converged. Random Forest is the least biased model (+0.4%) and the best on the very largest products (Section 26.2), but it is slow (2,484 s) and ranks third overall.</p>
+
+<h2>15. AdaBoost</h2>
+<div class="key">Re-weights the badly predicted rows. Test WAPE <b>0.226</b> (7th): the weakest ensemble, because it chases noisy spikes.</div>
+<table class="glance"><tbody>
+<tr><th>Notebook</th><td>RS-07</td><th>Library</th><td>scikit-learn <code>AdaBoostRegressor</code> (AdaBoost.R2)</td></tr>
+<tr><th>Preprocessing</th><td>impute (median + missing flags)</td><th>Rows tuning / final</th><td>100,000 per fold / 400,000</td></tr>
+<tr><th>Settings tried</th><td>9</td><th>Chosen</th><td>base trees of depth 9, exponential loss, learning rate 0.05, 60 trees</td></tr>
+<tr><th>Validation WAPE (mean)</th><td>0.2539</td><th>Test WAPE / bias</th><td><b>0.2257</b> / −0.017</td></tr>
+<tr><th>Test WAPE with PCA</th><td>0.2544 (+0.029)</td><th>Final training time</th><td>1,338 s</td></tr></tbody></table>
+<p><b>Algorithm: AdaBoost.R2.</b> Small trees are built one after another. After each tree, every training row's error is measured relative to the largest error, and rows with larger errors get more weight, so the next tree focuses on them. Each tree gets a weight based on its average error, and the forecast is the <b>weighted median</b> of all trees' predictions, which makes it robust to a few bad trees.</p>
+<ul><li>The <code>loss</code> setting decides how strongly large errors raise a row's weight: linear, square or exponential. <code>learning_rate</code> shrinks each tree's weight.</li>
+<li>AdaBoost cannot take empty cells → <b>impute</b> mode. scikit-learn's AdaBoost uses a single CPU core, so tuning used 100,000 rows per fold and the final model 400,000 rows.</li>
+<li>The validation curve (weighted median of the first <i>k</i> trees) is computed every 10 trees, up to 100.</li></ul>
+<table><thead><tr><th>Stage</th><th>Setting</th><th class="n">Mean validation WAPE</th><th class="n">Best # trees</th></tr></thead><tbody>
+<tr><td>A depth</td><td>depth 3 / 5 / 7 / 9 (linear loss, lr 0.1)</td><td class="n">0.521 / 0.296 / 0.271 / 0.255</td><td class="n">10 / 60 / 90 / 20</td></tr>
+<tr><td>B loss</td><td>depth 9 with square / exponential</td><td class="n">0.2549 / 0.2548</td><td class="n">40 / 20</td></tr>
+<tr class="hl"><td>C learning rate</td><td><b>depth 9, exponential, lr 0.05 (chosen)</b></td><td class="n">0.2539</td><td class="n">60</td></tr>
+<tr><td>C learning rate</td><td>lr 0.3 / 1.0</td><td class="n">0.2577 / 0.2632</td><td class="n">10 / 10</td></tr></tbody></table>
+<p><b>Interpretation.</b> Base trees need to be fairly deep (depth 9): with depth 3, each tree is too weak and the weighted median barely improves. AdaBoost is the weakest ensemble here: re-weighting chases the hardest, noisiest rows (sudden spikes), and the median combination cannot add up small corrections the way gradient boosting does. With only 60 trees its forecasts still come in visible steps (Section 25.2).</p>
+
+<h2>16. Gradient Boosting (scikit-learn)</h2>
+<div class="key">Classic gradient boosting with Huber loss. Test WAPE <b>0.204</b> (2nd), but the slowest model (5,047 s).</div>
+<table class="glance"><tbody>
+<tr><th>Notebook</th><td>RS-08</td><th>Library</th><td>scikit-learn <code>GradientBoostingRegressor</code></td></tr>
+<tr><th>Preprocessing</th><td>impute (median + missing flags)</td><th>Rows tuning / final</th><td>100,000 per fold / 500,000</td></tr>
+<tr><th>Settings tried</th><td>7</td><th>Chosen</th><td>depth 7, Huber loss, learning rate 0.05, 400 trees (subsample 0.5, min leaf 50 fixed)</td></tr>
+<tr><th>Validation WAPE (mean)</th><td>0.2475</td><th>Test WAPE / bias</th><td><b>0.2037</b> / −0.013</td></tr>
+<tr><th>Test WAPE with PCA</th><td>0.2308 (+0.027)</td><th>Final training time</th><td>5,047 s (slowest)</td></tr></tbody></table>
+<p><b>Algorithm:</b> classic gradient boosting (Section 12.2). Each new tree predicts the <b>remaining error</b> (the negative gradient of the loss) of all previous trees. The forecast is the sum of all trees times the learning rate. <code>subsample = 0.5</code> (each tree sees half the rows: faster and less over-fitting) and <code>min_samples_leaf = 50</code> were fixed. It cannot take empty cells → impute mode. It is single-core, so tuning used 100,000 rows per fold, the final model 500,000 rows, and up to 400 trees.</p>
+<table><thead><tr><th>Stage</th><th>Setting</th><th class="n">Mean validation WAPE</th></tr></thead><tbody>
+<tr><td>A depth</td><td>depth 3 / 5 / 7 (squared error, lr 0.1)</td><td class="n">0.2714 / 0.2645 / 0.2593</td></tr>
+<tr><td>B loss</td><td>depth 7, absolute error / <b>Huber</b></td><td class="n">0.2521 / 0.2478</td></tr>
+<tr class="hl"><td>C learning rate</td><td><b>depth 7, Huber, lr 0.05, 400 trees (chosen)</b></td><td class="n">0.2475</td></tr>
+<tr><td>C learning rate</td><td>lr 0.2</td><td class="n">0.2538</td></tr></tbody></table>
+<p><b>Interpretation.</b> <b>Huber loss won</b> because sales have spikes. Squared error lets a few huge days dominate each tree, while absolute error ignores the size of errors too much. Huber is a compromise between the two. All settings used the full 400 trees, so more trees would probably help. Validation was only 0.2475 because tuning used 100k rows. The final model saw 5× more rows (500k) <i>and</i> more recent data, which is why it is 2nd on the test (Section 22.3).</p>
+
+<h2>17. XGBoost</h2>
+<div class="key">Regularised second-order boosting on GPU. Test WAPE <b>0.210</b> (5th), fastest to train (73 s), weak on returning products.</div>
+<table class="glance"><tbody>
+<tr><th>Notebook</th><td>RS-09</td><th>Library</th><td>xgboost (<code>tree_method="hist"</code>, GPU)</td></tr>
+<tr><th>Preprocessing</th><td>raw (native missing values)</td><th>Rows tuning / final</th><td>all / 2,213,855</td></tr>
+<tr><th>Settings tried</th><td>13</td><th>Chosen</th><td>Tweedie power 1.5, depth 6, min_child_weight 10, subsample 0.9, colsample 0.7, λ 1, max_delta_step 0.7, 2,390 rounds</td></tr>
+<tr><th>Validation WAPE (mean)</th><td>0.2190</td><th>Test WAPE / bias</th><td><b>0.2095</b> / −0.009</td></tr>
+<tr><th>Test WAPE with PCA</th><td>0.2329 (+0.023)</td><th>Final training time</th><td>73 s (GPU)</td></tr></tbody></table>
+<p><b>Algorithm:</b> gradient boosting with a <b>second-order</b> approximation of the loss (gradient and curvature), an explicit regularisation term on the leaf values, and a fast histogram split search. It ran on Kaggle's <b>GPU</b> (CUDA). Loss: <b>Tweedie</b>. Missing values are handled natively: at each split the model learns which way empty cells should go. Learning rate 0.05, up to 4,000 rounds, early stopping 200 rounds after the best.</p>
+<table class="detail"><thead><tr><th>Setting</th><th>Meaning</th><th>Values tried</th></tr></thead><tbody>
+<tr><td><code>max_depth</code>, <code>min_child_weight</code></td><td>tree size / minimum evidence per leaf</td><td>6, 8, 10 / 1, 10, 50</td></tr>
+<tr><td><code>subsample</code>, <code>colsample_bytree</code></td><td>share of rows / features per tree</td><td>0.7, 0.9 / 0.5, 0.7, 0.9</td></tr>
+<tr><td><code>reg_lambda</code></td><td>L2 penalty on leaf values</td><td>1, 10</td></tr>
+<tr><td><code>max_delta_step</code></td><td>caps each tree's step. Needed for Tweedie with large sales values: without it WAPE was 0.287 vs 0.239 in tests.</td><td>0.35, 0.7, 1.5</td></tr>
+<tr><td><code>tweedie_variance_power</code></td><td>1 = Poisson-like, 2 = Gamma-like</td><td>1.1, 1.2, 1.35, 1.5</td></tr></tbody></table>
+<p><b>Search:</b> setting 0 (the untuned RS-04b setting) plus 12 random combinations, all on every training row. Mean validation ranged from <b>0.2190 to 0.3377</b>. The worst settings combined a low <code>max_delta_step</code> / low power with small trees and stopped early (205–251 rounds).</p>
+<table><thead><tr><th>Setting</th><th class="n">Seasonal</th><th class="n">Recent</th><th class="n">Mean</th><th class="n">Rounds</th></tr></thead><tbody>
+<tr><td>setting 0 (RS-04b): depth 8, mcw 1, sub 0.7, col 0.8, λ 1, mds 0.7, power 1.2</td><td class="n">0.2154</td><td class="n">0.2339</td><td class="n">0.2246</td><td class="n">1,357</td></tr>
+<tr><td>setting 2: depth 10, mcw 10, sub 0.9, col 0.7, λ 10, mds 0.35, power 1.5</td><td class="n">0.2139</td><td class="n">0.2284</td><td class="n">0.2212</td><td class="n">1,370</td></tr>
+<tr class="hl"><td><b>setting 8 (chosen):</b> depth 6, mcw 10, sub 0.9, col 0.7, λ 1, mds 0.7, power 1.5</td><td class="n">0.2116</td><td class="n">0.2264</td><td class="n">0.2190</td><td class="n">2,390</td></tr>
+<tr class="muted"><td>setting 11: depth 6, mcw 10, sub 0.7, col 0.5, λ 10, mds 1.5, power 1.35</td><td class="n">0.3373</td><td class="n">0.3381</td><td class="n">0.3377</td><td class="n">205</td></tr></tbody></table>
+<p><b>Interpretation.</b> XGBoost is close to LightGBM on ordinary days and was by far the fastest to train (73 s on the GPU), but it is the most sensitive to its settings. It is weak on products returning after a gap of 14+ days (WAPE 1.045) and on new products (0.596): on returning products it over-forecasts by 68% on average (bias +0.68 on these 755 rows; LightGBM under-forecasts them, bias −0.44). It seems to expect pre-gap demand to come back in full.</p>
+
+<h2>18. LightGBM (best model)</h2>
+<div class="key">Histogram, leaf-wise boosting with Tweedie loss. <b>Best model: test WAPE 0.1996</b>, best in every difficult-day segment, and fast (208 s).</div>
+<table class="glance"><tbody>
+<tr><th>Notebook</th><td>RS-10</td><th>Library</th><td>lightgbm 4.6.0</td></tr>
+<tr><th>Preprocessing</th><td>raw (native missing values and categories)</td><th>Rows tuning / final</th><td>all / 2,213,855</td></tr>
+<tr><th>Settings tried</th><td>13</td><th>Chosen</th><td>63 leaves, min_data_in_leaf 100, feature_fraction 0.8, λ2 1, Tweedie power 1.2, 1,014 rounds</td></tr>
+<tr><th>Validation WAPE (mean)</th><td>0.2153</td><th>Test WAPE / bias</th><td><b>0.1996</b> / −0.028</td></tr>
+<tr><th>Test WAPE with PCA</th><td>0.2239 (+0.024)</td><th>Final training time</th><td>208 s</td></tr></tbody></table>
+<p><b>Algorithm:</b> gradient boosting with histogram split search (features binned into at most 255 values) and <b>leaf-wise</b> tree growth. Instead of growing a tree level by level, it always splits the leaf whose split reduces the loss most, anywhere in the tree. It handles categories and missing values natively. Loss: <b>Tweedie</b>. Fixed: learning rate 0.05, bagging 0.7 of rows per tree. Up to 4,000 rounds with early stopping 200 rounds after the best. Every training row is used (4 CPU cores).</p>
+<table class="detail"><thead><tr><th>Setting</th><th>Meaning</th><th>Values tried</th></tr></thead><tbody>
+<tr><td><code>num_leaves</code>, <code>min_data_in_leaf</code></td><td>tree size / minimum rows per leaf</td><td>31, 63, 127, 255 / 20, 100, 300, 1000</td></tr>
+<tr><td><code>feature_fraction</code></td><td>share of features per tree</td><td>0.5, 0.7, 0.9</td></tr>
+<tr><td><code>lambda_l2</code></td><td>L2 penalty on leaf values</td><td>0, 1, 10</td></tr>
+<tr><td><code>tweedie_variance_power</code></td><td>Tweedie power</td><td>1.1, 1.2, 1.35, 1.5</td></tr></tbody></table>
+<table><thead><tr><th>Setting (13 tried)</th><th class="n">Seasonal</th><th class="n">Recent</th><th class="n">Mean</th><th class="n">Rounds</th></tr></thead><tbody>
+<tr class="hl"><td><b>setting 0 (RS-04a, chosen):</b> 63 leaves, min 100, ff 0.8, λ2 1, power 1.2</td><td class="n">0.2104</td><td class="n">0.2202</td><td class="n">0.2153</td><td class="n">1,014</td></tr>
+<tr><td>setting 12: 127 leaves, min 100, ff 0.9, λ2 10, power 1.35</td><td class="n">0.2100</td><td class="n">0.2209</td><td class="n">0.2155</td><td class="n">599</td></tr>
+<tr><td>setting 1: 255 leaves, min 100, ff 0.9, λ2 0, power 1.35</td><td class="n">0.2102</td><td class="n">0.2215</td><td class="n">0.2158</td><td class="n">385</td></tr>
+<tr><td>… (9 more)</td><td></td><td></td><td class="n">0.2159 – 0.2184</td><td></td></tr>
+<tr><td>setting 3 (worst): 31 leaves, min 300, ff 0.9, power 1.1</td><td class="n">0.2126</td><td class="n">0.2243</td><td class="n">0.2185</td><td class="n">885</td></tr></tbody></table>
+<p><b>Interpretation.</b> LightGBM is very stable: all 13 settings fall within 0.003 WAPE of each other ([[f-spread]]). The RS-04a starting setting was already the best, so tuning confirmed it rather than improved it. Bigger trees (255 leaves) need fewer rounds (385) for the same accuracy. LightGBM is the best model overall and on every difficult-day segment (Section 26.4). Its one weakness is a slight under-forecast (−2.8%), which the safety margin in Section 23 corrects.</p>
+
+<h2>19. CatBoost</h2>
+<div class="key">Symmetric trees and ordered boosting. Test WAPE <b>0.210</b> (6th); it loses the least from PCA.</div>
+<table class="glance"><tbody>
+<tr><th>Notebook</th><td>RS-11</td><th>Library</th><td>catboost 1.2.10 (CPU)</td></tr>
+<tr><th>Preprocessing</th><td>raw (native missing values and categories)</td><th>Rows tuning / final</th><td>300,000 per fold / 800,000</td></tr>
+<tr><th>Settings tried</th><td>6</td><th>Chosen</th><td>depth 8, l2_leaf_reg 3, random_strength 1, Tweedie power 1.2, learning rate 0.08, 1,400 rounds</td></tr>
+<tr><th>Validation WAPE (mean)</th><td>0.2274</td><th>Test WAPE / bias</th><td><b>0.2104</b> / −0.028</td></tr>
+<tr><th>Test WAPE with PCA</th><td>0.2286 (+0.018)</td><th>Final training time</th><td>1,107 s</td></tr></tbody></table>
+<p><b>Algorithm:</b> gradient boosting with <b>symmetric (oblivious) trees</b>: every node at the same level asks the same question, so a depth-<i>d</i> tree has 2<sup><i>d</i></sup> leaves. This acts as strong regularisation and makes prediction fast. It uses <b>ordered boosting</b> and its own handling of categories (ordered target statistics), which reduces target leakage. Loss: Tweedie.</p>
+<div class="box warn"><b>A problem found and fixed: the GPU version did not learn.</b> On the first Kaggle run (CatBoost 1.2.10, GPU), every Tweedie model came out as a constant forecast of 1 unit (WAPE 0.99). The notebook now first trains the same small model (300 rounds, 200,000 rows) on GPU and on CPU and compares them. GPU WAPE was <b>0.9905</b> vs CPU <b>0.2411</b>, so it switched to the CPU automatically. A safety assert also stops the notebook if any result is near WAPE 1. The 1st-place Kaggle winner reported the same trouble with CatBoost and Tweedie.</div>
+<p>On the CPU, tuning used 300,000 rows per fold and up to 1,500 rounds (curve every 100). Search: setting 0 plus 5 random combinations.</p>
+<table><thead><tr><th>Setting</th><th class="n">Mean validation</th><th class="n">Rounds</th></tr></thead><tbody>
+<tr class="hl"><td><b>setting 0 (RS-04b, chosen):</b> depth 8, l2_leaf_reg 3, random_strength 1, power 1.2</td><td class="n">0.2274</td><td class="n">1,400</td></tr>
+<tr><td>setting 2: depth 8, l2 1, rs 0.5, power 1.2</td><td class="n">0.2294</td><td class="n">1,100</td></tr>
+<tr><td>settings with power 1.35–1.5 (depth 6 or 10)</td><td class="n">0.2364 – 0.2415</td><td class="n">200 – 300</td></tr></tbody></table>
+<p><b>Interpretation.</b> A Tweedie power of 1.2 was clearly better than 1.35–1.5 for CatBoost; higher powers stopped improving after only 200–300 rounds. CatBoost saw fewer rows than LightGBM and XGBoost (800k vs 2.2M) because the CPU version is slower. That is part of why it ranks below them. It loses the least from PCA (+0.018).</p>
+
+<h2>20. HistGradientBoosting (extra model)</h2>
+<div class="key">scikit-learn's LightGBM-style booster (not required). Test WAPE <b>0.209</b> (4th), about <b>40× faster</b> than classic sklearn GB.</div>
+<table class="glance"><tbody>
+<tr><th>Notebook</th><td>RS-12</td><th>Library</th><td>scikit-learn <code>HistGradientBoostingRegressor</code></td></tr>
+<tr><th>Preprocessing</th><td>raw (native missing values and categories)</td><th>Rows tuning / final</th><td>all / 2,213,855</td></tr>
+<tr><th>Settings tried</th><td>8</td><th>Chosen</th><td>squared error, learning rate 0.05, 255 leaves, min 100 rows per leaf, no L2, 275 iterations</td></tr>
+<tr><th>Validation WAPE (mean)</th><td>0.2230</td><th>Test WAPE / bias</th><td><b>0.2088</b> / −0.006</td></tr>
+<tr><th>Test WAPE with PCA</th><td>0.2276 (+0.019)</td><th>Final training time</th><td>132 s</td></tr></tbody></table>
+<p><b>Not on the required list.</b> It is included because it is scikit-learn's fast version of gradient boosting: histogram bins (≤ 255 values), multi-core, native missing values and categories. It is essentially the same idea as LightGBM inside scikit-learn. It shows how much of the gap between sklearn GB (Section 16) and LightGBM comes from the algorithm and how much from the amount of data.</p>
+<p>8 random settings (loss, learning rate, max_leaf_nodes 31–255, min_samples_leaf 20–300, L2 0–10), up to 1,500 iterations, curve every 25. Poisson loss settings were unstable: with lr 0.1 the seasonal fold reached 0.46–0.49. <b>Interpretation:</b> with all rows and histogram splits, scikit-learn reaches 0.209 in 132 s, against 0.204 in 5,047 s for the classic version on 500k rows; the histogram method gives nearly the same accuracy about 40× faster.</p>
+
+<h2>21. Principal Component Analysis (PCA)</h2>
+<div class="key">PCA compresses the 57 numeric features into fewer components. It made <b>every model worse</b> (+0.018 to +0.034 test WAPE).</div>
+<h3>21.1 What PCA does here</h3>
+<p><b>Principal Component Analysis</b> rotates the numeric features into new, uncorrelated directions (<b>principal components</b>), ordered by how much of the data's variance they carry. Keeping the first <i>k</i> components compresses 57 numeric columns into fewer columns. Pipeline, fitted on <b>training rows only</b>:</p>
+<ol><li>fill empty cells with the training median (plus 0/1 missing flags);</li>
+<li><b>standardise</b> every numeric column (subtract the training mean, divide by the training std), because PCA is driven by variance and otherwise columns with big numbers (sales) would dominate;</li>
+<li>fit PCA and keep the smallest number of components that explains the chosen share of variance;</li>
+<li>the 7 category columns and the missing flags pass through unchanged; the model is trained on [components + flags + categories].</li></ol>
+<p>PCA was evaluated in two ways: (1) notebook RS-13 ran LightGBM with PCA at four levels of kept variance; (2) every model notebook trained a <b>PCA twin</b> at 95% variance, tuned and tested exactly like the original.</p>
+<h3>21.2 Explained variance</h3>
+<p>Computed on 500,000 training rows of the seasonal fold. The first component alone carries <b>30.3%</b> of the variance. Its largest loadings are the rolling means, the same-weekday mean, the price-based estimate and the orders estimate, so it is essentially the product's <b>sales level</b>. PC2 is the <b>season / date</b> (day of year, month, trend, days to holiday), and PC3 is <b>promotions and availability</b> (number of promotions, deepest discount, availability). After that the variance spreads out slowly.</p>
+<div class="two"><div>
+<table><thead><tr><th>Variance kept</th><th class="n">Components needed (of 57)</th></tr></thead><tbody>
+<tr><td>80%</td><td class="n">18</td></tr><tr><td>90%</td><td class="n">24</td></tr><tr class="hl"><td>95% (used for all PCA twins)</td><td class="n">28 (28–29 depending on the fold)</td></tr><tr><td>99%</td><td class="n">37</td></tr></tbody></table>
+</div><div><p>Individual components: PC1 30.3%, PC2 6.5%, PC3 5.3%, PC4 5.0%, PC5 4.6%, PC6 4.0%. The last 3 components carry 0%: some features are exact combinations of others (for example, sine and cosine of the day of year together with the day of year itself).</p></div></div>
+<figure id="f-variance"><img src="../figures/visual_report/13_explained_variance.png"><figcaption>Variance carried by each component (left) and cumulative variance with the 80/90/95/99% thresholds (right).</figcaption></figure>
+<h3>21.3 LightGBM with different amounts of PCA</h3>
+<table><thead><tr><th>Input features</th><th class="n">Components</th><th class="n">Seasonal</th><th class="n">Recent</th><th class="n">Mean validation WAPE</th></tr></thead><tbody>
+<tr class="hl"><td>No PCA (original features)</td><td class="n">—</td><td class="n">0.2104</td><td class="n">0.2202</td><td class="n">0.2153</td></tr>
+<tr><td>PCA 99%</td><td class="n">37.5</td><td class="n">0.2273</td><td class="n">0.2386</td><td class="n">0.2329</td></tr>
+<tr><td>PCA 95%</td><td class="n">28.5</td><td class="n">0.2302</td><td class="n">0.2544</td><td class="n">0.2423</td></tr>
+<tr><td>PCA 90%</td><td class="n">24</td><td class="n">0.2389</td><td class="n">0.2549</td><td class="n">0.2469</td></tr>
+<tr><td>PCA 80%</td><td class="n">18</td><td class="n">0.2396</td><td class="n">0.2543</td><td class="n">0.2470</td></tr></tbody></table>
+<figure id="f-pcalgb"><img src="../figures/visual_report/13_pca_vs_no_pca.png" style="max-width:88%"><figcaption>LightGBM with and without PCA at four levels of kept variance (mean validation WAPE).</figcaption></figure>
+<p>Even keeping 99% of the variance makes LightGBM 0.018 worse, and the less variance kept, the worse it gets.</p>
+<h3>21.4 Every model with and without PCA (test window)</h3>
+<table><thead><tr><th>Model</th><th class="n">Val. no PCA</th><th class="n">Val. PCA</th><th class="n">Test no PCA</th><th class="n">Test PCA</th><th class="n">Change</th><th class="n">Train s (no PCA → PCA)</th></tr></thead><tbody>
+<tr><td>Decision Tree</td><td class="n">0.2558</td><td class="n">0.2820</td><td class="n">0.2309</td><td class="n">0.2627</td><td class="n">+0.032</td><td class="n">289 → 354</td></tr>
+<tr><td>Random Forest</td><td class="n">0.2308</td><td class="n">0.2640</td><td class="n">0.2052</td><td class="n">0.2387</td><td class="n">+0.034</td><td class="n">2,484 → 1,062</td></tr>
+<tr><td>AdaBoost</td><td class="n">0.2539</td><td class="n">0.2778</td><td class="n">0.2257</td><td class="n">0.2544</td><td class="n">+0.029</td><td class="n">1,338 → 781</td></tr>
+<tr><td>Gradient Boosting</td><td class="n">0.2475</td><td class="n">0.2752</td><td class="n">0.2037</td><td class="n">0.2308</td><td class="n">+0.027</td><td class="n">5,047 → 6,523</td></tr>
+<tr><td>XGBoost</td><td class="n">0.2190</td><td class="n">0.2506</td><td class="n">0.2095</td><td class="n">0.2329</td><td class="n">+0.023</td><td class="n">73 → 28</td></tr>
+<tr><td>LightGBM</td><td class="n">0.2153</td><td class="n">0.2423</td><td class="n">0.1996</td><td class="n">0.2239</td><td class="n">+0.024</td><td class="n">208 → 235</td></tr>
+<tr><td>CatBoost</td><td class="n">0.2274</td><td class="n">0.2596</td><td class="n">0.2104</td><td class="n">0.2286</td><td class="n">+0.018</td><td class="n">1,107 → 518</td></tr>
+<tr><td>HistGB</td><td class="n">0.2230</td><td class="n">0.2501</td><td class="n">0.2088</td><td class="n">0.2276</td><td class="n">+0.019</td><td class="n">132 → 79</td></tr></tbody></table>
+<figure id="f-pcaall"><img src="../figures/visual_report/14_pca_every_model.png" style="max-width:88%"><figcaption>Test WAPE with and without PCA for every model. <b>No model improved with PCA.</b></figcaption></figure>
+<h3>21.5 Why PCA made every model worse</h3>
+<ol><li><b>Trees split on single columns.</b> A tree asks “is the discount above 20%?”. After PCA, the discount is spread over many components, each mixed with lags, prices and calendar. A clean threshold like “discount &gt; 20%” no longer exists in any single column.</li>
+<li><b>PCA is unsupervised.</b> It keeps the directions with the most <i>variance</i>, not the ones that best <i>predict sales</i>. Small-variance directions such as a promotion flag or “days to holiday” can be very predictive, and they are the first to be dropped.</li>
+<li><b>The best single feature disappears.</b> Without PCA every model relies most on the price-based estimate; with PCA it is mixed into components and the models fall back on the sales level (Section 24.4).</li>
+<li><b>Information about missing values is blurred.</b> Empty cells are filled with medians before PCA, so “this product had no sales 14 days ago” becomes an ordinary number mixed into every component. The 0/1 flags only partly restore it.</li>
+<li><b>No dimensionality problem to solve.</b> With 2.2 million rows and 57 features, the models are not starved of data, so compression gives no accuracy benefit. PCA is also linear, while trees already capture non-linear structure from the original columns.</li></ol>
+<p><b>Where PCA did help:</b> training was faster for several models (XGBoost 73 → 28 s, Random Forest 2,484 → 1,062 s, CatBoost 1,107 → 518 s) because there are fewer columns. PCA is mostly useful for linear or distance-based models, very wide data, or visualisation. <b>Decision:</b> all final results use the original features.</p>
+
+<h2>22. Benchmark results</h2>
+<div class="key"><b>LightGBM is best (0.1996)</b>; the top six models are within <b>0.011</b> of each other, so the features matter more than the algorithm.</div>
+<h3>22.1 Main table</h3>
+<table><thead><tr><th>Rank</th><th>Model</th><th class="n">Val. seasonal</th><th class="n">Val. recent</th><th class="n">Val. mean</th><th class="n">TEST WAPE</th><th class="n">Test bias</th><th class="n">Test PCA</th><th class="n">Settings</th><th class="n">Final rows</th><th class="n">Train s</th></tr></thead><tbody>
+<tr class="hl"><td>1</td><td>LightGBM</td><td class="n">0.2104</td><td class="n">0.2202</td><td class="n">0.2153</td><td class="n">0.1996</td><td class="n">−0.028</td><td class="n">0.2239</td><td class="n">13</td><td class="n">2.21M</td><td class="n">208</td></tr>
+<tr><td>2</td><td>Gradient Boosting (sklearn)</td><td class="n">0.2424</td><td class="n">0.2527</td><td class="n">0.2475</td><td class="n">0.2037</td><td class="n">−0.013</td><td class="n">0.2308</td><td class="n">7</td><td class="n">500k</td><td class="n">5,047</td></tr>
+<tr><td>3</td><td>Random Forest</td><td class="n">0.2224</td><td class="n">0.2393</td><td class="n">0.2308</td><td class="n">0.2052</td><td class="n">+0.004</td><td class="n">0.2387</td><td class="n">9</td><td class="n">2.21M</td><td class="n">2,484</td></tr>
+<tr><td>4</td><td>HistGradientBoosting (extra)</td><td class="n">0.2184</td><td class="n">0.2276</td><td class="n">0.2230</td><td class="n">0.2088</td><td class="n">−0.006</td><td class="n">0.2276</td><td class="n">8</td><td class="n">2.21M</td><td class="n">132</td></tr>
+<tr><td>5</td><td>XGBoost</td><td class="n">0.2116</td><td class="n">0.2264</td><td class="n">0.2190</td><td class="n">0.2095</td><td class="n">−0.009</td><td class="n">0.2329</td><td class="n">13</td><td class="n">2.21M</td><td class="n">73 (GPU)</td></tr>
+<tr><td>6</td><td>CatBoost</td><td class="n">0.2199</td><td class="n">0.2349</td><td class="n">0.2274</td><td class="n">0.2104</td><td class="n">−0.028</td><td class="n">0.2286</td><td class="n">6</td><td class="n">800k</td><td class="n">1,107</td></tr>
+<tr><td>7</td><td>AdaBoost</td><td class="n">0.2409</td><td class="n">0.2669</td><td class="n">0.2539</td><td class="n">0.2257</td><td class="n">−0.017</td><td class="n">0.2544</td><td class="n">9</td><td class="n">400k</td><td class="n">1,338</td></tr>
+<tr><td>8</td><td>Decision Tree</td><td class="n">0.2456</td><td class="n">0.2660</td><td class="n">0.2558</td><td class="n">0.2309</td><td class="n">−0.018</td><td class="n">0.2627</td><td class="n">32</td><td class="n">2.21M</td><td class="n">289</td></tr>
+<tr class="muted"><td>–</td><td>Baseline: same weekday, mean of 4 weeks</td><td class="n">0.3018</td><td class="n">0.3142</td><td class="n">0.3080</td><td class="n">0.2910</td><td class="n">−0.020</td><td></td><td></td><td></td><td></td></tr>
+<tr class="muted"><td>–</td><td>Baseline: 28-day mean ending t−14</td><td class="n">0.3113</td><td class="n">0.3249</td><td class="n">0.3181</td><td class="n">0.3057</td><td class="n">−0.022</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<figure id="f-bench"><img src="../figures/visual_report/14_benchmark_test_wape.png" style="max-width:88%"><figcaption>Test WAPE of every model, with the baselines for reference.</figcaption></figure>
+<p>Two more naive baselines computed from the saved test data: “sales 14 days ago” (lag-14 naive) scores 0.331, and the mean of lags 14/21/28 scores 0.299. <b>LightGBM is about 31% better than the best baseline</b> (0.1996 vs 0.2910); even the Decision Tree is about 21% better.</p>
+<h3>22.2 How to read the ranking</h3>
+<ul><li>The top six models are within <b>0.011 WAPE</b> of each other (0.1996 – 0.2104). All are tree ensembles with the same features, so the features matter more than the exact algorithm.</li>
+<li>A single tree (0.231) is clearly worse than any ensemble. That is the value of combining many trees.</li>
+<li>Most biases are slightly negative (about 1–3% under-forecasting). The test period has a mild upward trend that the 14-day-old information sees late.</li>
+<li><b>Accuracy vs cost:</b> LightGBM is also among the fastest (208 s); the slowest model (sklearn GB, 5,047 s) is not the most accurate. The histogram-based boosters (LightGBM, XGBoost, HistGB) give the best accuracy per second.</li></ul>
+<figure id="f-spread"><img src="../figures/visual_report/05_12_tuning_spread.png"><figcaption>Every setting tried per model (mean validation WAPE; large dot = chosen). LightGBM's settings all lie within 0.003 of each other; the Decision Tree, AdaBoost, XGBoost and HistGB have settings that fail badly, so they need careful tuning.</figcaption></figure>
+<h3>22.3 Does validation predict the test?</h3>
+<figure id="f-valtest"><img src="../figures/analysis/V1_validation_vs_test.png" style="max-width:88%"><figcaption>Validation WAPE (mean of the two folds) and test WAPE for every model and baseline. Every test score is lower than its validation score.</figcaption></figure>
+<p>Test WAPE is lower than validation WAPE for every model, by 0.01–0.04. The final models are trained on newer data, right up to the day before the test. The test months (Jan–Jun 2024) are also somewhat easier: even the simple same-weekday baseline scores 0.291 on test vs 0.308 on validation. The ranking is mostly preserved: LightGBM is best on validation and test, and Decision Tree and AdaBoost are worst on both. The one big move is <b>sklearn Gradient Boosting</b>: 7th on validation, 2nd on test. It was tuned on only 100,000 rows but its final model saw 500,000, so its validation score under-estimated it. Random Forest and AdaBoost gained for a similar reason (600k → 2.2M and 100k → 400k).</p>
+<h3>22.4 Totals over the test window</h3>
+<figure id="f-total"><img src="../figures/visual_report/14_test_total_actual_vs_forecast.png"><figcaption>Total daily sales in the test window: actual vs LightGBM forecast. The forecast follows the weekly rhythm closely; the largest misses are around Easter (end of March) and on several peaks in May, where it falls short, which matches the slightly negative bias.</figcaption></figure>
+<h3>22.5 Is a WAPE of 0.20 good?</h3>
+<p><b>Error depends on the level of detail.</b> The same LightGBM forecasts, added up to coarser levels, have much smaller relative error, because random day-to-day noise of single products cancels out:</p>
+<table><thead><tr><th>Level</th><th class="n">Test WAPE</th></tr></thead><tbody>
+<tr><td>One product, one warehouse, one day (the task)</td><td class="n">0.200</td></tr>
+<tr><td>One product, one warehouse, one week</td><td class="n">0.142</td></tr>
+<tr><td>One warehouse, one day (all its products added up)</td><td class="n">0.056</td></tr>
+<tr><td>All warehouses, one day</td><td class="n">0.043</td></tr>
+<tr><td>One warehouse, one week</td><td class="n">0.023 – 0.062</td></tr></tbody></table>
+<p>Some error can never be removed: even if we knew each product's true expected demand exactly, day-to-day randomness (like a Poisson process) would leave an error of roughly 0.06 at this level. The rest comes mostly from the 14-day information gap and from the unpredictable size of promotion and holiday effects. Two further checks: the Kaggle winners also found LightGBM and XGBoost best on this data, and an independent team on the same Rohlik data reported WAPE 0.201.</p>
+<p><b>Ensembles (validation only, not tested):</b> averaging LightGBM and XGBoost forecasts gave validation WAPE 0.2062 (seasonal) / 0.2180 (recent), mean 0.2121, vs 0.2153 for LightGBM alone. Adding Random Forest gave 0.2057 / 0.2183, no further gain. This was not run on the test window, so it is not part of the reported results.</p>
+<div class="box"><b>Benchmark conclusion.</b> LightGBM is the best model (test WAPE 0.1996), and it is also fast and insensitive to its settings. Ensembles of trees beat a single tree by 0.02–0.03 WAPE; bagging (Random Forest) and gradient boosting are close, AdaBoost is the weakest ensemble. The amount of training data matters as much as the algorithm. PCA did not help any model.</div>

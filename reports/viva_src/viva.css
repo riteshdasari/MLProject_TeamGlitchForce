@@ -1,0 +1,13 @@
+@import url("../final_src/final.css");
+@page { @bottom-left { content: "How Many Should We Stock? · Viva Report"; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt; color: #5b6575; } }
+@page :first { @bottom-left { content: none; } }
+.cover { padding-top: 8mm; }
+h3.pb { margin-top: 0; }
+.toc ol.toclist { columns: 3; }
+h2.pb { margin-top: 0; }
+figure { margin: 2mm 0 3mm; break-inside: avoid; }
+figure img { max-height: 92mm; object-fit: contain; }
+.two figure img { max-height: 70mm; }
+table.qa2 { font-size: 9pt; }
+table.qa2 td:first-child { width: 34%; font-weight: 600; color: #16325c; }
+ul { margin-top: 1mm; }

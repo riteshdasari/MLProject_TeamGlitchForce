@@ -1,0 +1,219 @@
+<!-- ===================================================== PART IV -->
+<div class="partpage pb"><div class="partno">Part IV</div><div class="parttitle">Additional analysis</div><div class="partdesc">Three of the six options, each carried out across all implemented models: <b>A</b> Feature analysis &amp; ablation, <b>B</b> Data &amp; prediction visualisation, <b>E</b> Error analysis. Evaluation item 3.</div></div>
+
+<table><thead><tr><th>Option</th><th>Question it answers</th><th>What we did</th><th>Models covered</th></tr></thead><tbody>
+<tr><td><b>A</b> Feature analysis &amp; ablation</td><td>Which features and design choices actually help?</td><td>Feature groups added one at a time, the Kaggle winners' ideas, which past days and how much history, permutation importance, SHAP, PCA</td><td>All 8 (permutation, PCA); LightGBM for the feature experiments</td></tr>
+<tr><td><b>B</b> Data &amp; prediction visualisation</td><td>What do the data and the forecasts look like?</td><td>Forecast vs actual, calibration, error distributions, weekly totals per warehouse, single-product examples</td><td>All 8</td></tr>
+<tr><td><b>E</b> Error analysis</td><td>Where, when and how do the models fail?</td><td>Error by product size, warehouse, category, weekday, special days and date; error direction; concentration; error correlation between models</td><td>All 8</td></tr></tbody></table>
+<p class="detail"><b>Data used.</b> A uses the experiments of notebooks RS-04a, RS-04b, RS-13 and the model notebooks; the feature experiments used the two validation folds only. B and E are computed from the test forecasts saved by RS-05 to RS-12 (475,931 product-days, the same rows for every model) with the script <code>analysis_abe.py</code>; nothing was retrained, and the test window was not used to change any model. Group WAPE = Σ|y − ŷ| / Σy inside the group, so groups of different size can be compared.</p>
+
+<h2>24. A: Feature analysis and ablation</h2>
+<div class="key"><b>Price and discounts</b> are the most valuable information; every model leans most on one feature, the <b>price-based estimate</b>; PCA removes it and makes every model worse.</div>
+<p>All experiments in 24.1–24.3 use the same fixed LightGBM and the two validation folds; values are mean validation WAPE (lower is better). A difference below <b>0.002</b> is treated as noise. The feature groups are described in Section 8.1.</p>
+
+<h3>24.1 Adding feature groups one at a time</h3>
+<table><thead><tr><th>Feature set</th><th class="n">Seasonal</th><th class="n">Recent</th><th class="n">Mean WAPE</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Past sales only <span class="lbl">F1</span></td><td class="n">0.3490</td><td class="n">0.3077</td><td class="n">0.3284</td><td>core, but worse than the 0.3080 simple rule</td></tr>
+<tr><td>+ calendar <span class="lbl">F2</span></td><td class="n">0.3090</td><td class="n">0.2863</td><td class="n">0.2977</td><td class="yes">kept (−0.031)</td></tr>
+<tr class="hl"><td>+ price &amp; discounts <span class="lbl">F3</span></td><td class="n">0.2134</td><td class="n">0.2253</td><td class="n"><b>0.2193</b></td><td class="yes">kept (−0.078, largest gain)</td></tr>
+<tr><td>+ past stock &amp; orders <span class="lbl">F4</span> = <b>BASE</b></td><td class="n">0.2155</td><td class="n">0.2222</td><td class="n">0.2188</td><td class="yes">kept</td></tr>
+<tr><td>+ product family <span class="lbl">F5</span></td><td class="n">0.2157</td><td class="n">0.2208</td><td class="n">0.2182</td><td class="no">dropped (worse on seasonal)</td></tr>
+<tr class="muted"><td>+ smoothed level <span class="lbl">F6</span></td><td class="n">0.2249</td><td class="n">0.2310</td><td class="n">0.2279</td><td class="no">dropped (worse on both)</td></tr></tbody></table>
+<figure id="f-ablation"><img src="../figures/visual_report/04a_4_ablation.png" style="max-width:82%"><figcaption>Validation WAPE as feature groups are added (fixed LightGBM), with the two simple rules for reference.</figcaption></figure>
+<p><b>Error on difficult days</b> (mean of the two folds): the calendar cuts holiday error from <b>0.515 to 0.370</b>; price &amp; discounts cut promotion-day error from <b>0.424 to 0.261</b>.</p>
+<table class="detail"><thead><tr><th>Feature set</th><th class="n">All</th><th class="n">Holiday</th><th class="n">1–3 days before</th><th class="n">Promo (0–5)</th><th class="n">Type-6 promo</th><th class="n">After gap ≥14d</th><th class="n">History &lt;56d</th></tr></thead><tbody>
+<tr><td>Same-weekday rule</td><td class="n">0.308</td><td class="n">0.478</td><td class="n">0.334</td><td class="n">0.456</td><td class="n">0.386</td><td class="n">0.823</td><td class="n">0.496</td></tr>
+<tr><td>Past sales only</td><td class="n">0.328</td><td class="n">0.515</td><td class="n">0.358</td><td class="n">0.433</td><td class="n">0.385</td><td class="n">0.693</td><td class="n">0.428</td></tr>
+<tr><td>+ calendar</td><td class="n">0.298</td><td class="n"><b>0.370</b></td><td class="n">0.316</td><td class="n">0.424</td><td class="n">0.341</td><td class="n">0.674</td><td class="n">0.424</td></tr>
+<tr><td>+ price &amp; discounts</td><td class="n">0.219</td><td class="n">0.308</td><td class="n">0.248</td><td class="n"><b>0.261</b></td><td class="n">0.303</td><td class="n">0.641</td><td class="n">0.371</td></tr>
+<tr><td>+ past stock &amp; orders (BASE)</td><td class="n">0.219</td><td class="n">0.311</td><td class="n">0.246</td><td class="n">0.259</td><td class="n">0.306</td><td class="n">0.645</td><td class="n">0.369</td></tr>
+<tr class="muted"><td>+ smoothed level</td><td class="n">0.228</td><td class="n">0.314</td><td class="n">0.254</td><td class="n">0.264</td><td class="n">0.309</td><td class="n">0.783</td><td class="n">0.373</td></tr></tbody></table>
+<p><b>Observation.</b> Past sales alone lose to the simple same-weekday rule: a model given only lags cannot see the weekly pattern or the calendar. Rohlik demand is driven by discounts, so a model that does not know a product is on sale cannot predict the jump.</p>
+<div class="box warn"><b>Built-in importance can mislead.</b> LightGBM's “gain importance” gave the smoothed-level features a large share, yet adding them made WAPE worse on both folds. Decisions were therefore based on validation error, not importance scores.</div>
+
+<h3>24.2 Ideas from the top Kaggle solutions</h3>
+<table><thead><tr><th>Added to BASE</th><th class="n">Seasonal</th><th class="n">Recent</th><th class="n">Mean</th><th>Decision</th></tr></thead><tbody>
+<tr class="muted"><td>BASE</td><td class="n">0.2155</td><td class="n">0.2222</td><td class="n">0.2188</td><td></td></tr>
+<tr><td>+ price vs category <span class="lbl">W1</span></td><td class="n">0.2162</td><td class="n">0.2220</td><td class="n">0.2191</td><td class="no">no gain</td></tr>
+<tr><td>+ price-based estimate <span class="lbl">W2</span></td><td class="n">0.2111</td><td class="n">0.2222</td><td class="n">0.2166</td><td class="yes">helps</td></tr>
+<tr class="muted"><td>+ typical-day averages, <b>leaky</b> <span class="lbl">W3</span></td><td class="n">0.2253</td><td class="n">0.2335</td><td class="n">0.2294</td><td class="no">worse (+0.011)</td></tr>
+<tr><td>+ typical-day averages, past only <span class="lbl">W3</span></td><td class="n">0.2127</td><td class="n">0.2214</td><td class="n">0.2170</td><td class="yes">helps</td></tr>
+<tr><td>+ competing products <span class="lbl">W4</span></td><td class="n">0.2161</td><td class="n">0.2220</td><td class="n">0.2190</td><td>small alone</td></tr>
+<tr class="hl"><td>+ W2 + W3 + W4</td><td class="n">0.2102</td><td class="n">0.2211</td><td class="n"><b>0.2157</b></td><td class="yes">kept</td></tr>
+<tr><td>+ W1 + W2 + W3 + W4</td><td class="n">0.2108</td><td class="n">0.2213</td><td class="n">0.2160</td><td class="no">W1 adds nothing</td></tr>
+<tr><td>+ W2 + W3 + W4, square-root target, squared error</td><td class="n">0.2117</td><td class="n">0.2228</td><td class="n">0.2172</td><td>worse: Tweedie kept</td></tr></tbody></table>
+<figure id="f-winners"><img src="../figures/visual_report/04a_6_winners.png" style="max-width:86%"><figcaption>Validation WAPE per fold for each idea from the top Kaggle solutions added to BASE. The leaky typical-day average is the only clearly harmful variant.</figcaption></figure>
+<div class="box"><b>Leaky vs past-only averages.</b> A common mistake is to compute “average sales of this product on Mondays” from the training rows themselves and then use it as a feature for those same rows: the model sees part of the answer, looks great in training and does worse on new days (0.2294). Our version only averages days ending at <i>t − 14</i> (0.2170).</div>
+<p class="detail">Reference: the complete 3rd-place feature set, adapted to the 14-day rule, scored 0.2891 vs 0.2188 for our BASE; it was designed around recent sales, which the 14-day rule does not allow.</p>
+
+<h3>24.3 Which past days, and how much history</h3>
+<div class="two"><div>
+<table><thead><tr><th>Lag columns</th><th class="n">Mean WAPE</th></tr></thead><tbody>
+<tr><td>no explicit lags</td><td class="n">0.2210</td></tr><tr><td>14</td><td class="n">0.2176</td></tr><tr><td>14, 21, 28</td><td class="n">0.2172</td></tr>
+<tr><td>weekly 14–56</td><td class="n">0.2166</td></tr><tr class="hl"><td>weekly 14–56 + 364 (chosen, 8 columns)</td><td class="n"><b>0.2159</b></td></tr>
+<tr><td>weekly 14–84 + 364</td><td class="n">0.2159</td></tr><tr><td>weekly 14–56 + 357, 364, 371</td><td class="n">0.2164</td></tr>
+<tr><td>daily 14–63 + 364 (51 columns)</td><td class="n">0.2151</td></tr><tr><td>top-8 by autocorrelation + 364</td><td class="n">0.2170</td></tr></tbody></table>
+</div><div>
+<table><thead><tr><th>Training data</th><th class="n">Mean WAPE</th></tr></thead><tbody>
+<tr class="hl"><td>730 days before the fold (chosen)</td><td class="n"><b>0.2159</b></td></tr><tr><td>365 days</td><td class="n">0.2225</td></tr>
+<tr><td>all history from 2020-08 (incl. COVID era)</td><td class="n">0.2159</td></tr><tr><td>730 days, outlier rows removed</td><td class="n">0.2146</td></tr><tr><td>from 2022-01-01 only</td><td class="n">0.2188</td></tr></tbody></table>
+</div></div>
+<div class="two">
+<figure id="f-lags"><img src="../figures/visual_report/04a_7_lag_sweep.png"><figcaption>Which past days (lags) to use: validation WAPE per fold for each lag set.</figcaption></figure>
+<figure id="f-history"><img src="../figures/visual_report/04a_8_training_data.png"><figcaption>How much history to train on: validation WAPE per fold for each training window.</figcaption></figure></div>
+<ul>
+<li><b>Daily lags</b> were only 0.0008 better, inside the noise, for <b>6× more columns</b>: the simpler weekly set was kept.</li>
+<li><b>The one-year lag (364 days)</b>, same weekday last year, helps because it carries the yearly season.</li>
+<li><b>One year of training data is clearly worse</b> (0.2225): it does not show each season twice.</li>
+<li>Older data and outlier removal (−0.0013) gave no gain above the noise, so the simpler <b>730 days, no removal</b> was kept.</li></ul>
+
+<h3>24.4 What each model relies on: permutation importance</h3>
+<p>Notebook RS-04b shuffled one feature group at a time on validation rows and measured how much each model's WAPE rose, for <b>all eight models, with and without PCA</b>. A big rise means the model depends on that group.</p>
+<table class="detail"><thead><tr><th>Model</th><th class="n">Price-based estimate</th><th class="n">Rolling sales</th><th class="n">Sales lags</th><th class="n">Typical-day avg.</th><th class="n">Price &amp; promo</th><th class="n">Categories</th><th class="n">Calendar</th><th class="n">Stock/orders</th></tr></thead><tbody>
+<tr><td>Decision Tree</td><td class="n"><b>0.805</b></td><td class="n">0.040</td><td class="n">0.048</td><td class="n">0.019</td><td class="n">0.043</td><td class="n">0.001</td><td class="n">0.002</td><td class="n">0.003</td></tr>
+<tr><td>Random Forest</td><td class="n"><b>0.479</b></td><td class="n">0.148</td><td class="n">0.041</td><td class="n">0.034</td><td class="n">0.050</td><td class="n">0.001</td><td class="n">0.003</td><td class="n">0.002</td></tr>
+<tr><td>AdaBoost</td><td class="n"><b>0.934</b></td><td class="n">0.048</td><td class="n">0.005</td><td class="n">0.010</td><td class="n">0.024</td><td class="n">0.000</td><td class="n">0.000</td><td class="n">0.001</td></tr>
+<tr><td>Gradient Boosting</td><td class="n"><b>0.718</b></td><td class="n">0.067</td><td class="n">0.095</td><td class="n">0.119</td><td class="n">0.060</td><td class="n">0.008</td><td class="n">0.006</td><td class="n">0.003</td></tr>
+<tr><td>XGBoost</td><td class="n"><b>0.482</b></td><td class="n">0.201</td><td class="n">0.195</td><td class="n">0.253</td><td class="n">0.088</td><td class="n">0.028</td><td class="n">0.013</td><td class="n">0.023</td></tr>
+<tr><td>LightGBM</td><td class="n"><b>0.595</b></td><td class="n">0.026</td><td class="n">0.122</td><td class="n">0.152</td><td class="n">0.095</td><td class="n">0.035</td><td class="n">0.015</td><td class="n">0.011</td></tr>
+<tr><td>CatBoost</td><td class="n"><b>0.389</b></td><td class="n">0.291</td><td class="n">0.075</td><td class="n">0.332</td><td class="n">0.144</td><td class="n">0.049</td><td class="n">0.013</td><td class="n">0.048</td></tr>
+<tr><td>HistGB</td><td class="n"><b>0.609</b></td><td class="n">0.027</td><td class="n">0.119</td><td class="n">0.261</td><td class="n">0.127</td><td class="n">0.088</td><td class="n">0.016</td><td class="n">0.006</td></tr>
+<tr class="muted"><td>LightGBM + PCA</td><td class="n">0.055</td><td class="n">0.185</td><td class="n"><b>0.332</b></td><td class="n">0.063</td><td class="n">0.076</td><td class="n">0.126</td><td class="n">0.009</td><td class="n">0.011</td></tr></tbody></table>
+<p class="detail">Rise in validation WAPE when the group is shuffled; untuned settings, 300,000 training and 100,000 validation rows of the seasonal fold, 2 repeats. Related features are shuffled together so they cannot cover for each other. Competing-products and type-6 groups are 0.000–0.007 for every model and left out. The other PCA models look like the LightGBM + PCA row.</p>
+<figure id="f-perm"><img src="../figures/visual_report/04b_permutation_importance.png"><figcaption>WAPE increase when one feature group is shuffled, for every model with and without PCA (darker = the model relies more on that group).</figcaption></figure>
+<ul>
+<li><b>Every model's top feature is the price-based estimate.</b> It already combines the product's level, its weekly shape and the effect of the discount.</li>
+<li><b>The weaker the model, the more it hangs on that one feature:</b> AdaBoost (0.93) and the Decision Tree (0.81) collapse without it. XGBoost, CatBoost and LightGBM spread their reliance over typical-day averages, lags and promotions, which is part of why they are more accurate.</li>
+<li><b>With PCA the picture flips:</b> the price-based estimate is mixed into components with the lags, so the models lean on lag directions instead. The most informative column is no longer available on its own, which explains much of the PCA loss.</li>
+<li class="detail"><b>Calendar looks small here but helped in 24.1.</b> Permutation measures what is lost when one group is broken and the rest remain; the weekly pattern is also carried by other features. The ablation measures what a group adds; we used the ablation for decisions.</li>
+</ul>
+
+<h3>24.5 How features push LightGBM's forecast (SHAP)</h3>
+<figure id="f-shap"><img src="../figures/visual_report/04b_shap_lightgbm.png" style="max-width:76%"><figcaption>SHAP importance for LightGBM (mean absolute contribution per feature, computed with <code>pred_contrib</code>). The price-based estimates, the past-only typical-day average and the same-weekday mean lead, which agrees with the permutation results.</figcaption></figure>
+<p>Largest average contributions: <b>price_est (0.47)</b>, price_est_dow (0.16), te_prod_dow (0.16). <b>Direction:</b> higher price_est, lags and rolling means push the forecast <b>up</b>; a deeper discount pushes it up; a higher 28-day spread pushes it <b>down</b>, so volatile products get more cautious forecasts.</p>
+
+<h3>24.6 Dimensionality reduction across models</h3>
+<table><thead><tr><th>Configuration</th><th>Result</th></tr></thead><tbody>
+<tr><td>LightGBM, PCA keeping 80 / 90 / 95 / 99% of the variance</td><td>validation WAPE 0.2470 / 0.2469 / 0.2423 / 0.2329 vs <b>0.2153 without PCA</b></td></tr>
+<tr><td>All 8 models, PCA at 95%, tested once</td><td><b>every model worse</b>, by +0.018 (CatBoost) to +0.034 (Random Forest)</td></tr>
+<tr><td>Stocking cost (NSC) with PCA</td><td>higher for every model at every cost ratio</td></tr></tbody></table>
+<p><b>Observation.</b> PCA keeps variance, not predictive information, and it removes the single most useful column (24.4). Details in Section 21.</p>
+<div class="box"><b>Findings of analysis A.</b> <b>Price and discounts</b> give the largest gain; past sales alone lose to a simple rule. <b>Leaky averages hurt</b>, past-only ones help. <b>Two years</b> of history and the <b>one-year lag</b> help. All eight models rely most on the <b>price-based estimate</b>, the weaker ones almost completely. <b>PCA makes every model worse</b> at every variance level tried.</div>
+
+<h2>25. B: Data and prediction visualisation</h2>
+<div class="key">All eight models follow the actual sales closely and are <b>right on average within about 5%</b>; weekly warehouse totals are off by only <b>2–6%</b>.</div>
+<h3>25.1 The data</h3>
+<p class="detail">The data itself is shown in Part I: the weekly pattern, the distribution of sales and the share of gap days ([[f-datachar]]), and total sales per warehouse over four years ([[f-daily]]). Together they show the patterns the features are built for: a strong weekly rhythm, a yearly season, growth, holiday dips and a long right tail of very large sales days.</p>
+<h3>25.2 Forecast vs actual, every model</h3>
+<figure id="f-hexbin"><img src="../figures/analysis/B1_pred_vs_actual.png"><figcaption>Each panel shows all 475,931 test product-days on log scales (darker = more rows). Points on the dashed line are perfect forecasts. The column at the far left holds the 2,160 days with zero sales.</figcaption></figure>
+<ul>
+<li>All eight models follow the diagonal across four orders of magnitude, from a few units to over 10,000 a day.</li>
+<li><b>Decision Tree and AdaBoost show horizontal bands:</b> many different products get exactly the same forecast. A single tree can only output one value per leaf, and AdaBoost here averages only 60 trees, so the forecasts come in steps. The smoother models (Random Forest averaging 250 trees, the gradient boosters with 275–2,400 rounds) do not show this.</li>
+<li><b>The spread is widest at the low end:</b> products that sell under 10 units are often forecast at 5–20. Small numbers are noisy, and the models pull them toward typical values (also seen in Section 26.2).</li>
+<li>HistGB shows a short line at the bottom: 85 days on which it forecast about zero although the product sold up to ~200 units. It uses squared-error loss, which can produce values at or below zero, while the Tweedie loss used by LightGBM, XGBoost and CatBoost cannot.</li>
+</ul>
+<h3>25.3 Calibration: is each model right on average?</h3>
+<div class="two">
+<figure id="f-calib"><img src="../figures/analysis/B2_calibration.png"><figcaption>The test rows of each model are split into 20 equal-size bins by forecast. Each point is the mean forecast and the mean actual of one bin; on the dashed line the model is right on average.</figcaption></figure>
+<div>
+<table><thead><tr><th>Model</th><th>Actual / forecast per bin<br>min – median – max</th></tr></thead><tbody>
+<tr><td>Decision Tree</td><td class="n">0.99 – 1.01 – <b>1.81</b></td></tr>
+<tr><td>Random Forest</td><td class="n">0.91 – 0.97 – 1.02</td></tr>
+<tr><td>AdaBoost</td><td class="n">0.92 – 0.99 – <b>1.23</b></td></tr>
+<tr><td>Gradient Boosting</td><td class="n">0.95 – 0.99 – 1.04</td></tr>
+<tr><td>XGBoost</td><td class="n">0.97 – 0.99 – 1.04</td></tr>
+<tr><td>LightGBM</td><td class="n">1.00 – 1.02 – 1.05</td></tr>
+<tr><td>CatBoost</td><td class="n">0.99 – 1.01 – 1.06</td></tr>
+<tr><td>HistGB</td><td class="n">0.96 – 0.99 – 1.03</td></tr></tbody></table>
+<p class="small">A ratio above 1 means the actuals were higher than the forecast in that bin (forecast too low).</p>
+</div></div>
+<p><b>Interpretation.</b> All models are well calibrated: in almost every bin the average actual is within 5% of the average forecast. The exceptions are one bin of the Decision Tree (one leaf value of about 13 units is given to a mix of products that actually average 24) and one bin of AdaBoost. LightGBM's ratios are all slightly above 1, so it is a little low on average (bias −2.8%), while Random Forest is a little high. This is the same picture as the bias column in Section 26.1.</p>
+<h3>25.4 How large are the errors on single days?</h3>
+<figure id="f-errdist"><img src="../figures/analysis/B3_error_distribution.png" style="max-width:90%"><figcaption>Distribution of the relative error log((ŷ + 1)/(y + 1)) for four models. 0 = perfect; −0.5 means the forecast was about 40% too low; +0.5 about 65% too high.</figcaption></figure>
+<p><b>Interpretation.</b> On a typical product-day the forecast is off by about 19–22% (the median absolute error in the legend). LightGBM has the tallest, narrowest curve, so more of its days are close, and it sits slightly left of zero (a little low). Random Forest sits slightly right (a little high). The right tail is longer than the left: big over-forecasts by a factor of 2 or more happen more often than big under-forecasts, mostly on small products.</p>
+<h3>25.5 Totals per warehouse</h3>
+<figure id="f-weekly"><img src="../figures/analysis/B4_weekly_by_warehouse.png"><figcaption>Weekly units per warehouse, actual vs LightGBM. The weekly WAPE (per warehouse-week) is 2–6%, much lower than the 20% product-day WAPE, because errors on single products cancel out in totals.</figcaption></figure>
+<p><b>Interpretation.</b> At the level a warehouse manager plans (total units per week) the forecast is within 2.3% (Budapest) to 6.2% (Brno). Two patterns are visible: (1) in Brno and Prague 1–2 the forecast is too low for most of the window and the gap widens in May, when sales grew faster than the history suggested; (2) the late-March dip in Budapest and Munich (Easter) was predicted in direction but not in size. The 14-day rule means the model cannot react to a level change for two weeks, so a steady rise shows up as a run of under-forecasts.</p>
+<figure id="f-examples"><img src="../figures/visual_report/14_test_examples.png"><figcaption>Single products in the test window, actual vs forecast. Regular sellers are tracked closely; the largest misses are on sudden spikes and drops.</figcaption></figure>
+<div class="box"><b>Findings of analysis B.</b> All models track the actual values across four orders of magnitude and are calibrated within about 5%. Single trees and AdaBoost give step-like forecasts. On a typical day the forecast is off by about 20%, but weekly warehouse totals are within 2–6%; the visible misses are Easter and a sales rise in May.</div>
+
+<h2>26. E: Error analysis</h2>
+<div class="key">Error is largest on <b>small products, holidays (Easter worst), new products and products back after a long gap</b>. The models share most of their mistakes, so the errors come mostly from the data.</div>
+<h3>26.1 Direction and size of the errors</h3>
+<table><thead><tr><th>Model</th><th class="n">WAPE</th><th class="n">Bias</th><th class="n">Share of error from under-forecasting</th><th class="n">Days forecast too low</th><th class="n">Days within 10%</th><th class="n">Days off by &gt; 50%</th></tr></thead><tbody>
+<tr class="hl"><td>LightGBM</td><td class="n">0.200</td><td class="n">−2.8%</td><td class="n">57%</td><td class="n">46%</td><td class="n"><b>27.9%</b></td><td class="n"><b>15.8%</b></td></tr>
+<tr><td>Gradient Boosting</td><td class="n">0.204</td><td class="n">−1.3%</td><td class="n">53%</td><td class="n">43%</td><td class="n">27.3%</td><td class="n">17.7%</td></tr>
+<tr><td>Random Forest</td><td class="n">0.205</td><td class="n">+0.4%</td><td class="n">49%</td><td class="n">40%</td><td class="n">27.0%</td><td class="n">18.9%</td></tr>
+<tr><td>HistGB</td><td class="n">0.209</td><td class="n">−0.6%</td><td class="n">52%</td><td class="n">43%</td><td class="n">27.0%</td><td class="n">18.1%</td></tr>
+<tr><td>XGBoost</td><td class="n">0.210</td><td class="n">−0.9%</td><td class="n">52%</td><td class="n">43%</td><td class="n">27.4%</td><td class="n">17.1%</td></tr>
+<tr><td>CatBoost</td><td class="n">0.210</td><td class="n">−2.8%</td><td class="n">57%</td><td class="n">44%</td><td class="n">27.1%</td><td class="n">17.4%</td></tr>
+<tr><td>AdaBoost</td><td class="n">0.226</td><td class="n">−1.7%</td><td class="n">54%</td><td class="n">44%</td><td class="n">24.9%</td><td class="n">20.5%</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.231</td><td class="n">−1.8%</td><td class="n">54%</td><td class="n">46%</td><td class="n">25.2%</td><td class="n">19.4%</td></tr></tbody></table>
+<p><b>Interpretation.</b> No model is badly biased: total forecast units are within 3% of actual units for all eight. LightGBM wins not by being unbiased (it is the most negative, tied with CatBoost) but by having the fewest large misses: only 15.8% of its days are off by more than half, against 19–21% for the tree and AdaBoost models. Its slight under-forecasting matters for stocking: 57% of its error is lost sales, which is why the safety margin of Section 23.6 is above 1 when understocking costs more.</p>
+<h3>26.2 By product size</h3>
+<figure id="f-size"><img src="../figures/analysis/E1_size.png"><figcaption>Test WAPE by product size (the series' average daily sales in the test window). Bold = best model in that row.</figcaption></figure>
+<table><thead><tr><th>Size</th><th class="n">Product-days</th><th class="n">Share of units sold</th><th class="n">Bias LightGBM</th><th class="n">Bias range, 8 models</th></tr></thead><tbody>
+<tr><td>under 10 / day</td><td class="n">16,418</td><td class="n">0.2%</td><td class="n">+12%</td><td class="n">+12% to +31%</td></tr>
+<tr><td>10–50</td><td class="n">236,303</td><td class="n">11.9%</td><td class="n">+2%</td><td class="n">+2% to +8%</td></tr>
+<tr><td>50–200</td><td class="n">167,579</td><td class="n">29.9%</td><td class="n">−1%</td><td class="n">−2% to +3%</td></tr>
+<tr><td>over 200 / day</td><td class="n">55,631</td><td class="n">57.9%</td><td class="n">−5%</td><td class="n">−6% to −2%</td></tr></tbody></table>
+<ul>
+<li><b>Error falls steadily with volume</b> for every model: from 0.44–0.58 on the smallest products to 0.16–0.19 on the largest. Small counts are noisy (selling 3 instead of 5 is already a 40% miss), so they can never be forecast as precisely in relative terms.</li>
+<li>The smallest products are only 0.2% of units sold, so their high WAPE has almost no effect on the overall score. The products over 200 a day make up 58% of sales and decide the overall ranking.</li>
+<li><b>Systematic pull toward the middle:</b> every model forecasts small products too high (+12% to +31%) and the largest ones too low (−2% to −6%). Trees average over similar rows in a leaf, which drags extreme values toward the mean.</li>
+<li>LightGBM is best in three of the four groups. On the largest products Random Forest is slightly better (0.164 vs 0.168): Random Forest's averaging works well where the signal is strong.</li>
+</ul>
+<h3>26.3 By warehouse, category and weekday</h3>
+<figure id="f-wh"><img src="../figures/analysis/E2_warehouse.png"><figcaption>Test WAPE by warehouse. Bold = best model in that row.</figcaption></figure>
+<figure id="f-cat"><img src="../figures/analysis/E3_category.png" style="max-width:94%"><figcaption>Test WAPE by top-level product category. Bold = best model in that row.</figcaption></figure>
+<ul>
+<li><b>Warehouses:</b> the three Prague warehouses are easiest (LightGBM 0.18–0.19); Frankfurt (0.25) and Munich (0.24) are hardest. Frankfurt is the smallest warehouse (3% of units on 7% of product-days), so its products sell few units per day; Munich's sales fell steeply during the test window ([[f-weekly]]), which a forecast made 14 days ahead follows with a delay. The ranking of warehouses is the same for every model, so it is a property of the data. LightGBM is best in six of seven warehouses; in Brno Random Forest is better (0.198 vs 0.203).</li>
+<li><b>Categories:</b> Bakery is easiest (0.16), Fruit &amp; vegetables middle (0.22), Meat &amp; fish hardest (0.25). A likely reason: bakery items are bought almost daily in steady amounts, while meat and fish are bought less regularly and react more to promotions. LightGBM is best in all three.</li>
+</ul>
+<table><thead><tr><th></th><th class="n">Mon</th><th class="n">Tue</th><th class="n">Wed</th><th class="n">Thu</th><th class="n">Fri</th><th class="n">Sat</th><th class="n">Sun</th></tr></thead><tbody>
+<tr><td>Share of units sold</td><td class="n">13.8%</td><td class="n">13.5%</td><td class="n">13.5%</td><td class="n">15.0%</td><td class="n">17.7%</td><td class="n">13.7%</td><td class="n">12.8%</td></tr>
+<tr><td>LightGBM WAPE</td><td class="n">0.199</td><td class="n">0.206</td><td class="n">0.205</td><td class="n">0.196</td><td class="n">0.196</td><td class="n">0.199</td><td class="n">0.199</td></tr>
+<tr><td>Decision Tree WAPE</td><td class="n">0.228</td><td class="n">0.234</td><td class="n">0.240</td><td class="n">0.223</td><td class="n">0.231</td><td class="n">0.225</td><td class="n">0.235</td></tr></tbody></table>
+<p><b>Weekdays:</b> error is nearly flat across the week (LightGBM 0.196–0.206), so the weekly pattern is learned well. Friday, the busiest day, is among the easiest. Tuesday and Wednesday are slightly harder for all models.</p>
+<h3>26.4 Special days</h3>
+<table><thead><tr><th>Segment (test)</th><th class="n">Rows</th><th class="n">DT</th><th class="n">RF</th><th class="n">Ada</th><th class="n">GB</th><th class="n">XGB</th><th class="n">LGB</th><th class="n">Cat</th><th class="n">HistGB</th></tr></thead><tbody>
+<tr class="muted"><td>all days</td><td class="n">475,931</td><td class="n">0.231</td><td class="n">0.205</td><td class="n">0.226</td><td class="n">0.204</td><td class="n">0.210</td><td class="n"><b>0.200</b></td><td class="n">0.210</td><td class="n">0.209</td></tr>
+<tr><td>holiday days</td><td class="n">21,828</td><td class="n">0.364</td><td class="n">0.331</td><td class="n">0.368</td><td class="n">0.310</td><td class="n">0.284</td><td class="n"><b>0.271</b></td><td class="n">0.299</td><td class="n">0.309</td></tr>
+<tr><td>1–3 days before a holiday</td><td class="n">34,863</td><td class="n">0.258</td><td class="n">0.239</td><td class="n">0.252</td><td class="n">0.237</td><td class="n">0.237</td><td class="n"><b>0.222</b></td><td class="n">0.237</td><td class="n">0.234</td></tr>
+<tr><td>promotion day (types 0–5)</td><td class="n">50,078</td><td class="n">0.303</td><td class="n">0.263</td><td class="n">0.285</td><td class="n">0.251</td><td class="n">0.253</td><td class="n"><b>0.232</b></td><td class="n">0.252</td><td class="n">0.241</td></tr>
+<tr><td>type-6 discount day</td><td class="n">34,221</td><td class="n">0.321</td><td class="n">0.304</td><td class="n">0.331</td><td class="n">0.294</td><td class="n">0.288</td><td class="n"><b>0.275</b></td><td class="n">0.289</td><td class="n">0.292</td></tr>
+<tr><td>back after a gap of 14+ days</td><td class="n">755</td><td class="n">0.769</td><td class="n">0.635</td><td class="n">0.698</td><td class="n">0.657</td><td class="n">1.045</td><td class="n"><b>0.616</b></td><td class="n">0.692</td><td class="n">0.619</td></tr>
+<tr><td>new product (&lt; 56 days history)</td><td class="n">664</td><td class="n">0.376</td><td class="n">0.354</td><td class="n">0.362</td><td class="n">0.329</td><td class="n">0.596</td><td class="n"><b>0.325</b></td><td class="n">0.335</td><td class="n">0.330</td></tr></tbody></table>
+<figure id="f-seg"><img src="../figures/visual_report/14_segments.png" style="max-width:88%"><figcaption>The special-day table as a heatmap. Darker means a larger error.</figcaption></figure>
+<p><b>Interpretation.</b> Holidays are the hardest common case (WAPE 0.27–0.37, about 1.35–1.6 times the normal level) and they separate the models most: the gradient boosters with explicit holiday features (LightGBM, XGBoost) lose much less than the single tree or AdaBoost. Products returning after a long gap and new products are the hardest overall, because the 14-day rule leaves the model with old or no history. These are rare (under 0.3% of rows), but XGBoost fails badly on both (1.045 and 0.596), over-forecasting returning products by 68%; the other gradient boosters do not. LightGBM is best in every segment.</p>
+<h3>26.5 Error day by day</h3>
+<figure id="f-dailyerr"><img src="../figures/analysis/E4_daily_wape.png"><figcaption>Daily test WAPE for four models; shaded days are public holidays in at least one warehouse.</figcaption></figure>
+<div class="two">
+<table><thead><tr><th>Worst LightGBM days</th><th class="n">WAPE</th><th class="n">Holiday in # warehouses</th></tr></thead><tbody>
+<tr><td>Fri 29 Mar 2024 (Good Friday)</td><td class="n">0.288</td><td class="n">7</td></tr>
+<tr><td>Sun 31 Mar (Easter Sunday)</td><td class="n">0.278</td><td class="n">7</td></tr>
+<tr><td>Tue 7 May</td><td class="n">0.259</td><td class="n">0</td></tr>
+<tr><td>Mon 1 Apr (Easter Monday)</td><td class="n">0.258</td><td class="n">7</td></tr>
+<tr><td>Thu 28 Mar</td><td class="n">0.253</td><td class="n">0</td></tr>
+<tr><td>Sat 30 Mar</td><td class="n">0.252</td><td class="n">7</td></tr>
+<tr><td>Wed 8 May</td><td class="n">0.251</td><td class="n">4</td></tr>
+<tr><td>Wed 1 May</td><td class="n">0.242</td><td class="n">7</td></tr></tbody></table>
+<div><p><b>Interpretation.</b> Seven of the eight worst days are holidays or the day just before one. Easter (28 March to 1 April) is the single worst period for every model: the Decision Tree and Random Forest reach 0.39–0.42, LightGBM 0.29. Easter moves every year, so the lag-364 feature points to a normal week, and the two-year training window holds only two earlier Easters to learn from. The other spikes are 1 May, 8 May (a Czech holiday, with 7 May the day before) and 20 May (Whit Monday in Germany). On ordinary days all models stay between 0.17 and 0.25.</p></div></div>
+<h3>26.6 Are a few products responsible for most of the error?</h3>
+<div class="two">
+<figure id="f-conc"><img src="../figures/analysis/E6_error_concentration.png"><figcaption>Series sorted by their total absolute error (LightGBM). Blue: share of all error; orange: share of all units sold by the same series.</figcaption></figure>
+<div><table><thead><tr><th>Largest-error series</th><th class="n">Share of error</th><th class="n">Share of units sold</th></tr></thead><tbody>
+<tr><td>top 1%</td><td class="n">17%</td><td class="n">21%</td></tr>
+<tr><td>top 5%</td><td class="n">36%</td><td class="n">42%</td></tr>
+<tr><td>top 10%</td><td class="n">48%</td><td class="n">55%</td></tr>
+<tr><td>top 20%</td><td class="n">63%</td><td class="n">69%</td></tr>
+<tr><td>top 50%</td><td class="n">86%</td><td class="n">89%</td></tr></tbody></table>
+<p><b>Interpretation.</b> The error is concentrated, but only because sales are: the 10% of series with the largest error cause 48% of it, yet they also sell 55% of all units, and their own WAPE (0.18) is <i>below</i> the rest (0.23). There is no small group of broken products to fix; the large absolute errors sit on the best-selling products.</p></div></div>
+<h3>26.7 Do the models make the same mistakes?</h3>
+<div class="two">
+<figure id="f-corr"><img src="../figures/analysis/E7_error_correlation.png"><figcaption>Correlation of the forecast errors (ŷ − y) of each pair of models over all test product-days.</figcaption></figure>
+<div><p><b>Interpretation.</b> The models form <b>two families</b>:</p>
+<ul><li>Decision Tree, Random Forest, AdaBoost and sklearn Gradient Boosting (errors correlate 0.85–0.95). These use scikit-learn's classic trees, and three of them average or boost relatively few, deep trees.</li>
+<li>XGBoost, LightGBM, CatBoost and HistGB (0.86–0.93): the histogram-based boosters with many shallow-to-medium trees and their own handling of categories.</li></ul>
+<p>Between the families the correlation drops to 0.63–0.85. Even the most different pair shares most of its mistakes: the errors come mostly from the data (holidays, promotions, noise in small counts) rather than from the model. Averaging models would therefore help only a little; the best candidates for combining are LightGBM and a model from the other family.</p></div></div>
+<div class="box"><b>Findings of analysis E.</b> Error falls with product size; small products are over-forecast and big ones under-forecast. Frankfurt/Munich and Meat &amp; fish are hardest; weekdays are even. Holidays, especially Easter, are the main source of extra error; returning and new products are hardest but rare, and XGBoost fails on them. Error follows sales volume rather than a few broken series, and the models share most of their errors, in two families. LightGBM is the most consistent model: best overall, in 3 of 4 size groups, 6 of 7 warehouses, all categories and every special-day segment.</div>

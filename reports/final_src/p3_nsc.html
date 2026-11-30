@@ -1,0 +1,99 @@
+<!-- ===================================================== PART III -->
+<div class="partpage pb"><div class="partno">Part III</div><div class="parttitle">From forecast to stocking decision</div><div class="partdesc">The project brief's decision metric, Normalised Stocking Cost (NSC): how a forecast becomes a stock quantity, how the cost is measured when no cost values are given, and which model and stocking rule are cheapest.</div></div>
+
+<h2>23. Normalised Stocking Cost (NSC)</h2>
+<div class="key">NSC measures what a stocking decision costs. <b>LightGBM is cheapest</b> at cost ratios 1:1, 2:1 and 4:1, and stocking slightly above the forecast cuts the cost by <b>8–47%</b>.</div>
+<div class="box warn"><b>Status of this section.</b> The brief names NSC as the decision metric but gives no formula and no cost values. We use the standard newsvendor form of a stocking cost and report it for four cost ratios. All numbers here can be recomputed in minutes from the saved forecasts (<code>nsc_analysis.py --margin</code>) if official costs are provided.</div>
+<h3>23.1 What the brief asks for</h3>
+<p>For every series and every day <i>t</i> of the test window, the brief asks for the forecast <b>ŷ</b> and a stock quantity <b>q</b>, both decided at the end of day <i>t − 14</i>. The simplest rule is <b>q = ŷ</b>, “stock what you expect to sell”. The brief allows other rules, such as a safety margin or a quantile model, but the <b>q = ŷ version must always be reported</b> so that models can be compared fairly. We report both.</p>
+<h3>23.2 The NSC formula</h3>
+<p>For each product-day we stock <i>q</i>, and actual sales turn out to be <i>y</i>. Two things can go wrong:</p>
+<ul><li><b>Understock</b> (<i>q &lt; y</i>): we lose <i>y − q</i> sales. That is lost profit and unhappy customers. Cost per unit: <b>c<sub>under</sub></b>.</li>
+<li><b>Overstock</b> (<i>q &gt; y</i>): <i>q − y</i> units are left over. That is waste, spoiled fresh food and shelf space. Cost per unit: <b>c<sub>over</sub></b>.</li></ul>
+<div class="formula">NSC = Σ [ c<sub>under</sub> · max(y − q, 0) + c<sub>over</sub> · max(q − y, 0) ] &nbsp;/&nbsp; Σ y</div>
+<p>The sum runs over all scored test rows (475,931 product-days). Dividing by total actual sales is the <b>normalisation</b>: it turns the cost into “cost per unit sold”, which can be compared across periods. Lower is better.</p>
+<ul><li><b>Relation to WAPE:</b> WAPE scores the forecast and counts both error directions equally. NSC scores the decision. With equal costs (c<sub>under</sub> = c<sub>over</sub> = 1) and q = ŷ, <b>NSC is exactly WAPE</b>; our calculation reproduces every model's test WAPE in this case, which checks that it is correct.</li>
+<li><b>The best stock level (newsvendor result):</b> the cost above is lowest when we stock at this quantile of the demand distribution:</li></ul>
+<div class="formula">best service level = c<sub>under</sub> / (c<sub>under</sub> + c<sub>over</sub>)</div>
+<p>In words: if a lost sale costs 4 times as much as a leftover unit, stock enough to cover demand on 4/(4+1) = <b>80%</b> of days. A forecast trained to predict the typical level sits near the 50% point, so when understocking costs more, we should stock <b>above</b> the forecast. That is what the safety margin in 23.6 does.</p>
+<h3>23.3 Choosing the costs: a sensitivity analysis</h3>
+<p>Only the <b>ratio</b> between the two costs changes which decision is best, so we fix c<sub>over</sub> = 1 and vary c<sub>under</sub>:</p>
+<table><thead><tr><th>Cost ratio c<sub>under</sub> : c<sub>over</sub></th><th class="n">Best service level</th><th>Typical reading</th></tr></thead><tbody>
+<tr><td><b>1:1</b></td><td class="n">50%</td><td>symmetric baseline; NSC = WAPE when q = ŷ</td></tr>
+<tr><td><b>2:1</b></td><td class="n">67%</td><td>the usual retail assumption: a lost sale and an annoyed customer cost more than one leftover</td></tr>
+<tr><td><b>4:1</b></td><td class="n">80%</td><td>high-margin products, or a strong focus on availability</td></tr>
+<tr><td><b>9:1</b></td><td class="n">90%</td><td>a 90% service-level target; waste is cheap compared with a stock-out</td></tr></tbody></table>
+<p>For fresh food the overstock cost is real (spoilage), so the very high ratios are the least likely. A conclusion that holds at every ratio does not depend on the unknown costs.</p>
+<h3>23.4 Method</h3>
+<ol><li><b>Inputs.</b> The forecasts saved by every model notebook: 930,877 validation rows (seasonal 457,167, recent 473,710) and the 475,931 test rows, with and without PCA. All models cover exactly the same rows (checked by the script). No model is retrained.</li>
+<li><b>Baseline.</b> The simple “same weekday, mean of the last 4 weeks (t−14 … t−35)” forecast.</li>
+<li><b>Rule 1: q = ŷ.</b> Stock exactly the forecast. Required by the brief; compares the models.</li>
+<li><b>Rule 2: q = m × ŷ</b>, a <b>safety margin</b>. For each model and each cost ratio, every margin <i>m</i> from 0.70 to 2.00 (step 0.01) is tried on the <b>two validation folds</b>. The <i>m</i> with the lowest mean validation NSC is kept and then applied to the test window <b>once</b>. The test window plays no part in choosing <i>m</i>.</li>
+<li><b>Extra measures:</b> <b>fill rate</b> = share of demand that was in stock = Σ min(y, q) / Σ y; <b>leftover share</b> = Σ max(q − y, 0) / Σ y.</li></ol>
+<p>A single multiplicative margin is the simplest valid way to move a forecast toward a higher quantile. It keeps the forecast's shape (weekly pattern, promotions, holidays), only scales the level, and has one parameter, so it cannot over-fit the validation data.</p>
+<h3>23.5 Results with q = ŷ (stock exactly the forecast)</h3>
+<table><thead><tr><th>Model</th><th class="n">1:1 (= WAPE)</th><th class="n">2:1</th><th class="n">4:1</th><th class="n">9:1</th><th class="n">Test bias</th></tr></thead><tbody>
+<tr class="hl"><td>LightGBM</td><td class="n"><b>0.1996</b></td><td class="n">0.3134</td><td class="n">0.5412</td><td class="n">1.1105</td><td class="n">−0.028</td></tr>
+<tr><td>Gradient Boosting (sklearn)</td><td class="n">0.2037</td><td class="n">0.3118</td><td class="n">0.5280</td><td class="n">1.0685</td><td class="n">−0.013</td></tr>
+<tr class="hl"><td>Random Forest</td><td class="n">0.2052</td><td class="n"><b>0.3056</b></td><td class="n"><b>0.5066</b></td><td class="n"><b>1.0089</b></td><td class="n">+0.004</td></tr>
+<tr><td>HistGradientBoosting</td><td class="n">0.2088</td><td class="n">0.3163</td><td class="n">0.5314</td><td class="n">1.0691</td><td class="n">−0.006</td></tr>
+<tr><td>XGBoost</td><td class="n">0.2095</td><td class="n">0.3187</td><td class="n">0.5372</td><td class="n">1.0832</td><td class="n">−0.009</td></tr>
+<tr><td>CatBoost</td><td class="n">0.2104</td><td class="n">0.3296</td><td class="n">0.5681</td><td class="n">1.1644</td><td class="n">−0.028</td></tr>
+<tr><td>AdaBoost</td><td class="n">0.2257</td><td class="n">0.3471</td><td class="n">0.5901</td><td class="n">1.1974</td><td class="n">−0.017</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.2309</td><td class="n">0.3554</td><td class="n">0.6045</td><td class="n">1.2273</td><td class="n">−0.018</td></tr>
+<tr class="muted"><td>Baseline: same weekday, 4 weeks</td><td class="n">0.2910</td><td class="n">0.4464</td><td class="n">0.7571</td><td class="n">1.5339</td><td class="n">−0.020</td></tr></tbody></table>
+<ul><li><b>At 1:1 LightGBM is best</b>; this column is simply the WAPE ranking of Section 22.</li>
+<li><b>At 2:1 and above, Random Forest is best</b>, even though its forecast is less accurate. The reason is <b>bias</b>: LightGBM forecasts 2.8% too low on average, Random Forest 0.4% too high. When a missing unit costs more than a leftover, a forecast that leans high is cheaper.</li>
+<li><b>Stocking exactly the forecast becomes very expensive as the ratio grows.</b> NSC rises from about 0.20 to about 1.1, because the LightGBM forecast is below actual sales on 46% of test days, and every missing unit now costs 9.</li>
+<li>Every model beats the baseline at every ratio: the best model by 31–34%, even the Decision Tree by about 20%. Validation NSC gives the same picture (LightGBM 0.2153 / 0.3337 / 0.5705 / 1.1627; Random Forest 0.2308 / 0.3496 / 0.5873 / 1.1813).</li></ul>
+<h3>23.6 Results with a safety margin (q = m × ŷ)</h3>
+<div class="two"><div>
+<table><thead><tr><th>Margin chosen on validation</th><th class="n">1:1</th><th class="n">2:1</th><th class="n">4:1</th><th class="n">9:1</th></tr></thead><tbody>
+<tr><td>LightGBM</td><td class="n">0.99</td><td class="n">1.09</td><td class="n">1.20</td><td class="n">1.35</td></tr>
+<tr><td>Gradient Boosting</td><td class="n">1.00</td><td class="n">1.12</td><td class="n">1.25</td><td class="n">1.46</td></tr>
+<tr><td>Random Forest</td><td class="n">0.98</td><td class="n">1.08</td><td class="n">1.19</td><td class="n">1.35</td></tr>
+<tr><td>HistGB</td><td class="n">0.98</td><td class="n">1.07</td><td class="n">1.18</td><td class="n">1.34</td></tr>
+<tr><td>XGBoost</td><td class="n">1.00</td><td class="n">1.10</td><td class="n">1.21</td><td class="n">1.37</td></tr>
+<tr><td>CatBoost</td><td class="n">1.00</td><td class="n">1.10</td><td class="n">1.22</td><td class="n">1.38</td></tr>
+<tr><td>AdaBoost</td><td class="n">0.99</td><td class="n">1.10</td><td class="n">1.23</td><td class="n">1.40</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.98</td><td class="n">1.09</td><td class="n">1.22</td><td class="n">1.40</td></tr>
+<tr class="muted"><td>Baseline</td><td class="n">0.96</td><td class="n">1.07</td><td class="n">1.21</td><td class="n">1.45</td></tr></tbody></table>
+</div><div>
+<table><thead><tr><th>Test NSC with margin</th><th class="n">1:1</th><th class="n">2:1</th><th class="n">4:1</th><th class="n">9:1</th></tr></thead><tbody>
+<tr class="hl"><td>LightGBM</td><td class="n"><b>0.1999</b></td><td class="n"><b>0.2892</b></td><td class="n"><b>0.4059</b></td><td class="n">0.5930</td></tr>
+<tr><td>HistGB</td><td class="n">0.2086</td><td class="n">0.2992</td><td class="n">0.4124</td><td class="n"><b>0.5869</b></td></tr>
+<tr><td>XGBoost</td><td class="n">0.2095</td><td class="n">0.3009</td><td class="n">0.4196</td><td class="n">0.6042</td></tr>
+<tr><td>Random Forest</td><td class="n">0.2041</td><td class="n">0.2963</td><td class="n">0.4228</td><td class="n">0.6280</td></tr>
+<tr><td>CatBoost</td><td class="n">0.2104</td><td class="n">0.3039</td><td class="n">0.4263</td><td class="n">0.6260</td></tr>
+<tr><td>Gradient Boosting</td><td class="n">0.2037</td><td class="n">0.3010</td><td class="n">0.4347</td><td class="n">0.6572</td></tr>
+<tr><td>AdaBoost</td><td class="n">0.2256</td><td class="n">0.3285</td><td class="n">0.4706</td><td class="n">0.6965</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.2305</td><td class="n">0.3389</td><td class="n">0.4879</td><td class="n">0.7308</td></tr>
+<tr class="muted"><td>Baseline</td><td class="n">0.2872</td><td class="n">0.4427</td><td class="n">0.6891</td><td class="n">1.1462</td></tr></tbody></table>
+</div></div>
+<figure id="f-nscmodel"><img src="../figures/nsc/nsc_test_by_model.png"><figcaption>Test NSC per model for each cost ratio. Light bars: stock exactly the forecast (q = ŷ). Dark bars: stock with the margin chosen on validation (q = m × ŷ).</figcaption></figure>
+<ul><li><b>The margins behave as the newsvendor result predicts:</b> about 1.0 at 1:1, then about +9% stock at 2:1 (67% service level), +20% at 4:1 (80%) and +35% at 9:1 (90%). Models with larger validation errors need larger margins at 9:1 (Gradient Boosting 1.46, AdaBoost and Decision Tree 1.40, vs 1.34–1.35 for HistGB, LightGBM and Random Forest), because a wider spread of errors needs more buffer.</li>
+<li><b>The margin saves a lot when stock-outs are expensive.</b> For LightGBM, NSC falls by 8% at 2:1, 25% at 4:1 and 47% at 9:1. At 1:1 it changes nothing, as expected.</li>
+<li><b>LightGBM is best again</b> at 1:1, 2:1 and 4:1. Random Forest's lead under q = ŷ came only from its slightly high bias. Once every model gets its own margin, bias no longer matters, and the most accurate forecast wins.</li>
+<li>At 9:1, HistGradientBoosting is marginally ahead of LightGBM (0.587 vs 0.593, a 1% difference). At such a high service level, the far end of the error distribution matters more than average accuracy.</li>
+<li>The gap to the baseline widens with the ratio: at 9:1 the baseline costs 1.15 vs 0.59 for LightGBM, almost twice as much. Good forecasts matter more when stock-outs are costly.</li></ul>
+<h3>23.7 A closer look at LightGBM</h3>
+<figure id="f-margin"><img src="../figures/nsc/nsc_margin_curve.png" style="max-width:88%"><figcaption>Mean validation NSC against the margin m, one curve per cost ratio. Each dot is the chosen margin. Stocking too little (left) is punished more steeply the higher the cost ratio; stocking too much (right) costs the same for every ratio, because c<sub>over</sub> = 1 in all four.</figcaption></figure>
+<table><thead><tr><th>Cost ratio</th><th class="n">Margin</th><th class="n">Test NSC: q = ŷ → margin</th><th class="n">Saving</th><th class="n">Fill rate: q = ŷ → margin</th><th class="n">Leftover units, % of sales</th></tr></thead><tbody>
+<tr><td>1:1</td><td class="n">0.99</td><td class="n">0.1996 → 0.1999</td><td class="n">0%</td><td class="n">88.6% → 88.1%</td><td class="n">8.1%</td></tr>
+<tr><td>2:1</td><td class="n">1.09</td><td class="n">0.3134 → 0.2892</td><td class="n">8%</td><td class="n">88.6% → 92.3%</td><td class="n">13.6%</td></tr>
+<tr><td>4:1</td><td class="n">1.20</td><td class="n">0.5412 → 0.4059</td><td class="n">25%</td><td class="n">88.6% → 95.2%</td><td class="n">21.4%</td></tr>
+<tr><td>9:1</td><td class="n">1.35</td><td class="n">1.1105 → 0.5930</td><td class="n">47%</td><td class="n">88.6% → 97.2%</td><td class="n">34.0%</td></tr></tbody></table>
+<figure id="f-tradeoff"><img src="../figures/nsc/nsc_tradeoff.png" style="max-width:74%"><figcaption>The stocking trade-off for LightGBM on validation. Raising the margin moves along the curve: more demand is in stock, but more units are left over. Each cost ratio picks a different point.</figcaption></figure>
+<p><b>What this means for a planner:</b> with LightGBM forecasts and stock equal to the forecast, about 89% of demand is served. Adding 9% stock serves 92%, at the price of leftovers equal to 14% of sales. Going to 97% availability needs 35% extra stock, with leftovers equal to a third of sales. Which point is right is a business decision about the true costs. The model's job is to make the curve as good as possible, and LightGBM's curve is the best of the eight.</p>
+<h3>23.8 NSC with PCA (q = ŷ, test)</h3>
+<table><thead><tr><th>Model + PCA</th><th class="n">1:1</th><th class="n">2:1</th><th class="n">4:1</th><th class="n">9:1</th></tr></thead><tbody>
+<tr><td>Decision Tree + PCA</td><td class="n">0.2627</td><td class="n">0.3894</td><td class="n">0.6427</td><td class="n">1.2760</td></tr>
+<tr><td>Random Forest + PCA</td><td class="n">0.2387</td><td class="n">0.3554</td><td class="n">0.5886</td><td class="n">1.1717</td></tr>
+<tr><td>AdaBoost + PCA</td><td class="n">0.2544</td><td class="n">0.3785</td><td class="n">0.6266</td><td class="n">1.2471</td></tr>
+<tr><td>Gradient Boosting + PCA</td><td class="n">0.2308</td><td class="n">0.3699</td><td class="n">0.6479</td><td class="n">1.3430</td></tr>
+<tr><td>XGBoost + PCA</td><td class="n">0.2329</td><td class="n">0.3676</td><td class="n">0.6372</td><td class="n">1.3110</td></tr>
+<tr><td>LightGBM + PCA</td><td class="n">0.2239</td><td class="n">0.3527</td><td class="n">0.6102</td><td class="n">1.2540</td></tr>
+<tr><td>CatBoost + PCA</td><td class="n">0.2286</td><td class="n">0.3550</td><td class="n">0.6077</td><td class="n">1.2396</td></tr>
+<tr><td>HistGB + PCA</td><td class="n">0.2276</td><td class="n">0.3466</td><td class="n">0.5846</td><td class="n">1.1797</td></tr></tbody></table>
+<p>Every PCA version has a <b>higher stocking cost</b> than the same model without PCA, at every cost ratio (LightGBM: 0.224 vs 0.200 at 1:1, 1.254 vs 1.111 at 9:1). The PCA conclusion of Section 21 holds for the decision metric too.</p>
+<div class="box"><b>NSC conclusions.</b> (1) LightGBM is the best model for stocking decisions as well as for forecast accuracy. (2) The stocking rule matters as much as the model: stocking above the forecast cuts NSC by 8–47% when stock-outs cost more. (3) The chosen margins agree with the newsvendor theory. (4) Bias matters only when q = ŷ. (5) These conclusions hold at every cost ratio tested, so they do not depend on the unknown costs.</div>

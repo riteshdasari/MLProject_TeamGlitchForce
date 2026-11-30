@@ -1,0 +1,52 @@
+<!-- ===================================================== PART V -->
+<div class="partpage pb"><div class="partno">Part V</div><div class="parttitle">The interactive app (UI)</div><div class="partdesc">A Streamlit app built on the saved outputs and the saved final model of the pipeline: stock planning, model comparison, error and cost analysis, and live forecasts for any product and day up to 31 December 2024. Code and instructions: <a href="https://github.com/riteshdasari/MLProject_TeamGlitchForce">github.com/riteshdasari/MLProject_TeamGlitchForce</a> (folder <code>app/</code>).</div></div>
+
+<h2>27. The interactive app</h2>
+<div class="key">The app reads the pipeline's own files: every saved forecast of the eight models, the stocking margins chosen on validation, and the <b>saved final LightGBM model</b>, which predicts live in the app. It never retrains or re-tunes anything.</div>
+
+<h3>27.1 Pages</h3>
+<table><thead><tr><th>Page</th><th>The user chooses</th><th>The user sees</th></tr></thead><tbody>
+<tr><td>Start here</td><td>—</td><td>key results and one-click examples</td></tr>
+<tr><td>Stock planner</td><td>warehouse, product, day, model, cost ratio, PCA on/off</td><td>the forecast made 14 days earlier, the recommended stock <i>q</i> = margin × ŷ, actual sales and the cost of that decision</td></tr>
+<tr><td>Compare models</td><td>product, models, PCA on/off</td><td>all forecasts on one chart, error per model, the full benchmark</td></tr>
+<tr><td>Where errors happen</td><td>period, warehouse, category, product size, type of day</td><td>WAPE and bias of every model for that slice (analysis E, interactive)</td></tr>
+<tr><td>Cost what-if</td><td>cost of a lost sale relative to a leftover (1–10)</td><td>margin chosen on validation, test stocking cost for every model (§23, interactive)</td></tr>
+<tr class="hl"><td>Live forecast</td><td>product, any day up to 31 Dec 2024, price, discount, discount type, holiday</td><td>a new prediction of the saved model on the spot, what-if curves for discount and price, all 64 inputs</td></tr>
+<tr><td>Pipeline &amp; models</td><td>—</td><td>how the notebooks feed the app; status and checks of every saved model</td></tr></tbody></table>
+
+<h3>27.2 How the app is tied to the pipeline</h3>
+<table class="detail"><thead><tr><th>Step</th><th>What it adds</th><th>Check</th></tr></thead><tbody>
+<tr><td>Final LightGBM</td><td>the chosen RS-10 setting (num_leaves 63, min_data_in_leaf 100, Tweedie 1.2, 1,014 rounds) retrained once on the same rows and saved as a file (<code>app/model/lightgbm_final.txt</code>)</td><td>its forecasts equal the RS-10 test forecasts (test WAPE 0.1996)</td></tr>
+<tr><td>Category codes</td><td>the integer codes of warehouse, category and product of the Kaggle feature run, so the app builds exactly the inputs the model was trained on</td><td>—</td></tr>
+<tr><td><code>app/prepare_live_data.py</code></td><td>rebuilds the 64 inputs with the formulas of RS-03 for any product and day, runs the saved model</td><td>all <b>475,931</b> test product-days: correlation with the saved RS-10 forecasts <b>0.99999998</b>, mean difference 0.005 units</td></tr></tbody></table>
+<p>So a forecast on the live page for a test-window day is the same number the pipeline saved, and a new day goes through the same feature code and the same model.</p>
+
+<h3>27.3 Forecasting past the end of the data</h3>
+<p>Our newest sales are from 2 June 2024. The model's newest sales input is 14 days old (the 14-day rule), so up to 16 June 2024 the app makes <b>real 14-days-ahead forecasts</b>, with the prices and discounts Rohlik planned for those days (competition test file). For a later day, say 24 December 2024, the model would need sales from 10 December, which do not exist. Two standard fixes are offered and compared:</p>
+<table><thead><tr><th>Method</th><th>How it works</th><th>Weakness</th></tr></thead><tbody>
+<tr><td><b>Recursive</b></td><td>forecast day by day from 3 June; wherever a day needs sales after 2 June, the model's own earlier forecasts are used in their place</td><td>errors are fed back in and build up</td></tr>
+<tr class="hl"><td><b>Direct</b> (default)</td><td>a separate LightGBM per distance <i>h</i> = 28, 56, 91, 212 days whose sales inputs are all at least <i>h</i> days old, so only real sales are ever used (<code>app/train_direct.py</code>: same rows, settings and rounds as RS-10, no new tuning)</td><td>its newest information is older</td></tr>
+<tr><td><b>Average</b></td><td>mean of the two</td><td>—</td></tr></tbody></table>
+<table class="detail"><thead><tr><th>Direct model</th><th>Serves days after the data</th><th>Sales inputs used</th><th class="n">Test WAPE</th><th class="n">Bias</th></tr></thead><tbody>
+<tr><td>RS-10 (main model)</td><td>1–14</td><td>14 days old and older</td><td class="n">0.1996</td><td class="n">—</td></tr>
+<tr><td>h = 28</td><td>15–28</td><td>lags 28–91, 182, 357–371</td><td class="n">0.2129</td><td class="n">−1.9%</td></tr>
+<tr><td>h = 56</td><td>29–56</td><td>lags 56–91, 182, 357–371</td><td class="n">0.2321</td><td class="n">−3.0%</td></tr>
+<tr><td>h = 91</td><td>57–91</td><td>lags 91, 182, 357–371</td><td class="n">0.2539</td><td class="n">−2.3%</td></tr>
+<tr><td>h = 212</td><td>92–212 (to 31 Dec)</td><td>last year only (lags 357–371)</td><td class="n">0.2838</td><td class="n">−3.9%</td></tr></tbody></table>
+<p><b>Does this affect the test score?</b> No. In the test window every day is forecast on its own with <i>real</i> sales from 14 days earlier, which exist because the test window is held-back past data: this copies a planner who forecasts 14 days ahead every day. Only dates after 2 June 2024 lack those sales.</p>
+
+<h3>27.4 Backtest of the long-range methods</h3>
+<figure id="f-app-backtest"><img style="max-width:82%" src="../figures/app/backtest_by_horizon.png"><figcaption>Long-range backtest: we pretended the data ended on 14 January 2024 and forecast the whole 140-day test window without seeing any of its sales (400 random products, 46,413 product-days). Direct is the most accurate method at every distance.</figcaption></figure>
+<div class="two">
+<div><table><thead><tr><th>Days ahead</th><th class="n">Recursive</th><th class="n">Direct</th><th class="n">Average</th><th class="n">14-day (best case)</th></tr></thead><tbody>
+<tr><td>1–14</td><td class="n">0.213</td><td class="n">0.183</td><td class="n">0.195</td><td class="n">0.183</td></tr>
+<tr><td>15–28</td><td class="n">0.223</td><td class="n">0.186</td><td class="n">0.193</td><td class="n">0.183</td></tr>
+<tr><td>29–56</td><td class="n">0.241</td><td class="n">0.204</td><td class="n">0.211</td><td class="n">0.161</td></tr>
+<tr><td>57–91</td><td class="n">0.295</td><td class="n">0.246</td><td class="n">0.253</td><td class="n">0.186</td></tr>
+<tr><td>92–140</td><td class="n">0.307</td><td class="n">0.250</td><td class="n">0.250</td><td class="n">0.179</td></tr>
+<tr class="hl"><td>all</td><td class="n">0.273</td><td class="n">0.227</td><td class="n">0.232</td><td class="n">0.178</td></tr></tbody></table>
+<p><b>Interpretation.</b> Feeding forecasts back in costs accuracy: recursive is 0.03–0.06 worse than direct and under-forecasts by 10–14% after two months. The direct models lose accuracy more slowly and stay close to unbiased. The best case (real sales 14 days old) is not possible this far ahead; it shows what is lost by forecasting far into the future. The app therefore uses <b>direct</b> by default and shows the other two next to it.</p></div></div>
+
+<h3>27.5 Running the app</h3>
+<p>Repository: <a href="https://github.com/riteshdasari/MLProject_TeamGlitchForce">https://github.com/riteshdasari/MLProject_TeamGlitchForce</a>. From the project folder with Python 3.12: <code>pip install -r app/requirements.txt</code>, then <code>streamlit run app/app.py</code>. The app opens at <code>http://localhost:8501</code>; all data and model files it needs are in the repository.</p>
+<div class="box"><b>Findings of Part V.</b> The app runs the saved final model of the pipeline and reproduces its 475,931 test forecasts. It extends the forecast to any day up to 31 December 2024; for days more than 14 days after the data, direct per-distance models beat recursive forecasting at every distance (overall WAPE 0.227 vs 0.273).</div>

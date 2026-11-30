@@ -1,0 +1,52 @@
+@import url("../report.css");
+@page { @bottom-right { content: counter(page) " / " counter(pages); font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt; color: #5b6575; }
+        @bottom-left { content: "How Many Should We Stock? · Detailed Report"; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt; color: #5b6575; } }
+@page :first { @bottom-right { content: none; } @bottom-left { content: none; } }
+.cover { padding-top: 16mm; }
+.cover h1 .h1sub { display: block; font-size: 14pt; font-weight: 500; color: #16325c; margin-top: 2mm; }
+table.team { width: 125mm; margin: 8mm 0 0; font-size: 10pt; }
+table.team th { width: 34mm; background: var(--soft); }
+table.team td, table.team th { padding: 1.8mm 2.5mm; }
+.fill { background: #fff3c4; padding: 0 1.5mm; border-radius: 2px; color: #6a4b00; }
+.toc ol.toclist { list-style: none; padding-left: 0; columns: 2; }
+.toc li.part { font-weight: 700; color: var(--accent); margin-top: 2mm; break-after: avoid; }
+.partpage { margin: 0 0 6mm; padding: 9mm 8mm; background: linear-gradient(135deg, #16325c, #2a78d6); color: #fff; border-radius: 6px; break-inside: avoid; }
+.partpage .partno { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+.partpage .parttitle { font-size: 22pt; font-weight: 700; margin: 1mm 0 2mm; line-height: 1.15; }
+.partpage .partdesc { font-size: 10.5pt; opacity: .95; max-width: 160mm; }
+table.glance { font-size: 9pt; margin: 2mm 0 4mm; border: 1px solid var(--line); }
+table.glance th { width: 17%; background: var(--soft); font-weight: 600; vertical-align: top; border-bottom: 1px solid var(--line); }
+table.glance td { width: 33%; }
+figcaption b.fnum { color: #16325c; }
+.timeline { margin: 3mm 0 5mm; font-size: 8.5pt; break-inside: avoid; }
+.tl-row { display: flex; align-items: center; margin: 1.2mm 0; }
+.tl-lab { width: 26mm; font-weight: 600; flex: none; }
+.tl-track { position: relative; flex: 1; height: 6mm; background: #f3f6fa; border-radius: 2px; }
+.tl-track > span { position: absolute; top: 0; height: 6mm; line-height: 6mm; text-align: center; color: #fff; border-radius: 2px; overflow: hidden; white-space: nowrap; }
+.tl-bar { background: #2a78d6; } .tl-val { background: #eda100; } .tl-test { background: #e34948; }
+.tl-axis { background: none; height: 4mm; } .tl-axis > span { color: #5b6575; height: 4mm; line-height: 4mm; }
+ol.lof { columns: 1; font-size: 9pt; padding-left: 0; list-style: none; }
+ol.lof li { margin: 0.8mm 0; }
+table.gloss th { width: 38mm; background: var(--soft); vertical-align: top; }
+h3.nonum { margin-top: 5mm; }
+.two { break-inside: avoid; }
+.toc { padding: 4mm 6mm; font-size: 8.8pt; }
+.toc ol.toclist { columns: 3; column-gap: 7mm; }
+.toc li { margin: 0.3mm 0; }
+/* ---- readability layer ---- */
+body { font-size: 10pt; }
+.key { font-size: 11pt; font-weight: 600; color: #16325c; border-left: 4px solid var(--accent); background: #eef5fd; padding: 2.2mm 4mm; margin: 1mm 0 4mm; border-radius: 0 4px 4px 0; line-height: 1.4; break-inside: avoid; }
+.key b { color: #0d4fa8; }
+table.detail { font-size: 8.2pt; }
+table.detail th, table.detail td { padding: 1mm 1.8mm; }
+p.detail, ul.detail, .detail p { font-size: 8.6pt; color: var(--muted); }
+.lbl { display: inline-block; font-size: 7.5pt; font-weight: 700; color: #5b6575; background: #eef1f5; border-radius: 2px; padding: 0 1.2mm; margin-left: 1mm; vertical-align: 1px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin: 2mm 0 4mm; }
+.card { border: 1px solid var(--line); border-radius: 5px; padding: 2.8mm 3.5mm; break-inside: avoid; background: #fff; }
+.card h4 { margin: 0 0 1.2mm; font-size: 10.5pt; color: #16325c; }
+.card p { margin: 0 0 1.5mm; font-size: 9.3pt; }
+.card .so { font-size: 9.1pt; color: #14613f; background: #eef8f2; border-radius: 3px; padding: 1.2mm 2mm; margin: 0; }
+.card .so b { color: #0e4d30; }
+.yes { color: #14613f; font-weight: 700; } .no { color: #a3361a; font-weight: 700; }
+h2 { margin-top: 7mm; }
+.partpage a { color: #fff; } .partpage code { background: rgba(255,255,255,.18); color: #fff; }

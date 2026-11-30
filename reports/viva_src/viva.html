@@ -1,0 +1,320 @@
+<div class="cover">
+  <div class="kicker">Machine Learning Project · Viva &amp; Presentation Report</div>
+  <h1>How Many Should We Stock?<br><span class="h1sub">Forecasting daily demand and stocking decisions for an online grocer (Rohlik)</span></h1>
+  <div class="sub">The short version of the detailed report: what we did in one line per step, and the results, tables and plots to present. Full details and every experiment are in the detailed report (see below).</div>
+  <table class="team">
+    <tbody>
+    <tr><th>Team name</th><td colspan="2"><b>Glitch Force</b></td></tr>
+    <tr><th>Members</th><th>Name</th><th>Roll number</th></tr>
+    <tr><td></td><td>Ritesh Dasari</td><td>IMT2024080</td></tr>
+    <tr><td></td><td>Yatharth Soni</td><td>IMT2024076</td></tr>
+    <tr><td></td><td>Namish Singla</td><td>IMT2024089</td></tr>
+    <tr><td></td><td>Dev Vora</td><td>IMT2024087</td></tr>
+    <tr><td></td><td>Manvith</td><td>BT2024261</td></tr>
+    <tr><th>Code &amp; app</th><td colspan="2"><a href="https://github.com/riteshdasari/MLProject_TeamGlitchForce">github.com/riteshdasari/MLProject_TeamGlitchForce</a></td></tr>
+    <tr><th>Detailed report</th><td colspan="2"><b>A detailed report (47 pages, every step, experiment and figure) is in the GitHub repository: <a href="https://github.com/riteshdasari/MLProject_TeamGlitchForce/blob/main/reports/Detailed_Report.pdf">reports/Detailed_Report.pdf</a></b></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="nonum pb">The project in 30 seconds</h2>
+<div class="key">For each product, warehouse and day we forecast units sold <b>14 days in advance</b> and turn the forecast into a stock quantity. Best model: <b>LightGBM, off by 20% of units sold</b>, <b>31% better</b> than the best simple rule.</div>
+<table><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Task</td><td><b>Regression</b>: predict units sold (ŷ), then decide stock (q)</td></tr>
+<tr><td>Data</td><td>Rohlik Kaggle data: <b>4.0 M product-days</b>, 5,390 series, 7 warehouses, Aug 2020 – Jun 2024</td></tr>
+<tr><td>Key rule</td><td>only information known <b>14 days before</b> the day may be used</td></tr>
+<tr><td>Features</td><td>142 built, <b>64 kept</b> after experiments on two validation periods</td></tr>
+<tr><td>Models</td><td>Decision Tree, Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost, HistGB (extra); each also with PCA</td></tr>
+<tr class="hl"><td>Best model</td><td><b>LightGBM, test WAPE 0.1996</b> (about 80% accuracy per product-day)</td></tr>
+<tr><td>PCA</td><td>made <b>every</b> model worse (+0.018 to +0.034)</td></tr>
+<tr><td>Stocking cost (NSC)</td><td>LightGBM cheapest; stocking a little above the forecast saves <b>8–47%</b></td></tr>
+<tr><td>Hardest cases</td><td>holidays (Easter), promotions, very small products, products back after long gaps</td></tr></tbody></table>
+<div class="toc"><h3>Contents</h3><ol class="toclist">
+<li>1. Problem and dataset</li><li>2. Data preparation</li><li>3. Features</li><li>4. The eight models</li><li>5. Decision Tree: depth and pruning</li><li>6. Benchmark results</li><li>7. PCA</li><li>8. Stocking cost (NSC)</li><li>9. Analysis A: features</li><li>10. Analysis B: visualisation</li><li>11. Analysis E: errors</li></ol></div>
+<p class="small"><b>WAPE</b> = total absolute error ÷ total units sold. 0.20 means the forecasts are off by 20% of the units sold; lower is better. Highlighted rows = chosen setting or best model.</p>
+
+<!-- ============================================ 1 -->
+<h2 class="pb">1. Problem and dataset</h2>
+<div class="key">Rohlik must decide <b>14 days ahead</b> how much of each product to stock in each warehouse. Too little = lost sales; too much = waste of fresh food.</div>
+<div class="two"><div>
+<ul>
+<li><b>Type:</b> regression on time series. One <b>series</b> = one product in one warehouse.</li>
+<li><b>Target:</b> <code>sales</code>, units sold per day (pieces or kg).</li>
+<li><b>Outputs:</b> forecast <b>ŷ</b> (scored with WAPE) and stock <b>q</b> (scored with NSC).</li>
+<li><b>Data:</b> official Kaggle files <i>Rohlik Sales Forecasting Challenge v2</i>: sales, inventory (product names, categories), calendar (holidays).</li>
+</ul>
+</div><div>
+<div class="box"><b>The 14-day rule.</b> The order for day <i>t</i> is placed at the end of day <i>t − 14</i>.
+<ul><li>sales, orders, stock levels: only if <b>14+ days old</b></li>
+<li>planned things (calendar, price, planned discounts): allowed <b>for day <i>t</i></b></li></ul></div>
+</div></div>
+<table><thead><tr><th>Dataset fact</th><th class="n">Value</th><th>Dataset fact</th><th class="n">Value</th></tr></thead><tbody>
+<tr><td>Product-days with sales</td><td class="n">4,007,419</td><td>Median / mean units per day</td><td class="n">39.5 / 108.4</td></tr>
+<tr><td>Series / products</td><td class="n">5,390 / 2,670</td><td>Maximum on one day</td><td class="n">26,316</td></tr>
+<tr><td>Warehouses (CZ, DE, HU)</td><td class="n">7</td><td>Zero-sale days</td><td class="n">1.2%</td></tr>
+<tr><td>Categories</td><td class="n">3</td><td>Days not on offer (gaps)</td><td class="n">19.2%</td></tr></tbody></table>
+<figure id="f-daily"><img src="../figures/visual_report/01_daily_sales.png"><figcaption>Total daily sales per warehouse (7-day average): new warehouses, growth, a yearly season and dips on holidays.</figcaption></figure>
+
+<!-- ============================================ 2 -->
+<h2 class="pb">2. Data preparation</h2>
+<div class="key">Minimal cleaning, gaps kept <b>empty (never 0)</b>, every column checked against the 14-day rule, and a split <b>by time only</b>.</div>
+<table><thead><tr><th>Step</th><th>What we did, in one line</th></tr></thead><tbody>
+<tr><td><b>Cleaning</b></td><td>only impossible values changed: <b>32 negative discounts → 0</b>; no duplicates or invalid prices; outliers kept (real demand)</td></tr>
+<tr><td><b>Daily grid</b></td><td>one row per series per day, so “14 days ago” is always 14 rows back (4.96 M rows)</td></tr>
+<tr><td><b>Missing values</b></td><td>953,562 gap days stay empty and are never trained or scored; zeros would fake “no demand”</td></tr>
+<tr><td><b>Column audit</b></td><td>each unclear column tested: does it react to recent sales? If yes, it is a result and only usable 14 days old</td></tr>
+<tr><td><b>Split</b></td><td>test = last <b>140 days</b> (10% of 1,402), used <b>once</b>; two earlier validation folds for all choices</td></tr></tbody></table>
+<div class="two"><div>
+<table><thead><tr><th>Column</th><th>Type</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>price</td><td><span class="tag k">planned</span></td><td>changes equally rarely after strong and weak days</td></tr>
+<tr><td>discounts 0–5</td><td><span class="tag k">planned</span></td><td>~5-day campaigns, 45% start on Monday</td></tr>
+<tr><td>discount 6</td><td><span class="tag o">reaction</span></td><td>starts more after weak days (clearance)</td></tr>
+<tr><td>availability</td><td><span class="tag o">result</span></td><td>stock-outs follow strong days</td></tr>
+<tr><td>total orders</td><td><span class="tag o">result</span></td><td>known only after the day</td></tr></tbody></table>
+</div><div>
+<table><thead><tr><th>Period</th><th>Dates</th></tr></thead><tbody>
+<tr><td>Seasonal fold (val)</td><td>2023-01-16 → 06-04</td></tr>
+<tr><td>Recent fold (val)</td><td>2023-08-28 → 2024-01-14</td></tr>
+<tr class="hl"><td>Final training</td><td>2022-01-15 → 2024-01-14</td></tr>
+<tr class="hl"><td>TEST (once)</td><td>2024-01-15 → 06-02 · 475,931 rows</td></tr></tbody></table>
+<p class="small">Every training window is 730 days. A choice is kept only if it helps on <b>both</b> folds by more than 0.002 WAPE.</p>
+</div></div>
+<figure id="f-datachar"><img src="../figures/visual_report/01_data_characteristics.png"><figcaption>Weekly pattern (Friday peak), the long-tailed distribution of daily sales, and the share of gap days per warehouse.</figcaption></figure>
+
+<!-- ============================================ 3 -->
+<h2 class="pb">3. Features</h2>
+<div class="key"><b>142 candidates</b>, all looking only backwards; built and tested <b>a group at a time</b>; <b>64 kept</b>. Price and discounts gave the biggest gain.</div>
+<table><thead><tr><th>Group</th><th>Question it answers</th><th>Example features</th><th>Kept?</th></tr></thead><tbody>
+<tr><td><b>Past sales</b></td><td>How much did it sell before?</td><td>sales 14, 21 … 56 and 364 days ago; 7–182-day averages</td><td class="yes">yes</td></tr>
+<tr><td><b>Calendar</b></td><td>What kind of day is it?</td><td>weekday, day of year, holiday, days to next holiday</td><td class="yes">yes</td></tr>
+<tr><td><b>Price &amp; discounts</b></td><td>Is it cheaper today?</td><td>price vs recent average, each discount type</td><td class="yes">yes</td></tr>
+<tr><td><b>Past stock &amp; orders</b></td><td>In stock / how busy, 14 days ago?</td><td>availability, total orders</td><td class="yes">yes</td></tr>
+<tr><td><b>Price-based estimate</b></td><td>Past sales at today's price?</td><td>sales 14–27 days ago × old price / today's price</td><td class="yes">yes</td></tr>
+<tr><td><b>Typical-day averages</b></td><td>Usual sales on this weekday?</td><td>same-weekday average, past data only</td><td class="yes">yes</td></tr>
+<tr><td><b>Competing products</b></td><td>Were similar products sold out?</td><td>category stock-out share, 14 days ago</td><td class="yes">yes</td></tr>
+<tr class="muted"><td>Product family, smoothed level, price vs category</td><td></td><td>tested</td><td class="no">no</td></tr></tbody></table>
+<div class="two"><div>
+<table><thead><tr><th>Adding groups (fixed LightGBM)</th><th class="n">Val. WAPE</th></tr></thead><tbody>
+<tr class="muted"><td>Simple rule: same weekday, 4 weeks</td><td class="n">0.308</td></tr>
+<tr><td>Past sales only</td><td class="n">0.328</td></tr>
+<tr><td>+ calendar</td><td class="n">0.298</td></tr>
+<tr class="hl"><td>+ price &amp; discounts</td><td class="n"><b>0.219</b></td></tr>
+<tr><td>+ Kaggle winners' ideas (final)</td><td class="n"><b>0.216</b></td></tr>
+<tr class="muted"><td>leaky typical-day average instead</td><td class="n">0.229</td></tr></tbody></table>
+</div>
+<div><ul>
+<li><b>Past sales alone lose</b> to a simple rule: no weekday, no calendar.</li>
+<li><b>Discounts drive demand:</b> 20–30% off ≈ 3× sales, &gt; 30% ≈ 4.7×.</li>
+<li><b>Price-based example:</b> sold 100 at 2 €, today 1.5 € → 100 × 2 / 1.5 ≈ <b>133</b>.</li>
+<li><b>Leakage check:</b> notebook RS-03 recomputes features by hand: all end at <i>t − 14</i>.</li>
+</ul></div></div>
+<h3 class="pb">Feature experiments (validation folds, fixed LightGBM)</h3>
+<figure id="f-ablation"><img style="max-height:85mm" src="../figures/visual_report/04a_4_ablation.png"><figcaption>Adding feature groups one at a time: price &amp; discounts give the largest drop; the final set beats both simple rules clearly.</figcaption></figure>
+<div class="two">
+<figure id="f-lags"><img src="../figures/visual_report/04a_7_lag_sweep.png"><figcaption>Which past days to use. All lag sets lie within 0.002: the simplest, 8 weekly lags (14–56 and 364 days), was kept.</figcaption></figure>
+<figure id="f-history"><img src="../figures/visual_report/04a_8_training_data.png"><figcaption>How much history to train on: 1 year is clearly worse; 2 years (730 days) was kept.</figcaption></figure></div>
+
+
+<!-- ============================================ 4 -->
+<h2 class="pb">4. The eight models</h2>
+<div class="key">All eight are <b>tree-based</b>, use the <b>same 64 features, rows, folds and scoring</b>, are tuned on validation only and tested <b>once</b>.</div>
+<table><thead><tr><th>Model</th><th>Family</th><th>How it works, in one line</th><th>Chosen setting</th><th class="n">Test WAPE</th></tr></thead><tbody>
+<tr><td>Decision Tree</td><td>single tree</td><td>yes/no questions; forecast = average of the leaf</td><td>leaf ≥ 200 rows, pruning α 0.0406, 932 leaves</td><td class="n">0.231</td></tr>
+<tr><td>Random Forest</td><td>bagging</td><td>250 deep trees on random rows and features, averaged</td><td>leaf 10, 30% rows, 33% features</td><td class="n">0.205</td></tr>
+<tr><td>AdaBoost</td><td>adaptive boosting</td><td>re-weights badly predicted rows; weighted median of trees</td><td>60 trees of depth 9</td><td class="n">0.226</td></tr>
+<tr><td>Gradient Boosting</td><td>classic boosting</td><td>each tree fits the remaining error</td><td>depth 7, Huber loss, 400 trees</td><td class="n">0.204</td></tr>
+<tr><td>XGBoost</td><td>regularised boosting</td><td>uses gradient and curvature; penalty on leaf values (GPU)</td><td>depth 6, Tweedie 1.5, 2,390 rounds</td><td class="n">0.210</td></tr>
+<tr class="hl"><td><b>LightGBM</b></td><td>histogram, leaf-wise</td><td>binned features; always splits the best leaf first</td><td>63 leaves, Tweedie 1.2, 1,014 rounds</td><td class="n"><b>0.1996</b></td></tr>
+<tr><td>CatBoost</td><td>ordered boosting</td><td>symmetric trees; same question across a whole level</td><td>depth 8, Tweedie 1.2, 1,400 rounds</td><td class="n">0.210</td></tr>
+<tr><td>HistGB (extra)</td><td>histogram boosting</td><td>LightGBM-style algorithm inside scikit-learn</td><td>255 leaves, squared error, 275 rounds</td><td class="n">0.209</td></tr></tbody></table>
+<div class="two"><div>
+<table><thead><tr><th></th><th>Bagging</th><th>Boosting</th></tr></thead><tbody>
+<tr><td>Trees built</td><td>independently</td><td>one after another</td></tr>
+<tr><td>Each new tree</td><td>random sample</td><td>fixes previous errors</td></tr>
+<tr><td>Combined by</td><td>average</td><td>sum (or weighted median)</td></tr>
+<tr><td>Reduces mainly</td><td>variance</td><td>bias</td></tr></tbody></table>
+</div><div>
+<ul>
+<li><b>Tuning:</b> each setting trained on both folds' 730 days, scored on their 140 validation days; lowest mean WAPE wins.</li>
+<li><b>Number of trees</b> read off the validation curve.</li>
+<li><b>Tweedie loss</b> (XGBoost, LightGBM, CatBoost): made for non-negative, long-tailed targets; forecasts never negative.</li>
+<li>Slow models (AdaBoost, sklearn GB, CatBoost) used fixed row samples (seed 0).</li>
+</ul></div></div>
+<figure id="f-spread"><img src="../figures/visual_report/05_12_tuning_spread.png" style="max-width:88%"><figcaption>Every setting tried per model (large dot = chosen). LightGBM's settings all lie within 0.003 of each other; others have settings that fail badly.</figcaption></figure>
+
+<!-- ============================================ 5 -->
+<h2 class="pb">5. Decision Tree: depth and pruning</h2>
+<div class="key">A deeper tree memorises the training days. Best: <b>no fixed depth</b>, but at least <b>200 rows per leaf</b> plus <b>cost-complexity pruning</b>: 4× fewer leaves for the same accuracy.</div>
+<div class="two">
+<figure id="f-depth"><img src="../figures/visual_report/05_tree_depth_overfitting.png"><figcaption>Training error keeps falling with depth; validation error is lowest at depth 10, then rises. The unlimited tree: near-zero training error, validation 0.366.</figcaption></figure>
+<figure id="f-leaf"><img src="../figures/visual_report/05_tree_leaf_size.png"><figcaption>Minimum rows per leaf. Without a depth limit, small leaves over-fit; at 100–200 rows the unlimited tree beats every fixed depth.</figcaption></figure></div>
+<table><thead><tr><th>Setting</th><th class="n">Training WAPE</th><th class="n">Validation WAPE</th><th class="n">Leaves</th></tr></thead><tbody>
+<tr><td>max_depth 4</td><td class="n">0.353</td><td class="n">0.372</td><td class="n">16</td></tr>
+<tr><td>max_depth 10 (best fixed depth)</td><td class="n">0.225</td><td class="n">0.263</td><td class="n">727</td></tr>
+<tr class="muted"><td>no limit, leaf 1 (fully grown)</td><td class="n">≈ 0.00</td><td class="n">0.366</td><td class="n"></td></tr>
+<tr class="hl"><td>no limit, leaf ≥ 200, pruning α 0.0406 (<b>chosen</b>)</td><td class="n">0.230</td><td class="n"><b>0.2558</b></td><td class="n"><b>932</b></td></tr></tbody></table>
+<ul>
+<li><b>Pre-pruning</b> (max_depth, min_samples_leaf) stops growth early; <b>post-pruning</b> (ccp_alpha) grows the tree, then cuts branches that reduce error by less than α per leaf.</li>
+<li><b>Choice rule:</b> among settings within 0.002 of the best (noise), take the <b>fewest leaves</b>: 932 vs 3,807 for the best unpruned tree.</li>
+<li>A minimum leaf size lets the tree grow deep where data is plentiful and stop where it is thin, which beats one fixed depth (0.2547 vs 0.2630).</li></ul>
+
+<!-- ============================================ 6 -->
+<h2 class="pb">6. Benchmark results</h2>
+<div class="key"><b>LightGBM is best</b> on validation and test. The top six are within <b>0.011</b>: with identical features, the features matter more than the algorithm.</div>
+<table><thead><tr><th>Rank</th><th>Model</th><th class="n">Val. mean</th><th class="n">TEST WAPE</th><th class="n">Bias</th><th class="n">Test with PCA</th><th class="n">Train s</th></tr></thead><tbody>
+<tr class="hl"><td>1</td><td><b>LightGBM</b></td><td class="n">0.2153</td><td class="n"><b>0.1996</b></td><td class="n">−2.8%</td><td class="n">0.2239</td><td class="n">208</td></tr>
+<tr><td>2</td><td>Gradient Boosting</td><td class="n">0.2475</td><td class="n">0.2037</td><td class="n">−1.3%</td><td class="n">0.2308</td><td class="n">5,047</td></tr>
+<tr><td>3</td><td>Random Forest</td><td class="n">0.2308</td><td class="n">0.2052</td><td class="n">+0.4%</td><td class="n">0.2387</td><td class="n">2,484</td></tr>
+<tr><td>4</td><td>HistGB (extra)</td><td class="n">0.2230</td><td class="n">0.2088</td><td class="n">−0.6%</td><td class="n">0.2276</td><td class="n">132</td></tr>
+<tr><td>5</td><td>XGBoost</td><td class="n">0.2190</td><td class="n">0.2095</td><td class="n">−0.9%</td><td class="n">0.2329</td><td class="n">73 (GPU)</td></tr>
+<tr><td>6</td><td>CatBoost</td><td class="n">0.2274</td><td class="n">0.2104</td><td class="n">−2.8%</td><td class="n">0.2286</td><td class="n">1,107</td></tr>
+<tr><td>7</td><td>AdaBoost</td><td class="n">0.2539</td><td class="n">0.2257</td><td class="n">−1.7%</td><td class="n">0.2544</td><td class="n">1,338</td></tr>
+<tr><td>8</td><td>Decision Tree</td><td class="n">0.2558</td><td class="n">0.2309</td><td class="n">−1.8%</td><td class="n">0.2627</td><td class="n">289</td></tr>
+<tr class="muted"><td>–</td><td>Simple rule: same weekday, 4 weeks</td><td class="n">0.3080</td><td class="n">0.2910</td><td class="n">−2.0%</td><td></td><td></td></tr></tbody></table>
+<div class="two">
+<figure id="f-bench"><img src="../figures/visual_report/14_benchmark_test_wape.png"><figcaption>Test WAPE of every model, with the simple rules for reference.</figcaption></figure>
+<figure id="f-valtest"><img src="../figures/analysis/V1_validation_vs_test.png"><figcaption>Validation vs test WAPE. Every test score is lower; the ranking is mostly kept.</figcaption></figure></div>
+<div class="two"><div>
+<ul>
+<li><b>Ensembles beat one tree</b> (0.231 → 0.200–0.226).</li>
+<li><b>Test lower than validation</b> for all: newer training data and easier months (the simple rule also improves, 0.308 → 0.291).</li>
+<li><b>sklearn GB jumps 7th → 2nd:</b> tuned on 100k rows, final model on 500k.</li>
+<li><b>Accuracy per second:</b> histogram boosters (LightGBM, XGBoost, HistGB) are both fast and accurate.</li></ul>
+</div><div>
+<table><thead><tr><th>Is 0.20 good? Same forecasts, added up</th><th class="n">Error</th></tr></thead><tbody>
+<tr><td>one product, one warehouse, one day</td><td class="n">20%</td></tr>
+<tr><td>one warehouse, one day</td><td class="n">5.6%</td></tr>
+<tr><td>one warehouse, one week</td><td class="n">2–6%</td></tr></tbody></table>
+<p class="small">Errors of single products cancel out in totals. Not comparable to the Kaggle leaderboard (recent sales allowed there, different metric).</p>
+</div></div>
+
+<!-- ============================================ 7 -->
+<h2 class="pb">7. PCA</h2>
+<div class="key">PCA compressed 57 numeric features into <b>28 components (95% variance)</b>. It made <b>every model worse</b>, at every amount of variance kept.</div>
+<p><b>Pipeline (training rows only):</b> fill gaps with medians → standardise → PCA → train on components + category columns. Tested twice: LightGBM at 4 variance levels, and a <b>PCA twin of every model</b> tuned and tested like the original.</p>
+<div class="two"><div>
+<table><thead><tr><th>LightGBM input</th><th class="n">Components</th><th class="n">Val. WAPE</th></tr></thead><tbody>
+<tr class="hl"><td>original features</td><td class="n">—</td><td class="n"><b>0.2153</b></td></tr>
+<tr><td>PCA 99%</td><td class="n">37</td><td class="n">0.2329</td></tr>
+<tr><td>PCA 95%</td><td class="n">28</td><td class="n">0.2423</td></tr>
+<tr><td>PCA 90%</td><td class="n">24</td><td class="n">0.2469</td></tr>
+<tr><td>PCA 80%</td><td class="n">18</td><td class="n">0.2470</td></tr></tbody></table>
+</div><div>
+<table><thead><tr><th>Test WAPE</th><th class="n">No PCA</th><th class="n">PCA</th><th class="n">Change</th></tr></thead><tbody>
+<tr><td>Decision Tree</td><td class="n">0.2309</td><td class="n">0.2627</td><td class="n">+0.032</td></tr>
+<tr><td>Random Forest</td><td class="n">0.2052</td><td class="n">0.2387</td><td class="n">+0.034</td></tr>
+<tr><td>AdaBoost</td><td class="n">0.2257</td><td class="n">0.2544</td><td class="n">+0.029</td></tr>
+<tr><td>Gradient Boosting</td><td class="n">0.2037</td><td class="n">0.2308</td><td class="n">+0.027</td></tr>
+<tr><td>XGBoost</td><td class="n">0.2095</td><td class="n">0.2329</td><td class="n">+0.023</td></tr>
+<tr><td>LightGBM</td><td class="n">0.1996</td><td class="n">0.2239</td><td class="n">+0.024</td></tr>
+<tr><td>CatBoost</td><td class="n">0.2104</td><td class="n">0.2286</td><td class="n">+0.018</td></tr>
+<tr><td>HistGB</td><td class="n">0.2088</td><td class="n">0.2276</td><td class="n">+0.019</td></tr></tbody></table>
+</div></div>
+<div class="two">
+<figure id="f-variance"><img src="../figures/visual_report/13_explained_variance.png"><figcaption>Variance per component and cumulative variance. PC1 (30%) is the sales level, PC2 the season, PC3 promotions.</figcaption></figure>
+<figure id="f-pcaall"><img src="../figures/visual_report/14_pca_every_model.png"><figcaption>Test WAPE with and without PCA. <b>No model improved.</b></figcaption></figure></div>
+<div class="box"><b>Why PCA hurts here.</b> (1) Trees split on single columns; after PCA “discount &gt; 20%” is spread over many mixed components. (2) PCA keeps <b>variance</b>, not what <b>predicts sales</b>; small but useful signals (promotion, days to holiday) are dropped first. (3) The best feature, the price-based estimate, is mixed away. (4) With 2.2 M rows and 57 features there is no dimensionality problem to solve. <b>Only gain:</b> faster training for some models (XGBoost 73 → 28 s).</div>
+
+<!-- ============================================ 8 -->
+<h2 class="pb">8. Stocking cost (NSC)</h2>
+<div class="key">NSC scores the <b>stocking decision</b>, not the forecast. <b>LightGBM is cheapest</b>, and stocking a little above the forecast cuts the cost by up to <b>47%</b>.</div>
+<div class="formula">NSC = Σ [ c<sub>under</sub> · max(y − q, 0) + c<sub>over</sub> · max(q − y, 0) ] &nbsp;/&nbsp; Σ y &nbsp;&nbsp;&nbsp;&nbsp; best service level = c<sub>under</sub> / (c<sub>under</sub> + c<sub>over</sub>)</div>
+<ul>
+<li>The brief gives <b>no costs</b>, so we report 4 cost ratios c<sub>under</sub> : c<sub>over</sub> = 1:1, 2:1, 4:1, 9:1 (service levels 50 / 67 / 80 / 90%). With 1:1 and q = ŷ, <b>NSC = WAPE</b> (this checks the calculation).</li>
+<li><b>Two rules:</b> q = ŷ (required by the brief), and q = m × ŷ with the margin <i>m</i> (0.70–2.00) <b>chosen on validation</b>, applied to the test once.</li></ul>
+<div class="two"><div>
+<table><thead><tr><th>Test NSC with margin</th><th class="n">1:1</th><th class="n">2:1</th><th class="n">4:1</th><th class="n">9:1</th></tr></thead><tbody>
+<tr class="hl"><td>LightGBM</td><td class="n"><b>0.200</b></td><td class="n"><b>0.289</b></td><td class="n"><b>0.406</b></td><td class="n">0.593</td></tr>
+<tr><td>HistGB</td><td class="n">0.209</td><td class="n">0.299</td><td class="n">0.412</td><td class="n"><b>0.587</b></td></tr>
+<tr><td>XGBoost</td><td class="n">0.210</td><td class="n">0.301</td><td class="n">0.420</td><td class="n">0.604</td></tr>
+<tr><td>Random Forest</td><td class="n">0.204</td><td class="n">0.296</td><td class="n">0.423</td><td class="n">0.628</td></tr>
+<tr><td>CatBoost</td><td class="n">0.210</td><td class="n">0.304</td><td class="n">0.426</td><td class="n">0.626</td></tr>
+<tr><td>Gradient Boosting</td><td class="n">0.204</td><td class="n">0.301</td><td class="n">0.435</td><td class="n">0.657</td></tr>
+<tr><td>AdaBoost</td><td class="n">0.226</td><td class="n">0.329</td><td class="n">0.471</td><td class="n">0.697</td></tr>
+<tr><td>Decision Tree</td><td class="n">0.231</td><td class="n">0.339</td><td class="n">0.488</td><td class="n">0.731</td></tr>
+<tr class="muted"><td>Simple rule</td><td class="n">0.287</td><td class="n">0.443</td><td class="n">0.689</td><td class="n">1.146</td></tr></tbody></table>
+</div><div>
+<table><thead><tr><th>LightGBM</th><th class="n">Margin</th><th class="n">Saving</th><th class="n">Demand in stock</th></tr></thead><tbody>
+<tr><td>1:1</td><td class="n">0.99</td><td class="n">0%</td><td class="n">88%</td></tr>
+<tr><td>2:1</td><td class="n">1.09</td><td class="n">8%</td><td class="n">92%</td></tr>
+<tr><td>4:1</td><td class="n">1.20</td><td class="n">25%</td><td class="n">95%</td></tr>
+<tr><td>9:1</td><td class="n">1.35</td><td class="n">47%</td><td class="n">97%</td></tr></tbody></table>
+<ul class="small">
+<li>Margins rise with the cost ratio, as newsvendor theory predicts.</li>
+<li>With q = ŷ, Random Forest wins at 2:1+ only because it leans high (+0.4% bias); with margins, LightGBM wins.</li>
+<li>Every PCA version costs more, at every ratio.</li></ul>
+</div></div>
+<figure id="f-nscmodel"><img src="../figures/nsc/nsc_test_by_model.png" style="max-width:88%"><figcaption>Test NSC per model and cost ratio. Light: stock exactly the forecast. Dark: with the margin chosen on validation.</figcaption></figure>
+
+<!-- ============================================ 9 -->
+<h2 class="pb">9. Analysis A: feature analysis and ablation</h2>
+<div class="key">Every model leans most on the <b>price-based estimate</b>; the weaker the model, the more it depends on that single feature.</div>
+<table><thead><tr><th>Experiment (validation, fixed LightGBM)</th><th>Result</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Add groups one at a time</td><td>price &amp; discounts: <b>−0.078</b>, the largest gain; calendar cuts holiday error 0.515 → 0.370</td><td>kept</td></tr>
+<tr><td>Kaggle winners' ideas</td><td>price-based estimate and past-only averages help; leaky averages <b>hurt (+0.011)</b></td><td>3 of 4 kept</td></tr>
+<tr><td>Which past days</td><td>daily lags only 0.0008 better for 6× more columns</td><td>8 weekly lags</td></tr>
+<tr><td>How much history</td><td>1 year 0.2225 vs 2 years 0.2159</td><td>2 years</td></tr>
+<tr><td>Built-in “gain importance”</td><td>rated the smoothed-level features high, yet they made WAPE worse</td><td>decide by validation</td></tr></tbody></table>
+<div class="two"><div>
+<ul>
+<li><b>Top feature for every model:</b> the price-based estimate. Shuffling it raises WAPE by <b>0.93</b> (AdaBoost), 0.81 (Decision Tree) … down to 0.39 (CatBoost); for LightGBM + PCA only 0.06.</li>
+<li><b>Strong boosters spread their reliance</b> over typical-day averages, lags and promotions, which is part of why they are more accurate.</li>
+<li><b>With PCA the price-based estimate is gone</b> as a single column; models fall back on lags.</li>
+<li><b>SHAP for LightGBM agrees:</b> price_est 0.47, then price_est_dow and the typical-day average (0.16 each). Higher past sales and deeper discounts push the forecast up; a volatile history pushes it down.</li></ul>
+</div>
+</div>
+<figure id="f-perm"><img style="max-height:105mm" src="../figures/visual_report/04b_permutation_importance.png"><figcaption>WAPE increase when one feature group is shuffled, for every model with and without PCA (darker = more reliance).</figcaption></figure>
+
+
+<!-- ============================================ 10 -->
+<h2 class="pb">10. Analysis B: data and prediction visualisation</h2>
+<div class="key">All eight models track actual sales across <b>four orders of magnitude</b>, are right on average <b>within ~5%</b>, and weekly warehouse totals are off by only <b>2–6%</b>.</div>
+<figure id="f-hexbin"><img src="../figures/analysis/B1_pred_vs_actual.png" style="max-height:80mm"><figcaption>Forecast vs actual for all 475,931 test product-days (log scales, darker = more rows). On the dashed line = perfect forecast.</figcaption></figure>
+<ul>
+<li><b>Decision Tree and AdaBoost show horizontal bands:</b> one value per leaf, so many products get exactly the same forecast. Averaging hundreds of trees smooths this away.</li>
+<li><b>Widest spread at the low end:</b> small products are noisy and pulled toward typical values.</li>
+<li><b>Calibration:</b> in 20 forecast bins, the average actual is within 5% of the average forecast for almost every model and bin. LightGBM is slightly low (−2.8%), Random Forest slightly high.</li></ul>
+<figure id="f-weekly"><img src="../figures/analysis/B4_weekly_by_warehouse.png" style="max-height:80mm"><figcaption>Weekly units per warehouse, actual vs LightGBM: within 2.3% (Budapest) to 6.2% (Brno). Visible misses: Easter and a sales rise in May.</figcaption></figure>
+<h3 class="pb">Single products, totals and calibration</h3>
+<figure id="f-examples"><img style="max-height:95mm" src="../figures/visual_report/14_test_examples.png"><figcaption>Single products in the test window, actual vs forecast: regular sellers are tracked closely; the largest misses are sudden spikes and drops.</figcaption></figure>
+<figure id="f-total"><img style="max-height:78mm" src="../figures/visual_report/14_test_total_actual_vs_forecast.png"><figcaption>Total daily sales in the test window, actual vs LightGBM: the weekly rhythm is followed closely; it falls short around Easter and on May peaks.</figcaption></figure>
+<div class="two">
+<figure id="f-calib"><img src="../figures/analysis/B2_calibration.png"><figcaption>Calibration: 20 forecast bins per model. On the dashed line a model is right on average; all models stay within about 5%.</figcaption></figure>
+<figure id="f-errdist"><img src="../figures/analysis/B3_error_distribution.png"><figcaption>Relative error per product-day, four models (0 = perfect). On a typical day the forecast is off by about 19–22%; LightGBM has the narrowest curve.</figcaption></figure></div>
+
+<!-- ============================================ 11 -->
+<h2 class="pb">11. Analysis E: error analysis</h2>
+<div class="key">The extra error comes from <b>holidays (Easter worst)</b>, <b>very small products</b> and <b>products back after a long gap</b>. LightGBM is best in every difficult segment.</div>
+<table><thead><tr><th>Test segment</th><th class="n">Rows</th><th class="n">DT</th><th class="n">RF</th><th class="n">Ada</th><th class="n">GB</th><th class="n">XGB</th><th class="n">LGB</th><th class="n">Cat</th><th class="n">HistGB</th></tr></thead><tbody>
+<tr class="muted"><td>all days</td><td class="n">475,931</td><td class="n">0.231</td><td class="n">0.205</td><td class="n">0.226</td><td class="n">0.204</td><td class="n">0.210</td><td class="n"><b>0.200</b></td><td class="n">0.210</td><td class="n">0.209</td></tr>
+<tr><td>holiday days</td><td class="n">21,828</td><td class="n">0.364</td><td class="n">0.331</td><td class="n">0.368</td><td class="n">0.310</td><td class="n">0.284</td><td class="n"><b>0.271</b></td><td class="n">0.299</td><td class="n">0.309</td></tr>
+<tr><td>promotion day (types 0–5)</td><td class="n">50,078</td><td class="n">0.303</td><td class="n">0.263</td><td class="n">0.285</td><td class="n">0.251</td><td class="n">0.253</td><td class="n"><b>0.232</b></td><td class="n">0.252</td><td class="n">0.241</td></tr>
+<tr><td>back after a gap of 14+ days</td><td class="n">755</td><td class="n">0.769</td><td class="n">0.635</td><td class="n">0.698</td><td class="n">0.657</td><td class="n">1.045</td><td class="n"><b>0.616</b></td><td class="n">0.692</td><td class="n">0.619</td></tr>
+<tr><td>new product (&lt; 56 days history)</td><td class="n">664</td><td class="n">0.376</td><td class="n">0.354</td><td class="n">0.362</td><td class="n">0.329</td><td class="n">0.596</td><td class="n"><b>0.325</b></td><td class="n">0.335</td><td class="n">0.330</td></tr></tbody></table>
+<figure id="f-dailyerr"><img style="max-height:80mm" src="../figures/analysis/E4_daily_wape.png"><figcaption>Daily test WAPE; shaded = public holidays. Easter (28 Mar – 1 Apr) is the worst period for every model.</figcaption></figure>
+<table><thead><tr><th>Breakdown</th><th>Observation (LightGBM unless stated)</th></tr></thead><tbody>
+<tr><td><b>Product size</b></td><td>under 10/day: 0.44–0.58 (all models) but only <b>0.2%</b> of units; over 200/day: 0.16–0.19, <b>58%</b> of units. Small products are over-forecast, big ones under-forecast.</td></tr>
+<tr><td><b>Warehouse</b></td><td>Prague easiest (0.18–0.19); Frankfurt (0.25) and Munich (0.24) hardest; same order for every model</td></tr>
+<tr><td><b>Category</b></td><td>Bakery 0.16 · Fruit &amp; veg 0.22 · Meat &amp; fish 0.25</td></tr>
+<tr><td><b>Weekday</b></td><td>flat (0.196–0.206): the weekly pattern is learned well</td></tr>
+<tr><td><b>Concentration</b></td><td>top 10% of series cause 48% of the error but sell 55% of units: no small group of “broken” products</td></tr>
+<tr><td><b>Same mistakes?</b></td><td>errors correlate 0.63–0.95 in two families (sklearn trees vs histogram boosters); averaging models would help only a little</td></tr></tbody></table>
+<figure id="f-wh"><img style="max-height:62mm" src="../figures/analysis/E2_warehouse.png"><figcaption>Test WAPE by warehouse: Prague easiest, Frankfurt and Munich hardest, in the same order for every model.</figcaption></figure>
+<figure id="f-size"><img style="max-height:50mm" src="../figures/analysis/E1_size.png"><figcaption>Test WAPE by product size: error falls steadily as volume grows, for every model.</figcaption></figure>
+<div class="two">
+<figure id="f-cat"><img src="../figures/analysis/E3_category.png"><figcaption>Test WAPE by category: Bakery easiest, Meat &amp; fish hardest; LightGBM best in all three.</figcaption></figure>
+<figure id="f-corr"><img src="../figures/analysis/E7_error_correlation.png"><figcaption>Correlation of forecast errors between models: two families, and every pair shares most of its mistakes.</figcaption></figure></div>
+
+<h2 class="pb">12. The interactive app (UI)</h2>
+<div class="key">A Streamlit app runs the <b>saved final LightGBM model</b> of the pipeline and the saved forecasts of all eight models. Code: <a href="https://github.com/riteshdasari/MLProject_TeamGlitchForce">github.com/riteshdasari/MLProject_TeamGlitchForce</a> → <code>app/</code>; run with <code>streamlit run app/app.py</code>.</div>
+<table><thead><tr><th>Page</th><th>What it shows</th></tr></thead><tbody>
+<tr><td>Stock planner</td><td>forecast made 14 days earlier, recommended stock <i>q</i> = margin × ŷ, actual sales, cost of the decision</td></tr>
+<tr><td>Compare models · Where errors happen · Cost what-if</td><td>benchmark, error analysis E and the NSC trade-off, all interactive</td></tr>
+<tr class="hl"><td>Live forecast</td><td>any product, any day up to 31 Dec 2024; change price, discount or holiday and the saved model predicts again on the spot</td></tr>
+<tr><td>Pipeline &amp; models</td><td>notebooks → app, check of the saved final LightGBM against RS-10</td></tr></tbody></table>
+<table><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Is the app the same model as the report?</td><td>yes: rebuilding the 64 inputs in the app reproduces all <b>475,931</b> saved test forecasts (correlation 0.99999998)</td></tr>
+<tr><td>Days 3–16 June 2024?</td><td>real 14-days-ahead forecasts (sales to 2 June, Rohlik's planned prices)</td></tr>
+<tr><td>Later days (e.g. Christmas 2024)?</td><td>sales 14 days before do not exist. <b>Direct</b> (default): one LightGBM per distance (28, 56, 91, 212 days) using only real sales old enough to exist. <b>Recursive</b>: day by day, own forecasts fill the gap. <b>Average</b> of both.</td></tr>
+<tr><td>Does this change the test score?</td><td>no: in the test window every day uses real sales from 14 days earlier (they exist); only dates after 2 June lack them</td></tr></tbody></table>
+<figure id="f-app-backtest"><img style="max-height:70mm" src="../figures/app/backtest_by_horizon.png"><figcaption>Backtest: pretend the data ended on 14 Jan 2024 and forecast the whole test window without its sales. Overall WAPE: <b>direct 0.227</b>, average 0.232, recursive 0.273 (best case with real 14-day-old sales: 0.178). Direct wins at every distance, so it is the app's default.</figcaption></figure>

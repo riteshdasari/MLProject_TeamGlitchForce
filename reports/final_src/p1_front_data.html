@@ -1,0 +1,260 @@
+<div class="cover">
+  <div class="kicker">Machine Learning Project · Detailed Report</div>
+  <h1>How Many Should We Stock?<br><span class="h1sub">Forecasting daily demand and stocking decisions for an online grocer (Rohlik)</span></h1>
+  <div class="sub">The problem, the data and its preparation, eight tree-based models with and without PCA, the stocking-cost decision metric, and three additional analyses (feature ablation, visualisation and error analysis).</div>
+  <table class="team">
+    <tbody>
+    <tr><th>Team name</th><td colspan="2"><b>Glitch Force</b></td></tr>
+    <tr><th>Members</th><th>Name</th><th>Roll number</th></tr>
+    <tr><td></td><td>Ritesh Dasari</td><td>IMT2024080</td></tr>
+    <tr><td></td><td>Yatharth Soni</td><td>IMT2024076</td></tr>
+    <tr><td></td><td>Namish Singla</td><td>IMT2024089</td></tr>
+    <tr><td></td><td>Dev Vora</td><td>IMT2024087</td></tr>
+    <tr><td></td><td>Manvith</td><td>BT2024261</td></tr>
+    <tr><th>Code &amp; app</th><td colspan="2"><a href="https://github.com/riteshdasari/MLProject_TeamGlitchForce">github.com/riteshdasari/MLProject_TeamGlitchForce</a></td></tr>
+    <tr><th>Date</th><td colspan="2">30 November 2026</td></tr>
+    </tbody>
+  </table>
+  <div class="meta">All numbers come from the completed runs of our Kaggle notebooks (RS-01 to RS-15, listed after the contents) and from calculations on the forecasts those notebooks saved.</div>
+</div>
+
+<h2 class="nonum">Executive summary</h2>
+<div class="key">We forecast how many units of each product Rohlik will sell per warehouse and day, 14 days ahead. The best of eight tree models, <b>LightGBM</b>, is off by <b>20% of units sold</b> (WAPE 0.1996), <b>31% better</b> than the best simple rule.</div>
+<p><b>Problem.</b> Rohlik, an online grocer, must decide every day how many units of each product to stock in each of its 7 warehouses. The decision for day <i>t</i> is made 14 days earlier, so the forecast may only use information known at the end of day <i>t − 14</i>. We forecast units sold (a <b>regression</b> problem), then turn the forecast into a stock quantity.</p>
+<p><b>Data.</b> The official Kaggle files of the <i>Rohlik Sales Forecasting Challenge v2</i>: 4.0 million product-days from August 2020 to June 2024. The last 140 days (475,931 product-days) are the test window, used only once.</p>
+<p><b>Method.</b> 142 leakage-safe candidate features, 64 kept after controlled experiments on two validation periods. Eight tree-based models trained with identical features, rows and scoring: Decision Tree, Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost and (extra) HistGradientBoosting, each also with PCA.</p>
+<table><thead><tr><th>Key result</th><th>Value</th></tr></thead><tbody>
+<tr class="hl"><td>Best model</td><td>LightGBM, test WAPE <b>0.1996</b> (about 80% forecast accuracy per product-day)</td></tr>
+<tr><td>Best simple rule (same weekday, last 4 weeks)</td><td>test WAPE 0.2910</td></tr>
+<tr><td>Range of the 8 models</td><td>0.1996 (LightGBM) to 0.2309 (Decision Tree); the top six within 0.011</td></tr>
+<tr><td>PCA</td><td>made <b>every</b> model worse (+0.018 to +0.034)</td></tr>
+<tr><td>Error of totals</td><td>per warehouse per week only 2–6%</td></tr>
+<tr><td>Stocking cost (NSC)</td><td>LightGBM cheapest at 1:1, 2:1 and 4:1; stocking slightly above the forecast cuts the cost by 8–47%</td></tr>
+<tr><td>Where the error comes from</td><td>holidays (Easter worst), promotions, small products, products back after long gaps</td></tr></tbody></table>
+
+<h2 class="nonum">How this report is organised</h2>
+<table><thead><tr><th>Evaluation item</th><th>Where it is answered</th></tr></thead><tbody>
+<tr><td><b>1. EDA &amp; preprocessing</b>: dataset, features and target, cleaning, missing values, preparation</td><td>Part I, Sections 1–9</td></tr>
+<tr><td><b>2. Model benchmarking</b>: Decision Tree, Random Forest, all boosting types, PCA, comparison</td><td>Part II, Sections 10–22</td></tr>
+<tr><td>Decision metric of the brief (NSC)</td><td>Part III, Section 23</td></tr>
+<tr><td><b>3. Additional analysis</b>: A Feature analysis &amp; ablation, B Visualisation, E Error analysis</td><td>Part IV, Sections 24–26</td></tr>
+</tbody></table>
+<div class="box"><b>How to read it.</b> Each section starts with a <b>blue one-line takeaway</b>; read only those for a quick overview. Highlighted table rows mark the chosen setting or the best model. Grey small print is supporting detail. <b>WAPE</b> is the main error measure: 0.20 means the forecast is off by 20% of the units sold, so lower is better.</div>
+
+<div class="toc"><h3>Contents</h3><ol class="toclist">
+<li class="part">Before Part I</li>
+<li>Notebooks, scripts and files</li>
+<li class="part">Part I · Problem, data, preparation</li>
+<li>1. Problem statement</li><li>2. The dataset</li><li>3. Exploratory data analysis</li><li>4. Which columns may be used</li><li>5. Data cleaning</li><li>6. Daily grid and missing values</li><li>7. Train, validation and test split</li><li>8. Feature engineering</li><li>9. Feature selection</li>
+<li class="part">Part II · Models and benchmarking</li>
+<li>10. Common training setup</li><li>11. Evaluation metrics</li><li>12. Background: trees, bagging, boosting</li><li>13. Decision Tree</li><li>14. Random Forest</li><li>15. AdaBoost</li><li>16. Gradient Boosting</li><li>17. XGBoost</li><li>18. LightGBM</li><li>19. CatBoost</li><li>20. HistGradientBoosting (extra)</li><li>21. PCA</li><li>22. Benchmark results</li>
+<li class="part">Part III · Stocking decision</li>
+<li>23. Normalised Stocking Cost</li>
+<li class="part">Part IV · Additional analysis</li>
+<li>24. A: Feature analysis &amp; ablation</li><li>25. B: Data &amp; prediction visualisation</li><li>26. E: Error analysis</li>
+<li class="part">Part V · Interactive app</li>
+<li>27. The interactive app</li>
+<li class="part">End</li>
+<li>List of figures</li></ol></div>
+
+<h2 class="nonum">Notebooks, scripts and files</h2>
+<div class="key">The work is split into <b>15 Kaggle notebooks (RS-01 to RS-15)</b> plus a few local scripts and the app; the last column shows where each one's results appear in this report.</div>
+<p>Every number in this report can be traced to one of these. Kaggle notebooks ran on Kaggle; the local scripts only read files the notebooks saved and never retrain a model.</p>
+<table class="detail"><thead><tr><th>Step</th><th>Name</th><th>What it does</th><th>Main outputs</th><th>Report</th></tr></thead><tbody>
+<tr><td>RS-01</td><td>Data construction</td><td>loads the files, cleaning, daily grid, column audit tests, EDA</td><td>grid parquet, EDA tables</td><td>§2–6</td></tr>
+<tr><td>RS-02</td><td>Hold-out split</td><td>test window and the two validation folds</td><td>split definitions</td><td>§7</td></tr>
+<tr><td>RS-03</td><td>Feature engineering</td><td>142 candidate features, leakage self-check</td><td>features parquet</td><td>§8</td></tr>
+<tr><td>RS-04a</td><td>Feature selection</td><td>screens, baselines, ablations, lag and window sweeps</td><td><code>feature_selection_results.csv</code>, <code>selected_features.json</code></td><td>§9, §24.1–24.3</td></tr>
+<tr><td>RS-04b</td><td>Feature relevance</td><td>permutation importance for 16 configurations, SHAP</td><td><code>permutation_importance.csv</code>, <code>shap_lightgbm.csv</code></td><td>§24.4–24.5</td></tr>
+<tr><td>RS-05 … RS-12</td><td>One notebook per model</td><td>tuning, final fit, test once, PCA twin</td><td><code>results_*.json</code>, <code>pred_*.parquet</code></td><td>§13–20</td></tr>
+<tr><td>RS-13</td><td>PCA analysis</td><td>explained variance, LightGBM at 4 PCA levels</td><td><code>pca_explained_variance.csv</code>, <code>pca_vs_no_pca_lightgbm.csv</code></td><td>§21</td></tr>
+<tr><td>RS-14</td><td>Benchmark summary</td><td>all models on the same test rows, segments</td><td><code>benchmark_main.csv</code>, <code>benchmark_pca.csv</code>, <code>benchmark_segments.csv</code></td><td>§22, §26.4</td></tr>
+<tr><td>RS-15</td><td>Visual report</td><td>figures from all saved results</td><td><code>figures/*.png</code></td><td>throughout</td></tr>
+<tr><td>local</td><td><code>scripts/nsc_analysis.py</code>, <code>scripts/nsc_figures.py</code></td><td>NSC for 4 cost ratios, safety margin on validation</td><td><code>out/nsc_main.csv</code>, <code>out/nsc_policy.csv</code>, <code>out/nsc_figures/</code></td><td>§23</td></tr>
+<tr><td>local</td><td><code>scripts/analysis_abe.py</code>, <code>scripts/final_extra_figures.py</code></td><td>error breakdowns, prediction plots, validation-vs-test chart</td><td><code>out/analysis/</code></td><td>§22.3, §25–26</td></tr>
+<tr><td>app</td><td><code>app/</code> (Streamlit)</td><td>the interactive app; <code>train_direct.py</code> and <code>backtest_recursive.py</code> for long-range forecasts</td><td><code>app/model/</code>, <code>app/data/</code></td><td>§27</td></tr></tbody></table>
+<p>Everything (notebooks, Kaggle outputs, scripts, figures, reports and the app) is in the repository <a href="https://github.com/riteshdasari/MLProject_TeamGlitchForce">https://github.com/riteshdasari/MLProject_TeamGlitchForce</a>.</p>
+
+<!-- ===================================================== PART I -->
+<div class="partpage pb"><div class="partno">Part I</div><div class="parttitle">Problem, data and preparation</div><div class="partdesc">What we predict, what the data looks like, how it was cleaned and split, and how the features were built and chosen. Evaluation item 1 (EDA &amp; preprocessing).</div></div>
+
+<h2>1. Problem statement</h2>
+<div class="key">For every product in every warehouse and every day, predict units sold <b>14 days in advance</b>, then decide how many units to stock.</div>
+<p>Rohlik is an online grocer. Too little stock means lost sales and unhappy customers; too much means waste, which is expensive for fresh food (fruit, vegetables, bakery, meat and fish).</p>
+<p>This is a <b>regression</b> problem on time-series data. A <b>series</b> is one product in one warehouse. The target, <code>sales</code>, is a continuous non-negative number (pieces or kilograms). The brief asks for two outputs per series and day:</p>
+<table><thead><tr><th>Output</th><th>Meaning</th><th>Scored with</th></tr></thead><tbody>
+<tr><td><b>ŷ</b> (forecast)</td><td>expected units sold on day <i>t</i></td><td>WAPE, forecast accuracy (Parts I–II)</td></tr>
+<tr><td><b>q</b> (stock)</td><td>units to stock for day <i>t</i></td><td>NSC, stocking cost (Part III)</td></tr></tbody></table>
+<div class="box"><b>The 14-day rule, the most important constraint.</b> The order for day <i>t</i> is placed at the end of day <i>t − 14</i>, so the forecast may only use what is known then:
+<ul><li>sales, orders and stock levels: only if <b>at least 14 days old</b>;</li>
+<li>things planned in advance (calendar, price, planned promotions): may be used <b>for day <i>t</i> itself</b>.</li></ul></div>
+<p class="detail">The Kaggle competition allowed recent sales, so our task is harder than the leaderboard's and the numbers are not comparable (Section 11).</p>
+
+<h2>2. The dataset</h2>
+<div class="key"><b>4.0 million</b> product-days, <b>5,390</b> series, <b>7</b> warehouses in 3 countries, Aug 2020 – Jun 2024.</div>
+<p><b>Source:</b> the official files of the Kaggle competition <i>Rohlik Sales Forecasting Challenge v2</i>. <b>Why this dataset:</b> real retail data at full detail, with prices, promotions, holidays and stock-outs, and large enough for the tree ensembles we wanted to compare.</p>
+<table><thead><tr><th>File</th><th class="n">Rows</th><th>One row is</th><th>Main columns</th></tr></thead><tbody>
+<tr><td><code>sales_train.csv</code></td><td class="n">4,007,419</td><td>one product, one warehouse, one day it was on offer</td><td><b>sales</b> (target), price, 7 discount types, availability, total orders</td></tr>
+<tr><td><code>inventory.csv</code></td><td class="n">5,432</td><td>one product in one warehouse</td><td>product name, 4 levels of category</td></tr>
+<tr><td><code>calendar.csv</code></td><td class="n">23,016</td><td>one warehouse, one day</td><td>holiday, shops closed, school holidays</td></tr></tbody></table>
+<table class="detail"><thead><tr><th>Warehouse</th><th class="n">Series</th><th class="n">Rows with sales</th><th>First day</th><th class="n">Mean sales/day</th><th class="n">Median</th><th class="n">Zero-sale share</th></tr></thead><tbody>
+<tr><td>Brno_1</td><td class="n">757</td><td class="n">643,637</td><td>2020-08-01</td><td class="n">165.8</td><td class="n">55.0</td><td class="n">1.2%</td></tr>
+<tr><td>Budapest_1</td><td class="n">940</td><td class="n">574,582</td><td>2020-08-01</td><td class="n">102.9</td><td class="n">47.7</td><td class="n">1.0%</td></tr>
+<tr><td>Frankfurt_1</td><td class="n">483</td><td class="n">198,931</td><td>2021-12-08</td><td class="n">46.1</td><td class="n">27.3</td><td class="n">1.7%</td></tr>
+<tr><td>Munich_1</td><td class="n">640</td><td class="n">259,287</td><td>2021-05-20</td><td class="n">99.5</td><td class="n">54.5</td><td class="n">0.8%</td></tr>
+<tr><td>Prague_1</td><td class="n">857</td><td class="n">780,566</td><td>2020-08-01</td><td class="n">146.6</td><td class="n">52.0</td><td class="n">1.3%</td></tr>
+<tr><td>Prague_2</td><td class="n">853</td><td class="n">770,709</td><td>2020-08-01</td><td class="n">75.2</td><td class="n">25.7</td><td class="n">1.5%</td></tr>
+<tr><td>Prague_3</td><td class="n">860</td><td class="n">779,655</td><td>2020-08-01</td><td class="n">78.3</td><td class="n">27.7</td><td class="n">1.2%</td></tr>
+<tr class="hl"><td>All</td><td class="n">5,390</td><td class="n">4,007,367</td><td></td><td class="n">108.4</td><td class="n">39.5</td><td class="n">1.2%</td></tr></tbody></table>
+<p class="detail">Categories: Fruit and vegetable 3,246 series (mean 114 units/day), Bakery 1,611 (122/day), Meat and fish 533 (43/day). 2,670 distinct products; 42 inventory ids never appear in sales.</p>
+
+<h2>3. Exploratory data analysis</h2>
+<div class="key">Most product-days sell <b>5–100 units</b>, a few sell <b>thousands</b>. Demand follows the weekday, the season, holidays and, above all, <b>discounts</b>.</div>
+<h3>3.1 The target: units sold</h3>
+<div class="two"><div>
+<table><thead><tr><th>Statistic</th><th class="n">Value</th></tr></thead><tbody>
+<tr><td>Median / mean</td><td class="n"><b>39.5</b> / 108.4</td></tr>
+<tr><td>25% / 75% quantile</td><td class="n">18.0 / 94.5</td></tr>
+<tr><td>99% quantile / maximum</td><td class="n">1,072 / <b>26,316</b></td></tr>
+<tr><td>Standard deviation / skewness</td><td class="n">360.3 / 22.4</td></tr>
+<tr><td>Share of zero sales</td><td class="n">1.2%</td></tr></tbody></table>
+</div><div>
+<table><thead><tr><th>Units per product-day</th><th class="n">Share of rows</th></tr></thead><tbody>
+<tr><td>0 – 5</td><td class="n">4.4%</td></tr><tr><td>5 – 20</td><td class="n">23.6%</td></tr><tr><td><b>20 – 50</b></td><td class="n"><b>29.5%</b></td></tr>
+<tr><td>50 – 100</td><td class="n">18.8%</td></tr><tr><td>100 – 250</td><td class="n">15.1%</td></tr><tr><td>250 – 1,000</td><td class="n">7.5%</td></tr><tr><td>over 1,000</td><td class="n">1.1%</td></tr></tbody></table>
+</div></div>
+<p><b>Observation:</b> the mean (108) is almost three times the median (40): a long tail of very large days pulls it up. <b>So:</b> the boosting models use a <b>Tweedie</b> loss, which is designed for non-negative values with a long right tail (Section 12.3). Sales are already adjusted by Rohlik to full availability, so they measure <i>demand</i>, not what happened to be in stock.</p>
+<figure id="f-datachar"><img src="../figures/visual_report/01_data_characteristics.png"><figcaption>Left: weekly pattern (Friday is the peak). Middle: distribution of units sold per product-day (log scale). Right: share of days a product was not on offer, per warehouse.</figcaption></figure>
+<figure id="f-daily"><img src="../figures/visual_report/01_daily_sales.png"><figcaption>Total daily sales per warehouse over the full history (7-day average): new warehouses (Munich 2021, Frankfurt end of 2021), growth, a yearly season and sharp dips on public holidays.</figcaption></figure>
+<h3>3.2 What we saw, and what we did about it</h3>
+<p class="detail">“Normal level” below = the product's average on the same weekday over the previous 4 weeks.</p>
+<div class="cards">
+<div class="card"><h4>1 · Friday is the busiest day</h4>
+<p>Fridays sell up to <b>36% more</b> than an average day, Sundays up to <b>38% less</b>. In Munich a Sunday is 0.62× and a Friday 1.36× an average day.</p>
+<p class="so"><b>So we</b> give the model the weekday, and use sales from exactly 2, 3, 4 … weeks earlier (same weekday).</p></div>
+<div class="card"><h4>2 · People buy ahead of holidays</h4>
+<p>In the <b>1–3 days before</b> a holiday a product sells <b>17% more</b> than normal; on the holiday itself a typical product sells <b>21% less</b>.</p>
+<p class="so"><b>So we</b> add “days until the next holiday” and “days since the last one”, so the model sees a holiday coming.</p></div>
+<div class="card"><h4>3 · Discounts multiply sales</h4>
+<p>With a <b>20–30%</b> discount a product sells about <b>3×</b> its normal amount; above 30%, about <b>4.7×</b>.</p>
+<p class="so"><b>So we</b> use the price and discounts of day <i>t</i> itself; they are planned in advance, so this is allowed (Section 4).</p></div>
+<div class="card"><h4>4 · Products come and go</h4>
+<p>2,432 series started in 2020 and still <b>748 new ones in 2023</b>. A typical series has about <b>2 years</b> of sales; the shortest only 7 days.</p>
+<p class="so"><b>So we</b> add the product's age, and score new products separately (Section 26.4).</p></div>
+<div class="card"><h4>5 · Products are often off the shelf</h4>
+<p><b>19% of all days</b> are gaps (product not on offer). Most gaps are 1 day, but <b>5,816 gaps last 14 days or more</b>.</p>
+<p class="so"><b>So we</b> keep gap days empty, never 0 (Section 6), and score products returning after a long gap separately.</p></div>
+<div class="card"><h4>6 · Sales follow the year and grow</h4>
+<p>Sales rise and fall with the season and grow over time in most warehouses ([[f-daily]]).</p>
+<p class="so"><b>So we</b> add day of year and a trend, the sales of one year earlier (lag 364), and train on <b>2 years</b> of history.</p></div>
+</div>
+
+<h2>4. Which columns may be used</h2>
+<div class="key">Each column was tested: is it <b>planned in advance</b> (usable for day <i>t</i>) or only <b>known afterwards</b> (usable only when 14 days old)?</div>
+<p>Using a column on the wrong side of the 14-day line is <b>leakage</b>: the model looks accurate in testing but could not work in practice. Most columns are obvious; for the unclear ones we checked the data. The idea: a <i>planned</i> column does not react to how sales went in the previous days; a <i>result</i> column does.</p>
+<table><thead><tr><th>Column</th><th>Type</th><th>Evidence in the data</th><th>How the model may use it</th></tr></thead><tbody>
+<tr><td><b>sales</b></td><td><span class="tag t">target</span></td><td>what we predict</td><td>as an input only when 14+ days old</td></tr>
+<tr><td>price</td><td><span class="tag k">planned</span></td><td>price changes are equally rare after normal, strong and weak sales days (2.1% / 2.4% / 2.5%): price does not react to demand</td><td>for day <i>t</i></td></tr>
+<tr><td>discount types 0–5</td><td><span class="tag k">planned</span></td><td>campaigns last about 5 days, 45% start on a Monday, 82% start the same day in other warehouses: they follow a schedule</td><td>for day <i>t</i></td></tr>
+<tr><td>discount type 6</td><td><span class="tag o">reaction</span></td><td>short (median 2 days), rarely starts on a Monday, and starts more often after a weak day (3.25% vs 2.42%): a clearance reaction</td><td>only 14+ days old</td></tr>
+<tr><td>availability</td><td><span class="tag o">result</span></td><td>stock-outs start after strong days (1.22× normal sales the day before, vs 1.10×)</td><td>only 14+ days old</td></tr>
+<tr><td>on offer (listed)</td><td><span class="tag o">result</span></td><td>products disappear after stock-outs (availability 0.54 on their last day vs 1.00 normally)</td><td>only 14+ days old</td></tr>
+<tr><td>total orders</td><td><span class="tag o">result</span></td><td>orders placed that day, known only after the day (confirmed by the competition host)</td><td>only 14+ days old</td></tr>
+<tr><td>calendar</td><td><span class="tag k">planned</span></td><td>a published calendar</td><td>for day <i>t</i></td></tr>
+<tr><td>id, warehouse, name, categories</td><td><span class="tag s">fixed</span></td><td>never change for a series</td><td>always</td></tr></tbody></table>
+
+<h2>5. Data cleaning</h2>
+<div class="key">Only values that cannot be real were changed: <b>32 negative discounts set to 0</b>. Nothing else was altered, invented or deleted.</div>
+<table><thead><tr><th>Check</th><th class="n">Rows found</th><th>Action</th></tr></thead><tbody>
+<tr class="hl"><td>Negative discount values</td><td class="n">32</td><td>set to 0 (the competition host: a negative discount means no discount). <b>The only value change in the dataset.</b></td></tr>
+<tr><td>Blank sales</td><td class="n">52</td><td>all at warehouse launches (Munich 46, Frankfurt 6); treated as gap days, never used as targets</td></tr>
+<tr><td>Holiday rows without a name</td><td class="n">166</td><td>kept; models use the holiday flag, not the name</td></tr>
+<tr class="muted"><td>Duplicate rows, negative sales, invalid prices, availability outside 0–1, discounts above 100%</td><td class="n">0</td><td>nothing to do</td></tr></tbody></table>
+<p><b>Outliers</b> (very large sales days) were <b>kept</b>: they are real demand, often promotions. Removing them was tested and gave no reliable gain (Section 24.3).</p>
+
+<h2>6. Daily grid and missing values</h2>
+<div class="key">Every series gets <b>one row per calendar day</b>; days the product was not on offer stay <b>empty, never 0</b>, and are never used for training or scoring.</div>
+<ol><li>One row per day from a series' first to its last sales day, so “14 days ago” is always exactly 14 rows back and every lag is correct.</li>
+<li>Product names and categories (from inventory) and holidays (from the calendar) are joined on; both joins are checked automatically.</li>
+<li>Only days with a real sales number are used for training or scoring.</li></ol>
+<p>Result: <b>4,960,929 rows</b> = 4,007,367 real sales days + <b>953,562 gap days</b> (19.2%).</p>
+<div class="box"><b>Why not fill gaps with 0?</b> A gap means “not on offer”, not “nobody wanted it”. Zeros would teach the model false zero-demand days and distort every lag and average.</div>
+<table class="detail"><thead><tr><th>Column</th><th class="n">Empty cells</th><th>Why empty</th><th>Handling</th></tr></thead><tbody>
+<tr><td>sales, total orders</td><td class="n">953,562 (19.2%)</td><td>gap day (or a blank launch row)</td><td>never a training or scoring row</td></tr>
+<tr><td>price, availability, discounts</td><td class="n">953,510 (19.2%)</td><td>gap day</td><td>same</td></tr>
+<tr><td>holiday name</td><td class="n">4,746,840</td><td>a normal day</td><td>not a model input</td></tr>
+<tr><td>features (lags etc.)</td><td>varies</td><td>too little history, or the lagged day was a gap</td><td>kept empty for models that handle it; otherwise training median + a “was empty” flag (Section 10.3)</td></tr></tbody></table>
+
+<h2>7. Train, validation and test split</h2>
+<div class="key">Split <b>by time only</b>. The last <b>140 days</b> are the test, used <b>once</b>. All choices were made on two earlier validation periods.</div>
+<p>A random split or k-fold would put future days into training, which is impossible in real forecasting.</p>
+<div class="timeline">
+<div class="tl-row"><span class="tl-lab">Seasonal fold</span><span class="tl-track"><span class="tl-bar" style="left:12%;width:52%">train 2021-01 → 2023-01</span><span class="tl-val" style="left:64%;width:10%">val</span></span></div>
+<div class="tl-row"><span class="tl-lab">Recent fold</span><span class="tl-track"><span class="tl-bar" style="left:28%;width:52%">train 2021-08 → 2023-08</span><span class="tl-val" style="left:80%;width:10%">val</span></span></div>
+<div class="tl-row"><span class="tl-lab">Final model</span><span class="tl-track"><span class="tl-bar" style="left:38%;width:52%">train 2022-01 → 2024-01</span><span class="tl-test" style="left:90%;width:10%">test</span></span></div>
+<div class="tl-row"><span class="tl-lab"></span><span class="tl-track tl-axis"><span style="left:0">2020-08</span><span style="left:11%">2021-01</span><span style="left:37%">2022-01</span><span style="left:63%">2023-01</span><span style="left:89%">2024-01</span></span></div>
+<div class="small">Drawn to scale: every training period is 730 days, every validation and test period 140 days.</div></div>
+<table><thead><tr><th>Period</th><th>Used for</th><th>Dates</th><th class="n">Rows</th></tr></thead><tbody>
+<tr><td>Seasonal fold</td><td>choosing features and settings</td><td>train 2021-01-16 → 2023-01-15 · validate 2023-01-16 → 2023-06-04</td><td class="n">1,828,877 / 457,167</td></tr>
+<tr><td>Recent fold</td><td>choosing features and settings</td><td>train 2021-08-28 → 2023-08-27 · validate 2023-08-28 → 2024-01-14</td><td class="n">2,091,902 / 473,710</td></tr>
+<tr class="hl"><td>Final model</td><td>refit the chosen setting</td><td>2022-01-15 → 2024-01-14</td><td class="n">2,213,855</td></tr>
+<tr class="hl"><td>TEST</td><td>final numbers, once</td><td>2024-01-15 → 2024-06-02</td><td class="n">475,931</td></tr></tbody></table>
+<ul>
+<li><b>Why two folds:</b> the <b>seasonal</b> fold has the same months as the test, one year earlier (Easter, May holidays); the <b>recent</b> fold is the newest data before the test. A choice is kept only if it helps on <b>both</b> by more than <b>0.002 WAPE</b> (smaller differences are treated as noise).</li>
+<li><b>Test size:</b> last 10% of the 1,402-day timeline = 140 days.</li>
+<li><b>Scored rows:</b> real sales days of series that already had sales before the window (a product with no history cannot be forecast); <b>106 series</b> are excluded from the test for this reason.</li>
+</ul>
+<div class="box"><b>How the test is protected.</b> Nothing is fitted on test data: model parameters, feature choices, target encodings, scaling, missing-value medians and PCA all use training rows only. The model notebooks load the test window only in their final cell.</div>
+
+<h2>8. Feature engineering</h2>
+<div class="key"><b>142 candidate features</b>, all built so they only look backwards: anything known only afterwards is first shifted by <b>14 days</b>.</div>
+<h3>8.1 Why features come in groups</h3>
+<p>A <b>feature group</b> is simply a set of features that carry the same kind of information, for example all the “past sales” features, or all the “price and discount” features. We built and tested the features <b>a group at a time</b>, because single features overlap heavily: removing one lag changes nothing when ten similar lags remain, but removing <i>all</i> past-sales features shows what past sales are worth. The short code (F1, W2 …) is only a label that also appears in the figures.</p>
+<table><thead><tr><th>Group</th><th>Question it answers</th><th>Typical features</th><th>Kept?</th></tr></thead><tbody>
+<tr><td><b>Past sales</b> <span class="lbl">F1</span></td><td>How much did this product sell before?</td><td>sales 14, 21, 28 … days ago; average of the last 7/28/56/182 days; days since last sale; product age</td><td class="yes">yes</td></tr>
+<tr><td><b>Calendar</b> <span class="lbl">F2</span></td><td>What kind of day is it?</td><td>weekday, month, day of year, holiday, days to next holiday, school holidays</td><td class="yes">yes</td></tr>
+<tr><td><b>Price &amp; discounts</b> <span class="lbl">F3</span></td><td>Is the product cheaper today?</td><td>today's price vs its recent average, each discount type, deepest discount</td><td class="yes">yes</td></tr>
+<tr><td><b>Past stock &amp; orders</b> <span class="lbl">F4</span></td><td>Was it in stock, how busy was the shop (14 days ago)?</td><td>availability, total orders</td><td class="yes">yes</td></tr>
+<tr><td><b>Product family</b> <span class="lbl">F5</span></td><td>How are similar products doing?</td><td>family average discount, family sales level</td><td class="no">no</td></tr>
+<tr><td><b>Smoothed level</b> <span class="lbl">F6</span></td><td>A smoother view of past sales</td><td>exponentially weighted averages</td><td class="no">no</td></tr>
+<tr><td><b>Price vs category</b> <span class="lbl">W1</span></td><td>Is it cheap compared with similar products?</td><td>price rank in its category</td><td class="no">no</td></tr>
+<tr><td><b>Price-based estimate</b> <span class="lbl">W2</span></td><td>What would past sales be at today's price?</td><td>sales 14–27 days ago × old price / today's price</td><td class="yes">yes</td></tr>
+<tr><td><b>Typical-day averages</b> <span class="lbl">W3</span></td><td>What does this product usually sell on this weekday?</td><td>same-weekday average over the past year (past data only)</td><td class="yes">yes</td></tr>
+<tr><td><b>Competing products</b> <span class="lbl">W4</span></td><td>Were similar products out of stock?</td><td>stock-out share in the same category (14 days ago)</td><td class="yes">yes</td></tr></tbody></table>
+<p class="detail">F groups are our own ideas; W groups adapt ideas from the top-3 Kaggle solutions to the 14-day rule (the competition allowed recent sales). A published top feature set was also rebuilt as a reference (Section 24.2). Sales features use <code>shift(14)</code> before any rolling window, so every statistic ends at <i>t − 14</i>.</p>
+<p><b>The price-based estimate in plain words:</b> if a product sold 100 units at 2 € and is on sale today at 1.5 €, the estimate is 100 × 2 / 1.5 ≈ <b>133</b>. It became the most important single feature for every model (Section 24.4).</p>
+<h3>8.2 Automatic leakage check</h3>
+<p>For random rows, notebook RS-03 recomputes the 14-day lag, the 28-day average and the typical-day average <b>by hand</b> from raw sales and checks that they match the features. Result: <i>“All leakage checks passed: features only use sales up to t-14.”</i></p>
+
+<h2>9. Feature selection</h2>
+<div class="key">Out of 142 candidates, <b>64 features</b> were kept. A group was kept only if it lowered validation error on <b>both</b> folds.</div>
+<h3>9.1 How the features were chosen</h3>
+<ul><li><b>One fixed model</b> (LightGBM with fixed settings), so that only the features change between experiments.</li>
+<li><b>Validation folds only</b>; the test window is not even loaded.</li>
+<li><b>Rule:</b> keep a change only if it lowers WAPE on both folds by more than 0.002, or ties while being simpler.</li>
+<li><b>First filter:</b> correlation with sales and autocorrelation of sales. Weekly lags (14, 21, 42, 49, 56, 63 days) stood out. Price features looked weak in this filter, yet they were the biggest gain in the experiments. A filter that looks at one feature at a time cannot see that a discount matters <i>relative to</i> the product's normal level.</li></ul>
+<h3>9.2 What a model has to beat</h3>
+<table><thead><tr><th>Simple rule (no model)</th><th class="n">Seasonal</th><th class="n">Recent</th><th class="n">Mean WAPE</th></tr></thead><tbody>
+<tr><td>Same weekday, average of the last 4 weeks (t−14, t−21, t−28, t−35)</td><td class="n">0.3018</td><td class="n">0.3142</td><td class="n"><b>0.3080</b></td></tr>
+<tr><td>Average of the 28 days ending t−14</td><td class="n">0.3113</td><td class="n">0.3249</td><td class="n">0.3181</td></tr></tbody></table>
+<h3>9.3 What the experiments showed</h3>
+<table><thead><tr><th>Experiment</th><th>Result (mean validation WAPE)</th><th>Decision</th></tr></thead><tbody>
+<tr><td>Past sales only</td><td>0.328, <b>worse</b> than the 0.308 simple rule</td><td>needs more information</td></tr>
+<tr><td>+ calendar, + price &amp; discounts</td><td>0.298, then <b>0.219</b> (the biggest gain)</td><td>kept</td></tr>
+<tr><td>+ the winners' ideas</td><td><b>0.216</b></td><td>3 of 4 kept</td></tr>
+<tr><td>Typical-day average computed the wrong (leaky) way</td><td>0.229, worse</td><td>past-only version used</td></tr>
+<tr><td>Which past days (lags)</td><td>all sets within 0.002</td><td>simplest: 8 weekly lags</td></tr>
+<tr><td>How much history</td><td>1 year 0.2225 vs 2 years 0.2159</td><td>2 years</td></tr></tbody></table>
+<p class="detail">Full tables and figures for each experiment are in Section 24 (analysis A).</p>
+<h3>9.4 The final feature set: 64 features</h3>
+<table class="detail"><thead><tr><th>Group</th><th class="n">#</th><th>Features</th></tr></thead><tbody>
+<tr><td>Past sales: lags</td><td class="n">8</td><td>lag14, lag21, lag28, lag35, lag42, lag49, lag56, lag364</td></tr>
+<tr><td>Past sales: averages and more (end at t−14)</td><td class="n">9</td><td>rm7, rm28, rm56, rm182 (averages), rs28 (28-day spread), zero28 (share of zero days), dow_mean (same-weekday mean), days_since_sale, age</td></tr>
+<tr><td>Calendar</td><td class="n">16</td><td>holiday, shops_closed, winter_school_holidays, school_holidays, is_event, days_to/since_holiday, days_to/since_closed, dow, dom, month, doy, trend, sin_doy, cos_doy</td></tr>
+<tr><td>Price &amp; discounts</td><td class="n">11</td><td>price_rel, log_price, max_disc05, n_promo05, type_0 … type_5_discount, disc6_lag14</td></tr>
+<tr><td>Past stock &amp; orders</td><td class="n">4</td><td>avail_lag14, avail_rm28, orders_lag14, orders_rm28</td></tr>
+<tr><td>Price-based estimate</td><td class="n">2</td><td>price_est, price_est_dow</td></tr>
+<tr><td>Typical-day averages (past only)</td><td class="n">4</td><td>te_prod_dow, te_prod_dowfactor, te_l3_wh_dow, te_orders_est</td></tr>
+<tr><td>Competing products</td><td class="n">4</td><td>cat_avail_lag14, cat_stockout_lag14, cat_avail_rm7, own_vs_cat_avail</td></tr>
+<tr><td>Categories</td><td class="n">6</td><td>warehouse, L1–L4 category, product family (integer codes)</td></tr></tbody></table>
+<p><b>The same 64 features are used for every model</b> (57 numeric + 7 categorical), so the benchmark compares models, not feature choices.</p>
