@@ -28,7 +28,8 @@ The app runs locally (localhost). To open it on another laptop, see [app/README.
 ## Repository layout
 
 ```
-notebooks/        the 15 pipeline notebooks RS-01 ... RS-15, with the printed outputs of their Kaggle runs
+notebooks/        the 15 pipeline notebooks RS-01 ... RS-15 (code, as pushed to Kaggle)
+  ML_NOTEBOOKS/   the same notebooks RS-01 ... RS-14 downloaded after their Kaggle runs, with all printed outputs
                   (RS-15 draws the plots: its outputs are the images in figures/visual_report/)
 kaggle_results/   what each Kaggle run produced: result tables, results_*.json, logs
 scripts/          local analyses on the saved outputs: stocking cost, error analysis, figures
